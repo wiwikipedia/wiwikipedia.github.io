@@ -1548,7 +1548,7 @@ function pageAccueil(){
       <p>Les ${BOOKS.length} livres recommandés par Wissam Xelka ou cités par ses invités dans Rayon X et Talkie-Wiwi, avec le moment exact de la vidéo où on en parle.</p>
       <div class="btns"><a class="btn plein" href="#/livres">Parcourir les livres</a><a class="btn" href="#/parcours">Par où commencer</a></div>
     </section>
-    <nav class="onglets" aria-label="Sections de l'accueil"><a href="#/" data-ancre="top">🏆 Les plus cités</a><a href="#/" data-ancre="wiwi">★ Choisis par Wiwi</a><a href="#/" data-ancre="parc">🧭 Les parcours</a></nav>
+    <nav class="onglets" aria-label="Sections de l'accueil"><a href="#/" data-ancre="top">🏆 Les plus cités</a><a href="#/" data-ancre="wiwi">★ Choisis par Wiwi</a></nav>
     <section id="top">
       <h2 class="big sec">🏆 Les livres les plus cités</h2>
       <div class="podium">${podium}</div>
@@ -1558,10 +1558,6 @@ function pageAccueil(){
       <h2 class="big sec">★ Choisis par Wiwi</h2>
       <p class="muted" style="margin-top:-6px">Ceux qu'il recommande lui-même, dans son bilan de lecture ou pendant une émission.</p>
       <div class="etagere">${wiwi.map(b => `<a href="#/livre/${b.id}">${couv(b,14)}<div class="lt">${esc(b.titre)}</div><div class="la">${esc(b.auteur)}</div></a>`).join("")}</div>
-    </section>
-    <section id="parc">
-      <h2 class="big sec">🧭 Par où commencer</h2>
-      <div class="chips">${PARCOURS.map(p => `<a class="chip" href="#/parcours/${slug(p.theme)}">${esc(p.theme)}</a>`).join("")}</div>
     </section>
   </div>`;
 }
