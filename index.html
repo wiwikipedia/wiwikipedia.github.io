@@ -103,7 +103,7 @@ p.lead{font-size:17px;max-width:680px;color:var(--gris)}
 .classement a.tt{color:#fff;font-weight:600;text-decoration:none}
 .classement a.tt:hover{color:var(--cyan)}
 .classement .s{text-align:right;font-family:var(--titre);font-weight:800;color:var(--cyan);white-space:nowrap}
-@media (max-width:640px){.classement .ch{display:none}}
+@media (max-width:640px){.classement .ch,.classement .mc{display:none}.classement td,.classement th{padding:10px 10px}.classement{table-layout:fixed}.classement .r{width:30px}.classement .s{width:44px}}
 .etagere{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:18px;align-items:start}
 .etagere a{text-decoration:none;color:var(--texte)}
 .etagere a .couv{transition:transform .15s ease}
@@ -134,7 +134,7 @@ p.lead{font-size:17px;max-width:680px;color:var(--gris)}
 .chip{font:600 14px var(--corps);padding:6px 12px;border-radius:999px;border:1px solid var(--ligne);background:#121a29;color:var(--texte);cursor:pointer;text-decoration:none}
 .chip[aria-pressed="true"]{background:#123445;border-color:var(--cyan);color:var(--cyan)}
 a.chip:hover{border-color:var(--cyan)}
-.ligne-f{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr;gap:12px}
+.ligne-f{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
 @media (max-width:860px){.ligne-f{grid-template-columns:1fr 1fr}}
 @media (max-width:480px){.ligne-f{grid-template-columns:1fr}}
 .filtres input,.filtres select,.bloc select{width:100%;font:15.5px var(--corps);padding:9px 11px;border-radius:10px;border:1px solid var(--ligne);background:#0f1522;color:var(--texte)}
@@ -240,6 +240,7 @@ ul.cites .note{display:block;color:var(--gris);font-size:14.5px;margin-top:2px}
 
 footer{border-top:1px solid var(--ligne);padding:26px 0 40px;color:var(--gris);font-size:14px}
 footer p{margin:0 0 8px;max-width:800px}
+.plus{text-align:center;margin:26px 0 6px}
 .vide{padding:30px;text-align:center;border:1px dashed var(--ligne);border-radius:var(--rayon);color:var(--gris);grid-column:1/-1}
 .legende{display:grid;gap:8px;margin:0;padding:0;list-style:none}
 .legende li{display:flex;gap:10px;align-items:baseline}
@@ -1459,14 +1460,16 @@ const app = $("#app");
 const NV = '<span class="nv">non vérifié</span>';
 const byId = Object.fromEntries(BOOKS.map(b => [b.id, b]));
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const NR = '<span class="nv">pas encore rédigé</span>';
+const avis = v => (v === null || v === undefined || v === "") ? NR : esc(v);
 const val = v => (v === null || v === undefined || v === "") ? NV : esc(v);
 
 function longueur(p){ if(!p) return null; if(p < 150) return "Court"; if(p <= 300) return "Moyen"; return "Long"; }
 function typeRef(r){
   const s = SOURCES[r[0]], n = r[2] || "";
-  if(s.emission !== "Talkie-Wiwi") return s.type === "wiwi" ? ["wiwi","Choix de Wissam"] : ["inv","Choix de l'invité·e"];
+  if(s.emission !== "Talkie-Wiwi") return s.type === "wiwi" ? ["wiwi","Choisi par Wiwi"] : ["inv","Choix de l'invité·e"];
   if(/ritiqu/.test(n)) return ["inv","Cité de façon critique"];
-  if(/Wissam/.test(n) && /(ecommand|lire|lisez|adoré|foncez|pratique|dernier livre que j'ai lu|touché|allez sur)/.test(n)) return ["wiwi","Choix de Wissam"];
+  if(/Wissam/.test(n) && /(ecommand|lire|lisez|adoré|foncez|pratique|dernier livre que j'ai lu|touché|allez sur)/.test(n)) return ["wiwi","Choisi par Wiwi"];
   if(/(invité|l'auteur|l'autrice|dont parle l'épisode)/.test(n)) return ["inv","Livre de l'invité·e"];
   return ["inv","Cité dans l'émission"];
 }
@@ -1487,7 +1490,7 @@ function carte(b, enBouton){
   const p = [];
   p.push(choisiParWiwi(b) ? '<span class="puce wiwi">Choisi par Wiwi</span>' : '<span class="puce inv">Cité par un·e invité·e</span>');
   b.themes.slice(0,2).forEach(t => p.push(`<span class="puce">${esc(t)}</span>`));
-  const inner = `${couv(b, 16)}<div class="lt">${esc(b.titre)}</div><div class="la">${esc(b.auteur)}</div><div class="cnt">${choisiParWiwi(b) ? '<span style="color:var(--jaune)">★ Wissam</span> · ' : ""}Cité ${n}×</div>`;
+  const inner = `${couv(b, 16)}<div class="lt">${esc(b.titre)}</div><div class="la">${esc(b.auteur)}</div><div class="cnt">${choisiParWiwi(b) ? '<span style="color:var(--jaune)">★ Wiwi</span> · ' : ""}Cité ${n}×</div>`;
   return enBouton
     ? `<button type="button" class="carte" data-apercu="${b.id}" aria-controls="apercu" aria-current="${b.id===etat.sel}">${inner}</button>`
     : `<a class="carte" href="#/livre/${b.id}">${inner}</a>`;
@@ -1537,7 +1540,7 @@ function pageAccueil(){
     </a>`).join("");
   const lignes = tri.slice(3,15).map((b,i) => `
     <tr><td class="r">${i+4}</td><td class="mc">${couv(b,7)}</td>
-      <td><a class="tt" href="#/livre/${b.id}">${esc(b.titre)}</a><div class="muted" style="font-size:13.5px">${esc(b.auteur)}${choisiParWiwi(b) ? ' · <span style="color:var(--jaune)">★ Wissam</span>' : ""}</div></td>
+      <td><a class="tt" href="#/livre/${b.id}">${esc(b.titre)}</a><div class="muted" style="font-size:13.5px">${esc(b.auteur)}${choisiParWiwi(b) ? ' · <span style="color:var(--jaune)">★ Wiwi</span>' : ""}</div></td>
       <td class="ch"><div class="chipsE" style="margin:0">${chipsEmissions(b,2)}</div></td>
       <td class="s">${nbSources(b)}×</td></tr>`).join("");
   const wiwi = BOOKS.filter(choisiParWiwi);
@@ -1562,7 +1565,7 @@ function pageAccueil(){
   </div>`;
 }
 
-const etat = {theme:null, niveau:"", longueur:"", qui:"", q:"", sel:null};
+const etat = {theme:null, niveau:"", longueur:"", qui:"", q:"", sel:null, tri:"cites", max:48};
 function pageLivres(){
   return `
   <div class="wrap">
@@ -1584,20 +1587,23 @@ function pageLivres(){
             <select id="fl"><option value="">Toutes</option><option>Court</option><option>Moyen</option><option>Long</option><option value="na">Inconnue</option></select></div>
           <div><label class="titre" for="fd">Mon département</label>
             <select id="fd">${optionsDept()}</select></div>
+          <div><label class="titre" for="ft">Trier par</label>
+            <select id="ft"><option value="cites">Les plus cités</option><option value="titre">Titre (A → Z)</option><option value="court">Les plus courts</option></select></div>
           <div><label class="titre" for="fw">Recommandé par</label>
-            <select id="fw"><option value="">Tous</option><option value="wiwi">Wissam</option><option value="inv">Un·e invité·e</option></select></div>
+            <select id="fw"><option value="">Tous</option><option value="wiwi">Wiwi</option><option value="inv">Un·e invité·e</option></select></div>
         </div>
       </div>
       <p class="resultat" id="nb" aria-live="polite"></p>
       <div class="vue">
-        <div class="grille" id="liste"></div>
+        <div><div class="grille" id="liste"></div><div class="plus" id="plus"></div></div>
         <aside class="apercu" id="apercu" aria-label="Aperçu du livre" aria-live="polite"></aside>
       </div>
       <div class="voile" id="voile"></div>
     </section>
   </div>`;
 }
-function filtrer(){
+function filtrer(garder){
+  if(!garder) etat.max = 48;
   const q = etat.q.trim().toLowerCase();
   const res = BOOKS.filter(b => {
     if(etat.theme && !b.themes.includes(etat.theme)) return false;
@@ -1609,7 +1615,12 @@ function filtrer(){
     return true;
   });
   $("#nb").textContent = `${res.length} livre${res.length > 1 ? "s" : ""}` + (monDept ? ` · chaque fiche propose de chercher le livre dans les librairies de ${nomDept(monDept)}` : "");
-  $("#liste").innerHTML = res.length ? res.map(b => carte(b, true)).join("") : `<div class="vide">Aucun livre ne correspond. Essayez d'enlever un filtre.</div>`;
+  const cmp = {cites:(a,b)=>nbSources(b)-nbSources(a), titre:(a,b)=>a.titre.localeCompare(b.titre,"fr",{sensitivity:"base"}), court:(a,b)=>(a.pages||1e9)-(b.pages||1e9)}[etat.tri];
+  if(cmp) res.sort(cmp);
+  const vis = res.slice(0, etat.max);
+  $("#plus").innerHTML = res.length > vis.length ? `<button class="btn" type="button" id="voirplus">Voir plus de livres (${res.length - vis.length} restants)</button>` : "";
+  if($("#voirplus")) $("#voirplus").addEventListener("click", () => { etat.max += 48; filtrer(true); });
+  $("#liste").innerHTML = res.length ? vis.map(b => carte(b, true)).join("") : `<div class="vide">Aucun livre ne correspond. Essayez d'enlever un filtre.</div>`;
   if(!res.find(b => b.id === etat.sel)) etat.sel = res.length ? res[0].id : null;
   majApercu(false);
   app.querySelectorAll("[data-apercu]").forEach(c => c.addEventListener("click", () => { etat.sel = c.dataset.apercu; majApercu(true); }));
@@ -1625,12 +1636,12 @@ function majApercu(ouvrir){
     <div class="haut">${couv(b,12)}<div><span class="compte">Cité ${nbSources(b)}×</span><div class="big">${esc(b.titre)}</div><div class="par">${esc(b.auteur)}</div></div></div>
     <div class="corps">
       <div class="puces">${choisiParWiwi(b) ? '<span class="puce wiwi">Choisi par Wiwi</span>' : '<span class="puce inv">Cité par un·e invité·e</span>'}${b.themes.map(t => `<span class="puce">${esc(t)}</span>`).join("")}</div>
-      <div><h4>De quoi ça parle</h4><p>${val(b.resume)}</p></div>
+      <div><h4>De quoi ça parle</h4><p>${(!b.resume || /non vérifié/i.test(b.resume)) ? NR : esc(b.resume)}</p></div>
       <dl class="mini">
         <dt>Éditeur</dt><dd>${val(b.editeur)}</dd>
         <dt>Année</dt><dd>${val(b.annee)}</dd>
         <dt>Pages</dt><dd>${b.pages ? b.pages + " p." : NV}</dd>
-        <dt>Difficulté</dt><dd>${b.niveau ? esc(b.niveau) : '<span class="nv">non évaluée</span>'}</dd>
+        <dt>Difficulté</dt><dd>${b.niveau ? esc(b.niveau) : '<span class="nv">pas encore évaluée</span>'}</dd>
       </dl>
       <div><h4>Où on en parle</h4><ul style="margin:0;padding-left:18px">${refs}</ul></div>
       <div class="actions">
@@ -1655,6 +1666,7 @@ function brancherFiltres(){
   $("#fn").addEventListener("change", e => { etat.niveau = e.target.value; filtrer(); });
   $("#fl").addEventListener("change", e => { etat.longueur = e.target.value; filtrer(); });
   $("#fw").addEventListener("change", e => { etat.qui = e.target.value; filtrer(); });
+  $("#ft").value = etat.tri; $("#ft").addEventListener("change", e => { etat.tri = e.target.value; filtrer(); });
   $("#fd").addEventListener("change", e => { setDept(e.target.value); filtrer(); });
   filtrer();
 }
@@ -1688,12 +1700,12 @@ function pageLivre(id){
     </section>
     <div class="fiche">
       <div>
-        <div class="bloc"><h3>De quoi ça parle</h3><p>${val(b.resume)}</p></div>
+        <div class="bloc"><h3>De quoi ça parle</h3><p>${(!b.resume || /non vérifié/i.test(b.resume)) ? NR : esc(b.resume)}</p></div>
         <div class="bloc avis-perso">
           <div class="lab">Notre avis (pas celui de Wissam)</div>
-          <p><b>Pour qui :</b> ${val(b.pourqui)}</p>
-          <p><b>Ce qu'il apporte :</b> ${val(b.apport)}</p>
-          <p><b>Ses limites :</b> ${val(b.limites)}</p>
+          <p><b>Pour qui :</b> ${avis(b.pourqui)}</p>
+          <p><b>Ce qu'il apporte :</b> ${avis(b.apport)}</p>
+          <p><b>Ses limites :</b> ${avis(b.limites)}</p>
         </div>
         <div class="bloc"><h3>Où on en parle</h3>
           ${refVideo ? `<div class="video"><iframe id="lecteur" title="Extrait de l'émission" loading="lazy" src="${embedRef(refVideo)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
@@ -1703,8 +1715,8 @@ function pageLivre(id){
           ${b.extrait
             ? `<p>L'éditeur propose un extrait à lire en ligne.</p><a class="btn plein" href="${b.extrait}" target="_blank" rel="noopener">Lire l'extrait (PDF)</a>`
             : b.isbn
-            ? `<iframe title="Extrait de ${esc(b.titre)}" loading="lazy" src="https://books.google.com/books?vid=ISBN${b.isbn}&printsec=frontcover&output=embed"></iframe><p class="petit" style="margin-top:8px">Extrait fourni par Google Livres, quand l'éditeur l'autorise.</p>`
-            : `<p>L'extrait s'affichera ici dès que l'ISBN du livre sera renseigné.</p><a class="btn" href="${lienExtrait(b)}" target="_blank" rel="noopener">Chercher un extrait sur Google Livres</a>`}
+            ? `<p>Google Livres propose parfois quelques pages à feuilleter, quand l'éditeur l'autorise.</p><a class="btn" href="https://books.google.com/books?vid=ISBN${b.isbn}" target="_blank" rel="noopener">Voir l'aperçu sur Google Livres</a>`
+            : `<p>Google Livres propose parfois quelques pages à feuilleter.</p><a class="btn" href="${lienExtrait(b)}" target="_blank" rel="noopener">Chercher un aperçu sur Google Livres</a>`}
         </div>
       </div>
       <aside>
@@ -1716,7 +1728,7 @@ function pageLivre(id){
             <dt>Pages</dt><dd>${b.pages ? b.pages + " p." : NV}</dd>
             <dt>Prix</dt><dd>${val(b.prix)}</dd>
             <dt>Longueur</dt><dd>${l ? l : NV}</dd>
-            <dt>Difficulté</dt><dd>${b.niveau ? esc(b.niveau) : '<span class="nv">non évaluée</span>'}</dd>
+            <dt>Difficulté</dt><dd>${b.niveau ? esc(b.niveau) : '<span class="nv">pas encore évaluée</span>'}</dd>
           </dl>
         </div>
         <div class="bloc libr"><h3>Trouver en librairie</h3>
@@ -1724,10 +1736,6 @@ function pageLivre(id){
           <select id="dept-fiche">${optionsDept()}</select>
           <a class="btn plein" id="pdl" href="${lienLibrairie(b)}" target="_blank" rel="noopener">Chercher sur Place des Libraires</a>
           <p class="petit" id="pdl-txt" style="margin-top:10px">${monDept ? `Sur Place des Libraires, indiquez ${esc(nomDept(monDept))} pour voir les librairies indépendantes qui l'ont en stock ou peuvent le commander.` : "Place des Libraires indique quelles librairies indépendantes ont le livre en stock près de chez vous."}</p>
-        </div>
-        <div class="bloc"><h3>Notes des lecteurs</h3>
-          <p>Babelio : ${NV}<br>SensCritique : ${NV}<br>Goodreads : ${NV}</p>
-          <p class="muted" style="font-size:14px">Pas encore relevées.</p>
         </div>
         <div class="bloc"><h3>Partager</h3>
           <div class="partage"><button class="btn" id="copier" type="button">Copier le lien</button></div>
