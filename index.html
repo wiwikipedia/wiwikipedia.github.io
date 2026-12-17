@@ -1,0 +1,1851 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wiwikipédia — les livres qui passent chez Wissam (site non officiel)</title>
+<meta name="claude:search" content="Wiwikipédia, site non officiel de fans qui recense les livres présentés dans les émissions de Wissam Xelka (Rayon X, Talkie-Wiwi, bilans de lecture). On y filtre les livres par thème, difficulté et longueur, on ouvre une fiche par livre avec résumé, avis et liens vers les émissions, et on suit des parcours de lecture. Thème sombre façon classement de fans, proche de Letterboxd.">
+<meta name="description" content="Les livres recommandés ou cités dans les émissions de Wissam Xelka (Rayon X, Talkie-Wiwi), avec fiches, parcours de lecture et minutages des vidéos. Site non officiel.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/bricolage-grotesque@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/bricolage-grotesque@5/800.css">
+<style>
+:root{
+  --fond:#0f1522; --carte:#161e2e; --carte2:#1b2436; --ligne:#263149;
+  --texte:#e6eaf2; --gris:#94a0b8; --encre:#ffffff;
+  --cyan:#43c8f2; --cyan-fonce:#43c8f2; --jaune:#ffd60a;
+  --or:#f2c14e; --argent:#c9d1dc; --bronze:#d08a55;
+  --rayon:16px;
+  --titre:"Bricolage Grotesque", "Inter", system-ui, sans-serif;
+  --corps:"Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--fond);color:var(--texte);font-family:var(--corps);font-size:16.5px;line-height:1.6}
+a{color:var(--cyan)}
+a:hover{color:#fff}
+.wrap{max-width:1100px;margin:0 auto;padding:0 22px}
+.big{font-family:var(--titre);font-weight:800;letter-spacing:-.015em;line-height:1.08;color:#fff;margin:0}
+.big .j,.big .c{color:inherit}
+.tag{display:inline-block;font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--cyan)}
+
+.avis{background:#0a0f19;color:var(--gris);font-size:13px;text-align:center;padding:7px 12px;border-bottom:1px solid var(--ligne)}
+.avis b{color:var(--texte)}
+header.top{position:sticky;top:0;z-index:20;background:rgba(15,21,34,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--ligne)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:10px;padding-bottom:10px}
+.logo{text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo .big{font-size:22px;color:var(--cyan)}
+.logo .tag{color:var(--gris);font-weight:600;text-transform:none;letter-spacing:0;font-size:13.5px}
+nav.menu{display:flex;gap:4px;flex-wrap:wrap}
+nav.menu a{color:var(--texte);text-decoration:none;font-weight:500;font-size:15px;padding:8px 14px;border-radius:10px}
+nav.menu a:hover{background:var(--carte)}
+nav.menu a.on{background:#123445;color:var(--cyan)}
+.burger{display:none;background:var(--carte);border:1px solid var(--ligne);color:var(--texte);border-radius:10px;padding:7px 12px;font:600 14px var(--corps)}
+@media (max-width:760px){
+  .logo .tag{display:none}
+  .burger{display:block}
+  nav.menu{display:none;position:absolute;left:0;right:0;top:100%;background:var(--fond);padding:8px 16px 14px;flex-direction:column;border-bottom:1px solid var(--ligne)}
+  nav.menu.open{display:flex}
+  nav.menu a{font-size:17px}
+}
+main{min-height:70vh;padding-bottom:60px}
+section{padding:30px 0}
+section[id]{scroll-margin-top:72px}
+h1.sec{font-size:clamp(30px,5vw,42px);margin-bottom:8px;color:var(--cyan);text-align:center}
+h2.sec{font-size:clamp(22px,3.4vw,28px);margin-bottom:16px;color:var(--cyan)}
+p.lead{font-size:17px;max-width:680px;color:var(--gris)}
+.centre{text-align:center;margin-left:auto;margin-right:auto}
+.muted{color:var(--gris)}
+
+/* Couvertures typographiques */
+.couv{position:relative;aspect-ratio:2/3;min-height:0;border-radius:6px;padding:10% 10% 9%;display:flex;flex-direction:column;justify-content:space-between;color:#fff;background:var(--tc,#3a5a8c);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.14), 0 8px 20px rgba(0,0,0,.35);overflow:hidden}
+.couv::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6%;background:rgba(0,0,0,.18)}
+.couv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2;background:#fff}
+.couv .ct{font-family:var(--titre);font-weight:800;line-height:1.05;font-size:var(--cs,17px);letter-spacing:-.01em;position:relative;overflow:hidden;display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical}
+.couv .ca{font-size:calc(var(--cs,17px)*.6);font-weight:600;opacity:.85;position:relative}
+.couv .cf{position:relative;width:28%;height:3px;background:rgba(255,255,255,.7)}
+
+/* Accueil */
+.hero{padding:44px 0 10px;text-align:center}
+.hero .big{font-size:clamp(36px,6.5vw,60px);color:var(--cyan)}
+.hero p{max-width:660px;margin:14px auto 0;color:var(--gris);font-size:17px}
+.onglets{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--ligne);margin:26px 0 8px}
+.onglets a{color:var(--texte);text-decoration:none;font-weight:600;font-size:14.5px;padding:10px 14px;border-bottom:2px solid transparent}
+.onglets a:hover{border-color:var(--cyan)}
+.podium{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.pc{display:grid;grid-template-columns:96px 1fr auto;gap:18px;align-items:start;background:var(--carte);border:1px solid var(--m,var(--ligne));border-radius:var(--rayon);padding:20px;text-decoration:none;color:var(--texte)}
+.pc:hover{background:var(--carte2)}
+.pc.p1{grid-column:1/-1;grid-template-columns:130px 1fr auto;box-shadow:0 0 0 1px var(--or), 0 0 34px rgba(242,193,78,.12)}
+.pc .rang{font-size:26px;line-height:1}
+.pc .score{font-family:var(--titre);font-weight:800;font-size:30px;color:var(--m,#fff);white-space:nowrap}
+.pc .score small{display:block;font-family:var(--corps);font-size:12px;font-weight:600;color:var(--gris);text-align:right}
+.pc h3{font-family:var(--titre);font-weight:700;font-size:20px;margin:6px 0 2px;color:#fff}
+.pc.p1 h3{font-size:26px}
+.pc .au{color:var(--gris);font-size:14.5px}
+.pc p{margin:10px 0 0;color:#c6cddb;font-size:15px}
+@media (max-width:760px){.podium{grid-template-columns:1fr}.pc,.pc.p1{grid-template-columns:72px 1fr}.pc .score{grid-column:2;font-size:22px}.pc .couv{--cs:10px!important}.pc .couv .ca{display:none}}
+.chipsE{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.ce{font-size:12.5px;color:var(--gris);border:1px solid var(--ligne);background:#121a29;border-radius:7px;padding:3px 8px}
+.ce b{color:var(--cyan);font-weight:600}
+.classement{width:100%;border-collapse:separate;border-spacing:0;background:var(--carte);border:1px solid var(--ligne);border-radius:var(--rayon);overflow:hidden;margin-top:18px}
+.classement th{text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.07em;color:var(--gris);font-weight:600;padding:12px 16px;border-bottom:1px solid var(--ligne)}
+.classement td{padding:12px 16px;border-bottom:1px solid var(--ligne);vertical-align:middle}
+.classement tr:last-child td{border-bottom:0}
+.classement tr:hover td{background:var(--carte2)}
+.classement .r{color:var(--gris);width:40px;font-weight:600}
+.classement .mc{width:44px}
+.classement .mc .couv{width:38px;--cs:7px;padding:4px;border-radius:3px;box-shadow:none}
+.classement .mc .couv .ca,.classement .mc .couv .cf,.classement .mc .couv .ct{display:none}
+.classement .mc .couv{width:42px;padding:0}
+.classement a.tt{color:#fff;font-weight:600;text-decoration:none}
+.classement a.tt:hover{color:var(--cyan)}
+.classement .s{text-align:right;font-family:var(--titre);font-weight:800;color:var(--cyan);white-space:nowrap}
+@media (max-width:640px){.classement .ch{display:none}}
+.etagere{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:18px;align-items:start}
+.etagere a{text-decoration:none;color:var(--texte)}
+.etagere a .couv{transition:transform .15s ease}
+.etagere a:hover .couv{transform:translateY(-4px)}
+.etagere .lt{font-size:13.5px;font-weight:600;margin-top:8px;line-height:1.3;color:#fff}
+.etagere .la{font-size:12.5px;color:var(--gris)}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;justify-content:center}
+.btn{display:inline-block;font:600 15px var(--corps);text-decoration:none;padding:10px 18px;border-radius:10px;border:1px solid var(--ligne);color:var(--texte);background:var(--carte);cursor:pointer}
+.btn.plein{background:var(--cyan);border-color:var(--cyan);color:#06222e}
+.btn:hover{border-color:var(--cyan);color:#fff}
+.btn.plein:hover{color:#06222e;filter:brightness(1.08)}
+.trois{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media (max-width:860px){.trois{grid-template-columns:1fr}}
+.boite{background:var(--carte);border:1px solid var(--ligne);border-radius:var(--rayon);padding:18px}
+.boite h3{margin:0 0 6px;font-family:var(--titre);font-size:17px;color:#fff}
+.boite p{margin:0;color:#c6cddb}
+
+/* Puces */
+.puces{display:flex;flex-wrap:wrap;gap:6px}
+.puce{font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;background:#1f2a3f;color:#c6cddb;border:1px solid var(--ligne)}
+.puce.wiwi{background:rgba(255,214,10,.12);color:var(--jaune);border-color:rgba(255,214,10,.4)}
+.puce.inv{background:rgba(67,200,242,.1);color:var(--cyan);border-color:rgba(67,200,242,.35)}
+
+/* Liste des livres */
+.filtres{background:var(--carte);border:1px solid var(--ligne);border-radius:var(--rayon);padding:16px;display:grid;gap:14px;margin-bottom:18px}
+.filtres label.titre{display:block;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--gris);margin-bottom:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:600 14px var(--corps);padding:6px 12px;border-radius:999px;border:1px solid var(--ligne);background:#121a29;color:var(--texte);cursor:pointer;text-decoration:none}
+.chip[aria-pressed="true"]{background:#123445;border-color:var(--cyan);color:var(--cyan)}
+a.chip:hover{border-color:var(--cyan)}
+.ligne-f{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr;gap:12px}
+@media (max-width:860px){.ligne-f{grid-template-columns:1fr 1fr}}
+@media (max-width:480px){.ligne-f{grid-template-columns:1fr}}
+.filtres input,.filtres select,.bloc select{width:100%;font:15.5px var(--corps);padding:9px 11px;border-radius:10px;border:1px solid var(--ligne);background:#0f1522;color:var(--texte)}
+input:focus,select:focus,.chip:focus-visible,.btn:focus-visible,a:focus-visible,button:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.resultat{color:var(--gris);margin:0 0 14px}
+.grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:20px 16px;align-items:start}
+.carte{display:block;background:none;border:0;padding:0;margin:0;text-align:left;font:inherit;color:var(--texte);cursor:pointer;text-decoration:none;width:100%}
+.carte .couv{transition:transform .15s ease, box-shadow .15s ease}
+.carte:hover .couv{transform:translateY(-4px)}
+.carte[aria-current="true"] .couv{box-shadow:0 0 0 3px var(--cyan), 0 8px 20px rgba(0,0,0,.35)}
+.carte .lt{font-size:14px;font-weight:600;margin-top:9px;line-height:1.3;color:#fff}
+.carte .la{font-size:12.5px;color:var(--gris)}
+.carte .cnt{font-size:12px;color:var(--cyan);font-weight:600;margin-top:2px}
+
+/* Aperçu */
+.vue{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:22px;align-items:start}
+.apercu{position:sticky;top:76px;border:1px solid var(--ligne);border-radius:var(--rayon);background:var(--carte);overflow:hidden;max-height:calc(100vh - 96px);overflow-y:auto}
+.apercu .haut{display:grid;grid-template-columns:96px 1fr;gap:16px;padding:18px;border-bottom:1px solid var(--ligne);align-items:end}
+.apercu .haut .big{font-size:22px}
+.apercu .haut .par{color:var(--gris);font-weight:500;margin-top:4px;font-size:14.5px}
+.apercu .haut .compte{color:var(--cyan);font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.apercu .corps{padding:16px 18px 18px;display:grid;gap:14px}
+.apercu h4{margin:0 0 4px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--gris)}
+.apercu p{margin:0;color:#c6cddb}
+.apercu .mini{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:14.5px;margin:0}
+.apercu .mini dt{color:var(--gris)}
+.apercu .mini dd{margin:0;font-weight:600}
+.apercu .actions{display:grid;gap:8px}
+.apercu .actions .btn{text-align:center}
+.fermer{display:none}
+.voile{display:none}
+@media (max-width:960px){
+  .vue{grid-template-columns:1fr}
+  .apercu{position:fixed;left:0;right:0;bottom:0;top:auto;z-index:40;max-height:84vh;border-radius:18px 18px 0 0;border-bottom:0;transform:translateY(105%);transition:transform .2s ease}
+  .apercu.ouvert{transform:none}
+  .fermer{display:block;position:absolute;z-index:2;top:10px;right:12px;background:#1f2a3f;color:var(--texte);border:1px solid var(--ligne);border-radius:99px;padding:4px 12px;font:600 14px var(--corps);cursor:pointer}
+  .voile.ouvert{display:block;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:39}
+}
+
+/* Fiche */
+.fil{font-size:14px;color:var(--gris);margin:22px 0 6px}
+.fil a{color:var(--gris)}
+.fiche-tete{display:grid;grid-template-columns:200px 1fr;gap:28px;align-items:end;padding:14px 0 26px}
+@media (max-width:640px){.fiche-tete{grid-template-columns:120px 1fr;gap:18px}}
+.fiche-tete .big{font-size:clamp(30px,5vw,48px)}
+.fiche-tete .par{font-size:18px;font-weight:500;margin-top:8px;color:var(--gris)}
+.fiche{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px;align-items:start}
+@media (max-width:860px){.fiche{grid-template-columns:1fr}}
+.bloc{background:var(--carte);border:1px solid var(--ligne);border-radius:var(--rayon);padding:18px 20px;margin-bottom:14px}
+.bloc h3{font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;margin:0 0 10px;color:var(--cyan)}
+.bloc p{margin:0 0 10px;color:#d3d9e5}
+.bloc p:last-child{margin-bottom:0}
+dl.faits{margin:0;display:grid;grid-template-columns:auto 1fr;gap:8px 14px}
+dl.faits dt{color:var(--gris);font-size:14px}
+dl.faits dd{margin:0;font-weight:600}
+.nv{color:var(--gris);font-weight:400}
+.nv::before{content:"⚠ "}
+.avis-perso{border-color:rgba(255,214,10,.35)}
+.avis-perso .lab{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--jaune);margin-bottom:8px}
+ul.cites{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+ul.cites li{border-top:1px solid var(--ligne);padding-top:10px}
+ul.cites li:first-child{border-top:0;padding-top:0}
+ul.cites .qui{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+ul.cites .qui.wiwi{color:var(--jaune)}
+ul.cites .qui.inv{color:var(--cyan)}
+ul.cites a.lien{font-weight:600;color:#fff}
+ul.cites .note{display:block;color:var(--gris);font-size:14.5px;margin-top:2px}
+.partage{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.suite{display:flex;justify-content:space-between;gap:12px;margin-top:24px;flex-wrap:wrap}
+.libr label{display:block;font-size:14px;color:var(--gris);margin-bottom:6px}
+.libr .btn{margin-top:10px;width:100%;text-align:center}
+.petit{font-size:13.5px;color:var(--gris)}
+.extrait iframe{width:100%;height:520px;border:1px solid var(--ligne);border-radius:10px;background:#fff}
+
+/* Parcours */
+.parcours{background:var(--carte);border:1px solid var(--ligne);border-radius:var(--rayon);margin-bottom:18px;overflow:hidden}
+.parcours .entete{padding:18px 20px;border-bottom:1px solid var(--ligne)}
+.parcours .entete .big{font-size:clamp(22px,3.6vw,28px)}
+.parcours .entete p{margin:6px 0 0;max-width:720px;color:var(--gris)}
+.etapes{display:grid;grid-template-columns:repeat(3,1fr)}
+@media (max-width:860px){.etapes{grid-template-columns:1fr}}
+.etape{padding:16px 20px}
+@media (min-width:861px){.etape+.etape{border-left:1px solid var(--ligne)}}
+@media (max-width:860px){.etape+.etape{border-top:1px solid var(--ligne)}}
+.etape .niv{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--cyan)}
+.etape p{margin:4px 0 10px;color:var(--gris);font-size:14.5px}
+.etape ol{margin:0;padding-left:20px}
+.etape li{margin-bottom:6px}
+.etape li a{color:#fff;text-decoration:none;font-weight:600}
+.etape li a:hover{color:var(--cyan)}
+
+/* Émissions */
+.emis{display:grid;gap:10px}
+.emi{display:grid;grid-template-columns:130px 1fr auto;gap:14px;align-items:center;background:var(--carte);border:1px solid var(--ligne);border-radius:var(--rayon);padding:14px 16px}
+@media (max-width:640px){.emi{grid-template-columns:1fr}}
+.emi h3{margin:0;font-size:16px}
+.emi h3 a{color:#fff;text-decoration:none}
+.emi .muted{font-size:14px}
+
+footer{border-top:1px solid var(--ligne);padding:26px 0 40px;color:var(--gris);font-size:14px}
+footer p{margin:0 0 8px;max-width:800px}
+.vide{padding:30px;text-align:center;border:1px dashed var(--ligne);border-radius:var(--rayon);color:var(--gris);grid-column:1/-1}
+.legende{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.legende li{display:flex;gap:10px;align-items:baseline}
+code{background:#0f1522;padding:2px 6px;border-radius:6px;font-size:14px}
+pre{background:#0f1522;border:1px solid var(--ligne);border-radius:10px;padding:14px;overflow:auto;font-size:13.5px;line-height:1.5}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--cyan);color:#06222e;font-weight:700;padding:10px 16px;border-radius:999px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:50}
+.toast.on{opacity:1}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="avis"><b>Site non officiel</b>, fait par des spectateurs. Wissam Xelka n'est pas l'auteur des livres présentés : il les fait connaître dans ses émissions.</div>
+
+<header class="top">
+  <div class="wrap" style="position:relative">
+    <a class="logo" href="#/" aria-label="Wiwikipédia, accueil">
+      <span class="big">Wiwikipédia</span>
+      <span class="tag">les livres qui passent chez Wissam</span>
+    </a>
+    <button class="burger" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav class="menu" id="menu" aria-label="Navigation principale">
+      <a href="#/" data-r="accueil">Accueil</a>
+      <a href="#/livres" data-r="livres">Les livres</a>
+      <a href="#/parcours" data-r="parcours">Parcours</a>
+      <a href="#/emissions" data-r="emissions">Émissions</a>
+      <a href="#/methode" data-r="methode">Méthode</a>
+    </nav>
+  </div>
+</header>
+
+<main id="app" tabindex="-1"></main>
+
+<footer>
+  <div class="wrap">
+    <p><b style="color:var(--encre)">Wiwikipédia</b> est un site de lecteurs, sans lien avec Wissam Xelka ni avec ses émissions. Les titres, éditeurs et minutages viennent des vidéos et de leurs descriptions. Ce qui n'a pas pu être vérifié est marqué « non vérifié ».</p>
+    <p>Les avis (difficulté, public, apports, limites) sont les nôtres, pas ceux de Wissam ni de ses invités.</p>
+    <p><a href="#/mentions">Mentions légales</a></p>
+  </div>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* =====================================================================
+   DONNÉES — pour ajouter un livre, copier un bloc de BOOKS et le remplir.
+   - Laisser null ce qui n'est pas vérifié : le site affiche « non vérifié ».
+   - refs : [code de l'émission, seconde dans la vidéo ou null, note]
+   - niveau : "Accessible" | "Intermédiaire" | "Exigeant" | null (non évalué)
+   ===================================================================== */
+
+const SOURCES = {
+  bilan:{nom:"Bilan « J'ai lu 34 livres »", date:"14 juin 2026", type:"wiwi", emission:"Bilan de lecture",
+         url:"https://www.youtube.com/watch?v=OjVsMsFDnP0", desc:"Wissam présente lui-même les livres qu'il a lus. Ce sont ses recommandations directes."},
+  rx1:{nom:"Rayon X #1 — Bernard Friot", date:"27 mai 2026", type:"inv", emission:"Rayon X", url:"https://www.youtube.com/watch?v=dkBcQpy7qnQ", desc:"L'économiste parcourt la librairie et parle de ses lectures."},
+  rx2:{nom:"Rayon X #2 — François Bégaudeau", date:"28 juin 2026", type:"inv", emission:"Rayon X", url:"https://www.youtube.com/watch?v=DZ1CIeVXpdo", desc:"L'écrivain parle de ses lectures et de la gauche."},
+  rx3:{nom:"Rayon X #3 — Françoise Vergès", date:"16 août 2026", type:"inv", emission:"Rayon X", url:"https://www.youtube.com/watch?v=-RKFbVeTWxI", desc:"La politologue revient sur les lectures qui ont formé sa pensée décoloniale."},
+  rx4:{nom:"Rayon X #4 — Houria Bouteldja", date:"13 sept. 2026", type:"inv", emission:"Rayon X", url:"https://www.youtube.com/watch?v=OFa-x2UVaTc", desc:"Essais politiques, Maupassant et romans policiers."},
+  rx5:{nom:"Rayon X #5 — Daniel Schneidermann", date:"4 oct. 2026", type:"inv", emission:"Rayon X", url:"https://www.youtube.com/watch?v=OokfhS3JyF8", desc:"Le fondateur d'Arrêt sur images parle des livres qui l'ont marqué, et de bande dessinée."},
+  rx6:{nom:"Rayon X #6 — Aurélien Bellanger", date:"1er nov. 2026", type:"inv", emission:"Rayon X", url:"https://www.youtube.com/watch?v=H0dG0IK33o0", desc:"Le romancier parle de théorie critique, de Houellebecq et de Tchekhov."},
+  rx7:{nom:"Rayon X #7 — Louisa Yousfi", date:"22 nov. 2026", type:"inv", emission:"Rayon X", url:"https://www.youtube.com/watch?v=V2eWyPEe0vs", desc:"L'autrice parle de littérature, de Rimbaud à Édouard Louis."},
+  tw_bahaffou:{nom:"Talkie-Wiwi — Myriam Bahaffou", date:"13 déc. 2026", type:"wiwi", emission:"Talkie-Wiwi", url:"https://www.youtube.com/watch?v=jWmQ8Vm69Vw", desc:"Désir, écoféminismes, antispécisme et idées décoloniales."},
+  tw_sotiris:{nom:"Talkie-Wiwi — Panagiotis Sotiris", date:"9 déc. 2026", type:"wiwi", emission:"Talkie-Wiwi", url:"https://www.youtube.com/watch?v=-IMzJ1tnkRk", desc:"Pourquoi lire Althusser malgré tout."},
+  tw_neveux:{nom:"Talkie-Wiwi — Olivier Neveux", date:"8 nov. 2026", type:"wiwi", emission:"Talkie-Wiwi", url:"https://www.youtube.com/watch?v=jbkTbqMK4DI", desc:"Art, théâtre et politique, autour de Brecht."},
+  tw_jager:{nom:"Talkie-Wiwi — Anton Jäger", date:"11 oct. 2026", type:"wiwi", emission:"Talkie-Wiwi", url:"https://www.youtube.com/watch?v=6FSIBk1CSL8", desc:"Pourquoi la gauche gagne si peu malgré les mobilisations : l'hyperpolitique."},
+  tw_kouvelakis:{nom:"Talkie-Wiwi — Stathis Kouvélakis", date:"28 sept. 2026", type:"wiwi", emission:"Talkie-Wiwi", url:"https://www.youtube.com/watch?v=EetdIoKFm48", desc:"Marx, l'École de Francfort, Syriza et les leçons pour la gauche."},
+  tw_yousfi:{nom:"Talkie-Wiwi — Louisa Yousfi", date:"1er mars 2026", type:"wiwi", emission:"Talkie-Wiwi", url:"https://www.youtube.com/watch?v=Z4gLiFKw3SU", desc:"Antiracisme politique, littérature et La Grande méthode."},
+  tw_ricordeau:{nom:"Talkie-Wiwi — Gwenola Ricordeau", date:"15 févr. 2026", type:"wiwi", emission:"Talkie-Wiwi", url:"https://www.youtube.com/watch?v=kR7zevsXz_A", desc:"L'abolition du système pénal : prisons, police, justice."},
+  tw_chetcuti:{nom:"Talkie-Wiwi — Natacha Chetcuti-Osorovitz", date:"1er févr. 2026", type:"wiwi", emission:"Talkie-Wiwi", url:"https://www.youtube.com/watch?v=Hwx1ZlMuieg", desc:"Lesbianisme matérialiste, Monique Wittig et femmes en prison."},
+  tw_lambert:{nom:"Talkie-Wiwi — Léopold Lambert", date:"21 janv. 2026", type:"wiwi", emission:"Talkie-Wiwi", url:"https://www.youtube.com/watch?v=PxLrzpiYiLA", desc:"Architecture politique et états d'urgence, de l'Algérie à la Kanaky."},
+  tw_dakhlia:{nom:"Talkie-Wiwi — Jocelyne Dakhlia", date:"4 janv. 2026", type:"wiwi", emission:"Talkie-Wiwi", url:"https://www.youtube.com/watch?v=UbnbvZZxYzM", desc:"Femmes, homosexualités et pouvoir : les clichés sur l'Orient."},
+  tw_boukari:{nom:"Talkie-Wiwi — Amzat Boukari-Yabara", date:"16 nov. 2025", type:"wiwi", emission:"Talkie-Wiwi", url:"https://www.youtube.com/watch?v=ezUKAXfvqhc", desc:"Le panafricanisme et la Françafrique."},
+  tw_alestra:{nom:"Talkie-Wiwi — Léane Alestra", date:"1er nov. 2025", type:"wiwi", emission:"Talkie-Wiwi", url:"https://www.youtube.com/watch?v=k2dwTxfdCUk", desc:"Le « féminisme » des fascistes et l'hétérosexualité en question."},
+  tw_burbaumer:{nom:"Talkie-Wiwi — Benjamin Bürbaumer", date:"24 oct. 2025", type:"wiwi", emission:"Talkie-Wiwi", url:"https://www.youtube.com/watch?v=nVXErVlgJys", desc:"Chine contre États-Unis : l'impérialisme vu par un économiste marxiste."},
+  tw_marboeuf:{nom:"Talkie-Wiwi — Olivier Marboeuf", date:"6 oct. 2025", type:"wiwi", emission:"Talkie-Wiwi", url:"https://www.youtube.com/watch?v=iqZvWgusRj8", desc:"La culture comme terrain de lutte antiraciste et décoloniale."},
+  tw_rigouste:{nom:"Talkie-Wiwi — Mathieu Rigouste", date:"28 juil. 2025", type:"wiwi", emission:"Talkie-Wiwi", url:"https://www.youtube.com/watch?v=Z__upj8g_10", desc:"Police, armée et contre-révolution."},
+  tw_joan:{nom:"Talkie-Wiwi — Joan", date:"8 mai 2026", type:"wiwi", emission:"Talkie-Wiwi", url:"https://www.youtube.com/watch?v=xskqtkPbOcw", desc:"Autodéfense populaire, écologie et luttes anticoloniales à La Réunion."},
+  tw_assoun:{nom:"Talkie-Wiwi — Simon Assoun", date:"11 janv. 2026", type:"wiwi", emission:"Talkie-Wiwi", url:"https://www.youtube.com/watch?v=98l1dNJRyXo", desc:"Identités juives, antisionisme et luttes révolutionnaires."},
+  tw_schiappa:{nom:"Talkie-Wiwi — Jean-Marc Schiappa", date:"28 nov. 2025", type:"wiwi", emission:"Talkie-Wiwi", url:"https://www.youtube.com/watch?v=hrX4zz-taYM", desc:"Faut-il défendre la Révolution française ?"},
+  tw_braun:{nom:"Talkie-Wiwi — Henri Braun", date:"14 oct. 2025", type:"wiwi", emission:"Talkie-Wiwi", url:"https://www.youtube.com/watch?v=1p5A0xUikcE", desc:"Un avocat sur le droit, la justice et l'antitziganisme."},
+  tw_boni:{nom:"Talkie-Wiwi — Livio Boni", date:"17 juil. 2025", type:"wiwi", emission:"Talkie-Wiwi", url:"https://www.youtube.com/watch?v=pzA56oA4Fjg", desc:"Psychanalyse et marxisme."},
+  tw_soumahoro:{nom:"Talkie-Wiwi — Maboula Soumahoro", date:"3 juil. 2025", type:"wiwi", emission:"Talkie-Wiwi", url:"https://www.youtube.com/watch?v=iBEJWjqlCrU", desc:"Identités, féminismes et diasporas noires."},
+  tw_renault:{nom:"Talkie-Wiwi — Matthieu Renault", date:"25 juin 2025", type:"wiwi", emission:"Talkie-Wiwi", url:"https://www.youtube.com/watch?v=PpBQ4_eaRi0", desc:"Décoloniser le marxisme : Lénine, Fanon, C. L. R. James, Kollontaï."},
+  tw_ajari2:{nom:"Talkie-Wiwi — Norman Ajari (2e partie)", date:"30 avr. 2025", type:"wiwi", emission:"Talkie-Wiwi", url:"https://www.youtube.com/watch?v=6h1SYSX0yG4", desc:"Théories radicales noires et technofascisme."},
+  tw_calderaro:{nom:"Talkie-Wiwi — Charlène Calderaro", date:"22 avr. 2025", type:"wiwi", emission:"Talkie-Wiwi", url:"https://www.youtube.com/watch?v=cEBPnLhJC40", desc:"Les féministes face à l'extrême droite."},
+  tw_manessis:{nom:"Talkie-Wiwi — Dimitri Manessis", date:"24 mars 2025", type:"wiwi", emission:"Talkie-Wiwi", url:"https://www.youtube.com/watch?v=e8Ih0t7DEzo", desc:"Le communisme dans l'entre-deux-guerres."},
+  tw_rosato:{nom:"Talkie-Wiwi — Marlène Rosato", date:"12 mars 2025", type:"wiwi", emission:"Talkie-Wiwi", url:"https://www.youtube.com/watch?v=LZoragQwB28", desc:"Sortir de l'Union européenne et de l'OTAN ?"},
+  tw_schneidermann:{nom:"Talkie-Wiwi — Daniel Schneidermann", date:"6 févr. 2025", type:"wiwi", emission:"Talkie-Wiwi", url:"https://www.youtube.com/watch?v=_Ycqoj-dTL0", desc:"Charlie ou « charliste » ?"},
+  tw_merteuil:{nom:"Talkie-Wiwi — Morgane Merteuil", date:"31 janv. 2025", type:"wiwi", emission:"Talkie-Wiwi", url:"https://www.youtube.com/watch?v=k6b8G1XU13Q", desc:"Féminisme marxiste : reproduction sociale, travail du sexe, racisme."},
+  tw_gallo:{nom:"Talkie-Wiwi — Davide Gallo Lassere et le Séminaire Capitalisme cognitif", date:"30 déc. 2024", type:"wiwi", emission:"Talkie-Wiwi", url:"https://www.youtube.com/watch?v=37utKH9s5wc", desc:"Opéraïsme, autonomie et marxisme italien."},
+  tw_oualdi:{nom:"Talkie-Wiwi — M'hamed Oualdi", date:"10 déc. 2024", type:"wiwi", emission:"Talkie-Wiwi", url:"https://www.youtube.com/watch?v=Q6_HE688q_0", desc:"Ce que l'on sait vraiment de « l'esclavage musulman »."},
+  tw_olivet:{nom:"Talkie-Wiwi — Fabrice Olivet", date:"14 nov. 2024", type:"wiwi", emission:"Talkie-Wiwi", url:"https://www.youtube.com/watch?v=jxaW3gflpPQ", desc:"La guerre aux drogues, une guerre raciale ?"},
+  tw_bouteldja:{nom:"Talkie-Wiwi — Houria Bouteldja et Ariella Aïsha Azoulay", date:"6 nov. 2024", type:"wiwi", emission:"Talkie-Wiwi", url:"https://www.youtube.com/watch?v=04v1VcsmkIA", desc:"Comment combattre vraiment l'antisémitisme."},
+  tw_martinez:{nom:"Talkie-Wiwi — Luis Martínez Andrade", date:"16 oct. 2024", type:"wiwi", emission:"Talkie-Wiwi", url:"https://www.youtube.com/watch?v=heOx48YJ2TA", desc:"Chrétiens marxistes et théologie de la libération."},
+  tw_nadav:{nom:"Talkie-Wiwi — Nadav (Tsedek)", date:"3 oct. 2024", type:"wiwi", emission:"Talkie-Wiwi", url:"https://www.youtube.com/watch?v=Q_EmzlBkkhQ", desc:"Israélien et antisioniste."},
+  tw_rebucini:{nom:"Talkie-Wiwi — Gianfranco Rebucini", date:"23 sept. 2024", type:"wiwi", emission:"Talkie-Wiwi", url:"https://www.youtube.com/watch?v=nTKC0Hw-UAg", desc:"Homosexualités au Maghreb, homonationalisme et Gramsci."},
+  tw_ajari1:{nom:"Talkie-Wiwi — Norman Ajari", date:"20 févr. 2025", type:"wiwi", emission:"Talkie-Wiwi", url:"https://www.youtube.com/watch?v=VW43QMeKV4Y", desc:"Négrophobie et afro-pessimisme."}
+};
+
+const THEMES = ["Palestine","Antifascisme","Théorie marxiste","Féminismes","Antiracisme et décolonial","Prisons et police","Philosophie","Histoire","Culture pop"];
+
+const BOOKS = [
+  {id:"rester-barbare", isbn:"9782358722193", cover:"https://lafabrique.fr/wp-content/uploads/2022/02/FAB_21_11x16_8_YOUSFI_Barbare.jpg", titre:"Rester barbare", auteur:"Louisa Yousfi", editeur:"La Fabrique", annee:2022, pages:128, prix:"10 €",
+   themes:["Antiracisme et décolonial"], niveau:"Accessible",
+   resume:"Un essai court qui part d'écrivains comme Kateb Yacine, Chester Himes ou Toni Morrison pour défendre une idée : les descendants de l'immigration coloniale n'ont pas à se « civiliser » pour être acceptés. La part « barbare » qu'on leur reproche peut devenir une force politique et littéraire.",
+   pourqui:"Pour qui veut une porte d'entrée dans la pensée décoloniale par la littérature plutôt que par la théorie.",
+   apport:"Écrit comme un texte littéraire autant que politique. C'est aussi le livre le plus cité d'une émission à l'autre, avec La Grande méthode.",
+   limites:"Le ton est volontairement polémique. Il faut connaître un peu les auteurs cités pour en profiter pleinement.",
+   refs:[["tw_gallo",8565,"Un des invités : il a été impressionné par ce livre."],["rx4",1505,"Houria Bouteldja le présente avec La Grande méthode."],["rx5",934,"Daniel Schneidermann en parle."],["rx7",null,"Émission avec l'autrice."],["tw_yousfi",null,"Talkie-Wiwi avec l'autrice."]]},
+  {id:"grande-methode", isbn:"9782358723145", cover:"https://lafabrique.fr/wp-content/uploads/2025/12/YOUSFI_methode_COVER-676x1024.jpg", titre:"La Grande méthode", auteur:"Louisa Yousfi", editeur:"La Fabrique", annee:2026, pages:152, prix:"15 €", extrait:"https://lafabrique.fr/wp-content/uploads/2025/12/La-grande-méthode-en-grand-BAT3-pages-19-24.pdf",
+   themes:["Antiracisme et décolonial"], niveau:null,
+   resume:"Le deuxième livre de l'autrice après Rester barbare, cette fois sous forme de récit. Une famille issue de l'immigration algérienne ramène le corps du père pour l'enterrer en Algérie, et le voyage est traversé d'apparitions : ce qui ressurgit, c'est ce que l'exil n'a pas réussi à effacer.",
+   pourqui:null, apport:"Le livre qui revient le plus souvent : Wissam le recommande dans son bilan, et quatre invités de Rayon X en parlent.", limites:null,
+   refs:[["tw_neveux",null,"Cité par Olivier Neveux."],["tw_yousfi",4203,"Talkie-Wiwi avec l'autrice, consacré au livre."],["bilan",936,"Dans les livres lus et recommandés par Wissam."],["rx2",381,"Évoqué par François Bégaudeau."],["rx3",725,"Cité par Françoise Vergès."],["rx4",1505,"Cité par Houria Bouteldja."],["rx5",972,"Cité par Daniel Schneidermann."],["rx7",null,"Émission avec l'autrice."]]},
+  {id:"lutter-en-rupture", titre:"Lutter en rupture, lutter en solidarité", auteur:"Collectif Tsedek", editeur:"Premiers Matins de Novembre", annee:2026, pages:113, prix:"13 €",
+   themes:["Palestine","Antiracisme et décolonial"], niveau:"Accessible",
+   resume:"Le texte d'un collectif juif décolonial français, préfacé par Judith Butler. Résumé détaillé non vérifié.",
+   pourqui:"Pour qui veut entendre une voix juive antisioniste et décoloniale dans le débat français.",
+   apport:"Court, et c'est le premier livre que Wissam présente dans son bilan.", limites:null,
+   refs:[["bilan",121,"Premier livre présenté par Wissam dans son bilan."]]},
+  {id:"sionisme-victimes-juives", titre:"Le sionisme du point de vue de ses victimes juives", auteur:"Ella Shohat", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Palestine","Antiracisme et décolonial","Histoire"], niveau:"Intermédiaire",
+   resume:"Un texte classique de la chercheuse Ella Shohat, d'abord paru en anglais en 1988. Elle montre que le projet sioniste, pensé depuis l'Europe, a aussi marginalisé les Juifs arabes et orientaux arrivés en Israël.",
+   pourqui:"Pour qui s'intéresse à l'histoire d'Israël vue depuis les Juifs orientaux, les Mizrahim.",
+   apport:"Il sort d'un face-à-face simple entre « Juifs » et « Arabes ».", limites:"Le texte date de la fin des années 1980. Pour la période récente, il faut le compléter.",
+   refs:[["bilan",253,"Recommandé par Wissam dans son bilan."]]},
+  {id:"palestine-capitalisme", isbn:"9782354803353", titre:"Résister à l'effacement. La Palestine et la lutte contre le capitalisme mondial", auteur:"Adam Hanieh, Robert Knox, Rafeef Ziadah", editeur:"Éditions Amsterdam", annee:2026, pages:128, prix:null,
+   themes:["Palestine","Théorie marxiste"], niveau:null,
+   resume:"Comme le titre l'annonce, le livre relie la question palestinienne à l'économie mondiale. Résumé détaillé non vérifié.",
+   pourqui:null, apport:"Recommandé par Wissam, qui le cite sous le titre « La Palestine au cœur du capitalisme mondial », et évoqué chez Bégaudeau.", limites:null,
+   refs:[["bilan",1245,"Recommandé par Wissam dans son bilan."],["rx2",435,"Évoqué avec François Bégaudeau."]]},
+  {id:"pour-la-palestine-comme-pour-la-terre", isbn:"9782358722919", cover:"https://lafabrique.fr/wp-content/uploads/2024/10/FAB_24_11x16_8_MALM_Palestine_2.jpg", titre:"Pour la Palestine comme pour la Terre", auteur:"Andreas Malm", editeur:"La Fabrique", annee:2025, pages:168, prix:"14 €",
+   themes:["Palestine"], niveau:null,
+   resume:"Le livre fait le lien entre la cause palestinienne et la lutte écologique. Résumé détaillé non vérifié.",
+   pourqui:null, apport:null, limites:null,
+   refs:[["rx6",693,"Cité par Aurélien Bellanger."]]},
+  {id:"histoire-profane-palestine", titre:"Pour une histoire profane de la Palestine", auteur:"Lotfallah Soliman", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Palestine","Histoire"], niveau:null,
+   resume:"Une histoire de la Palestine qui se veut « profane », c'est-à-dire non religieuse. Résumé détaillé non vérifié.",
+   pourqui:null, apport:"Un livre dont Bernard Friot avait parlé à Wissam avant l'émission.", limites:null,
+   refs:[["rx1",1319,"Évoqué avec Bernard Friot."]]},
+  {id:"les-irresponsables", isbn:"9782073061195", cover:"https://covers.openlibrary.org/b/isbn/9782073061195-L.jpg", titre:"Les Irresponsables. Qui a porté Hitler au pouvoir ?", auteur:"Johann Chapoutot", editeur:"Gallimard", annee:2025, pages:304, prix:null,
+   themes:["Antifascisme","Histoire"], niveau:"Accessible",
+   resume:"L'historien raconte les mois qui ont précédé l'arrivée de Hitler au pouvoir en 1933. Il montre le rôle de la droite classique, persuadée de pouvoir le manipuler.",
+   pourqui:"Pour qui veut comprendre comment un parti d'extrême droite arrive au pouvoir par les institutions.",
+   apport:"Un récit précis, qui pousse le lecteur à faire lui-même les parallèles avec aujourd'hui. Daniel Schneidermann le trouve « magistral ».",
+   limites:"C'est un livre d'histoire allemande : les comparaisons avec la France restent à la charge du lecteur.",
+   refs:[["rx5",494,"Daniel Schneidermann : « C'était magistral »."]]},
+  {id:"fascisme-tardif", titre:"Fascisme tardif", auteur:"Alberto Toscano", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Antifascisme","Antiracisme et décolonial"], niveau:"Exigeant",
+   resume:"Le philosophe relit l'extrême droite d'aujourd'hui avec les penseurs noirs et anticoloniaux, qui avaient vu dans la violence coloniale et raciale les racines du fascisme.",
+   pourqui:"Pour qui a déjà lu sur le fascisme et cherche une autre grille de lecture.",
+   apport:"Il déplace la question « est-ce le retour des années 1930 ? » vers l'histoire coloniale.", limites:"Un essai théorique et dense, avec beaucoup de références.",
+   refs:[["tw_ajari2",8078,"Norman Ajari : il « analyse très bien ça »."],["bilan",4347,"Recommandé par Wissam dans son bilan."]]},
+  {id:"technofascisme", titre:"Technofascisme. Le nouveau rêve de la suprématie blanche", auteur:"Norman Ajari", editeur:null, annee:null, pages:null, prix:"16 €",
+   themes:["Antifascisme"], niveau:null,
+   resume:"Résumé non vérifié.", pourqui:null, apport:"Recommandé par Wissam et cité par François Bégaudeau.", limites:null,
+   refs:[["bilan",622,"Recommandé par Wissam dans son bilan."],["rx2",758,"Cité par François Bégaudeau."]]},
+  {id:"ecofascismes", isbn:"9782492665110", titre:"Écofascismes", auteur:"Antoine Dubiau", editeur:"Grevis", annee:2022, pages:204, prix:null,
+   themes:["Antifascisme"], niveau:null,
+   resume:"Le livre étudie comment l'extrême droite s'empare de l'écologie. Résumé détaillé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["rx6",583,"Évoqué par Aurélien Bellanger."]]},
+  {id:"se-defendre", titre:"Se défendre. Une philosophie de la violence", auteur:"Elsa Dorlin", editeur:"La Découverte (Zones)", annee:2017, pages:null, prix:null,
+   themes:["Féminismes","Antiracisme et décolonial","Antifascisme"], niveau:"Intermédiaire",
+   resume:"La philosophe retrace qui a eu le droit de se défendre et qui en a été privé : esclaves, colonisés, femmes. Elle montre aussi comment ces groupes ont inventé des façons de résister.",
+   pourqui:"Pour qui s'interroge sur la violence et l'autodéfense dans les luttes.",
+   apport:"Une histoire qui va de l'esclavage aux luttes féministes et antiracistes.", limites:"Certains chapitres sont très philosophiques.",
+   refs:[["bilan",411,"Recommandé par Wissam dans son bilan."]]},
+  {id:"ventre-des-femmes", titre:"Le Ventre des femmes", auteur:"Françoise Vergès", editeur:"Albin Michel", annee:2017, pages:null, prix:null,
+   themes:["Féminismes","Antiracisme et décolonial","Histoire"], niveau:"Accessible",
+   resume:"L'enquête part d'un scandale des années 1970 à La Réunion : des milliers d'avortements et de stérilisations pratiqués sans consentement. Vergès y lit une politique coloniale du corps des femmes.",
+   pourqui:"Pour découvrir le féminisme décolonial à partir d'un cas précis.",
+   apport:"Une histoire peu connue en France métropolitaine.", limites:null,
+   refs:[["rx3",13,"Présenté par l'autrice au début de l'émission."]]},
+  {id:"theorie-feministe-violence", titre:"Une théorie féministe de la violence", auteur:"Françoise Vergès", editeur:"La Fabrique", annee:2020, pages:null, prix:null,
+   themes:["Féminismes","Antiracisme et décolonial"], niveau:"Intermédiaire",
+   resume:"L'autrice critique un féminisme qui compte sur la police et la prison pour protéger les femmes. Elle relie les violences faites aux femmes à des violences plus larges : économiques, raciales, coloniales.",
+   pourqui:"Pour qui s'intéresse aux débats entre féminismes.", apport:null, limites:"Une prise de position assumée dans un débat qui divise.",
+   refs:[["rx3",47,"Présenté par l'autrice."]]},
+  {id:"capitalisme-patriarcal", titre:"Le Capitalisme patriarcal", auteur:"Silvia Federici", editeur:"La Fabrique", annee:2019, pages:null, prix:null,
+   themes:["Féminismes","Théorie marxiste"], niveau:"Intermédiaire",
+   resume:"Federici relit Marx d'un point de vue féministe. Selon elle, le capitalisme repose sur le travail domestique non payé des femmes.",
+   pourqui:"Pour qui veut relier féminisme et marxisme.", apport:"Houria Bouteldja le juge « très très bien ».", limites:null,
+   refs:[["rx4",1717,"Houria Bouteldja : « Très très bien »."]]},
+  {id:"pensee-straight", titre:"La Pensée straight", auteur:"Monique Wittig", editeur:"Éditions Amsterdam", annee:null, pages:null, prix:null,
+   themes:["Féminismes"], niveau:"Exigeant",
+   resume:"Une série d'essais classiques. Wittig y décrit l'hétérosexualité comme un régime politique, et non comme une simple orientation.",
+   pourqui:"Pour qui veut lire un texte fondateur des pensées lesbiennes et queer.", apport:"Des formules restées célèbres.", limites:"Un style théorique, parfois abrupt.",
+   refs:[["bilan",2840,"Recommandé par Wissam dans son bilan."],["tw_chetcuti",null,"Lien donné dans la description du Talkie-Wiwi avec Natacha Chetcuti-Osorovitz."]]},
+  {id:"paillettes-compost", titre:"Des paillettes sur le compost", auteur:"Myriam Bahaffou", editeur:null, annee:2022, pages:208, prix:null,
+   themes:["Féminismes","Antiracisme et décolonial"], niveau:"Accessible",
+   resume:"Un livre sur l'écoféminisme vécu au quotidien, écrit à la première personne. Résumé détaillé non vérifié.",
+   pourqui:null, apport:"Livre de l'invitée d'un Talkie-Wiwi : Wissam le présente avec elle.", limites:null,
+   refs:[["tw_bahaffou",0,"Talkie-Wiwi avec l'autrice : elle présente ses livres au début."]]},
+  {id:"eropolitique", titre:"Éropolitique. Écoféminismes, désirs, révolutions", auteur:"Myriam Bahaffou", editeur:"Le Passager clandestin", annee:2025, pages:286, prix:null,
+   themes:["Féminismes"], niveau:null,
+   resume:"Résumé non vérifié.", pourqui:null, apport:"Livre de l'invitée d'un Talkie-Wiwi : Wissam le présente avec elle.", limites:null,
+   refs:[["tw_bahaffou",0,"Talkie-Wiwi avec l'autrice : elle présente ses livres au début."]]},
+  {id:"luttes-de-classes-france", titre:"Les Luttes de classes en France", auteur:"Karl Marx", editeur:"Éditions sociales", annee:1850, pages:null, prix:null,
+   themes:["Théorie marxiste","Histoire"], niveau:"Intermédiaire",
+   resume:"Marx analyse à chaud la révolution de 1848 et la Deuxième République, dans des articles écrits pour la presse.",
+   pourqui:"Pour commencer Marx par un texte concret plutôt que par Le Capital.",
+   apport:"Bernard Friot le conseille comme porte d'entrée, avec Le 18 Brumaire de Louis Bonaparte et La Guerre civile en France.",
+   limites:"Il faut quelques repères sur l'histoire de France au XIXe siècle.",
+   refs:[["rx1",440,"Bernard Friot : par où commencer Marx."]]},
+  {id:"communisme-qui-vient", titre:"Le Communisme qui vient", auteur:"Bernard Friot et Bernard Vasseur", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Théorie marxiste"], niveau:null,
+   resume:"Un livre de Bernard Friot, coécrit avec Bernard Vasseur. Résumé détaillé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["rx1",884,"Présenté par Bernard Friot."]]},
+  {id:"communisme-salaire-friot", titre:"Communisme et salaire chez Bernard Friot", auteur:"Pierre Lemaillier (orthographe à vérifier)", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Théorie marxiste"], niveau:null,
+   resume:"Un livre consacré aux idées de Bernard Friot sur le salaire. Résumé détaillé non vérifié.", pourqui:null,
+   apport:"Recommandé par Wissam et montré lors de l'émission avec Bernard Friot.", limites:null,
+   refs:[["bilan",4585,"Recommandé par Wissam dans son bilan."],["rx1",1849,"Montré pendant l'émission avec Bernard Friot (minutage relevé par un spectateur)."]]},
+  {id:"marxisme-ecologique", titre:"Découvrir le marxisme écologique", auteur:"Alexis Cukier et Paul Guillibert", editeur:"Éditions sociales", annee:null, pages:null, prix:null,
+   themes:["Théorie marxiste"], niveau:"Accessible",
+   resume:"Un livre d'initiation qui présente les auteurs et les textes du marxisme écologique. Résumé détaillé non vérifié.", pourqui:"Pour une première approche.", apport:null, limites:null,
+   refs:[["bilan",3625,"Recommandé par Wissam dans son bilan."]]},
+  {id:"etat-pouvoir-socialisme", titre:"L'État, le pouvoir, le socialisme", auteur:"Nicos Poulantzas", editeur:"PUF", annee:1978, pages:null, prix:null,
+   themes:["Théorie marxiste"], niveau:"Exigeant",
+   resume:"Le dernier grand livre du sociologue grec. Il y analyse l'État moderne comme un rapport de forces entre les classes, et non comme un simple instrument de la bourgeoisie.",
+   pourqui:"Pour lecteurs et lectrices déjà à l'aise avec le marxisme.",
+   apport:"Houria Bouteldja dit s'en être servie pour écrire Beaufs et barbares.",
+   limites:"Elle le résume elle-même : « gros livre de marxiste, faut vraiment s'accrocher ».",
+   refs:[["rx4",919,"Houria Bouteldja : « Faut vraiment s'accrocher »."]]},
+  {id:"francois-et-ses-freres", isbn:"9791094512470", cover:"https://i0.wp.com/editionslatempete.com/wp-content/uploads/2026/01/prov_francois.jpg?fit=700%2C1050&ssl=1", titre:"François et ses frères. Biographie collective de François d'Assise", auteur:"Sylvain Piron", editeur:"Éditions la Tempête", annee:2026, pages:336, prix:"22 €",
+   themes:["Histoire"], niveau:null,
+   resume:"L'historien raconte François d'Assise à travers la petite bande de jeunes en rupture avec leurs familles qui l'entouraient au départ. Il suit, à partir d'une lecture serrée des sources, ce mouvement naissant puis sa mise au pas par l'Église.",
+   pourqui:null,
+   apport:"Un livre que Wissam aime particulièrement : il le présente dans son bilan, l'offre à Bernard Friot pendant Rayon X, et Aurélien Bellanger en parle aussi.", limites:null,
+   refs:[["bilan",1802,"Recommandé par Wissam dans son bilan."],["rx1",2641,"Wissam l'offre à Bernard Friot."],["rx6",3965,"Cité avec Aurélien Bellanger."]]},
+  {id:"jamais-eu-occident", titre:"Il n'y a jamais eu d'Occident", auteur:"David Graeber", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Histoire"], niveau:"Accessible",
+   resume:"Un essai de l'anthropologue. Il conteste l'idée que la démocratie serait une invention de « l'Occident » : des pratiques de délibération collective existent partout dans l'histoire.",
+   pourqui:"Pour qui veut un texte court et stimulant sur la démocratie.", apport:"Il remet en cause une idée reçue très répandue.", limites:"Un essai d'intervention plutôt qu'une somme savante.",
+   refs:[["bilan",4803,"Dernier livre présenté par Wissam dans son bilan."]]},
+  {id:"1492-occultation", titre:"1492. L'occultation de l'autre", auteur:"Enrique Dussel", editeur:null, annee:1992, pages:null, prix:null,
+   themes:["Histoire","Antiracisme et décolonial"], niveau:"Exigeant",
+   resume:"Le philosophe argentin fait naître la modernité européenne avec la conquête des Amériques. Selon lui, l'Europe s'est construite en niant l'« autre » qu'elle colonisait.",
+   pourqui:"Pour qui veut remonter aux sources de la pensée décoloniale latino-américaine.", apport:null, limites:"Une écriture philosophique exigeante.",
+   refs:[["bilan",1075,"Recommandé par Wissam dans son bilan."]]},
+  {id:"croisades-arabes", titre:"Les Croisades vues par les Arabes", auteur:"Amin Maalouf", editeur:"JC Lattès", annee:1983, pages:null, prix:null,
+   themes:["Histoire"], niveau:"Accessible",
+   resume:"Maalouf raconte les croisades à partir des chroniqueurs arabes de l'époque, comme un récit.",
+   pourqui:"Pour tout public : se lit comme un roman.", apport:"Il inverse le point de vue habituel des manuels.", limites:"Un récit de vulgarisation plutôt qu'un travail d'historien.",
+   refs:[["rx3",2248,"Cité par Françoise Vergès."]]},
+  {id:"etrange-defaite", titre:"L'Étrange Défaite", auteur:"Marc Bloch", editeur:"Gallimard (Folio)", annee:1946, pages:null, prix:null,
+   themes:["Histoire","Antifascisme"], niveau:"Accessible",
+   resume:"L'historien écrit en 1940, à chaud, pour comprendre l'effondrement de la France face à l'Allemagne. Il a été fusillé par les nazis en 1944, et le livre est paru après sa mort.",
+   pourqui:"Pour tout public curieux d'histoire.", apport:"Daniel Schneidermann le trouve « extraordinaire ».", limites:null,
+   refs:[["rx5",1903,"Cité par Daniel Schneidermann."]]},
+  {id:"contrat-racial", titre:"Le Contrat racial", auteur:"Charles W. Mills", editeur:null, annee:1997, pages:null, prix:null,
+   themes:["Antiracisme et décolonial","Histoire"], niveau:"Intermédiaire",
+   resume:"Le philosophe relit les grandes théories du « contrat social ». Pour lui, l'ordre politique moderne repose aussi sur un contrat implicite entre Blancs, au détriment des autres.",
+   pourqui:"Pour qui a des bases en philosophie politique.", apport:null, limites:null,
+   refs:[["rx6",824,"Cité par Aurélien Bellanger."]]},
+  {id:"discours-colonialisme", titre:"Discours sur le colonialisme", auteur:"Aimé Césaire", editeur:"Présence africaine", annee:1950, pages:null, prix:null,
+   themes:["Antiracisme et décolonial","Histoire","Antifascisme"], niveau:"Accessible",
+   resume:"Un pamphlet très court. Césaire y affirme que la colonisation « décivilise » le colonisateur, et que le nazisme a appliqué à l'Europe des méthodes déjà utilisées dans les colonies.",
+   pourqui:"Pour tout public : quelques dizaines de pages.", apport:"Un texte fondateur, souvent cité.", limites:null,
+   refs:[["rx6",852,"Cité par Aurélien Bellanger."]]},
+  {id:"peau-noire", titre:"Peau noire, masques blancs", auteur:"Frantz Fanon", editeur:"Seuil", annee:1952, pages:null, prix:null,
+   themes:["Antiracisme et décolonial"], niveau:"Intermédiaire",
+   resume:"Le premier livre du psychiatre martiniquais. Il y décrit les effets psychiques du racisme et de la colonisation sur les colonisés.",
+   pourqui:"Pour découvrir Fanon.", apport:null, limites:"Certains passages de psychanalyse sont datés.",
+   refs:[["tw_renault",452,"Cité par Matthieu Renault."],["tw_boni",null,"Cité par Livio Boni."],["rx3",1047,"Cité par Françoise Vergès."]]},
+  {id:"damnes-de-la-terre", titre:"Les Damnés de la terre", auteur:"Frantz Fanon", editeur:"La Découverte", annee:1961, pages:null, prix:null,
+   themes:["Antiracisme et décolonial","Histoire"], niveau:"Intermédiaire",
+   resume:"Écrit pendant la guerre d'Algérie, le livre analyse la violence coloniale, la lutte de libération et les pièges qui attendent les pays devenus indépendants.",
+   pourqui:"Pour qui veut lire un classique des luttes anticoloniales.", apport:null, limites:"Le premier chapitre, sur la violence, est souvent lu seul et hors de son contexte.",
+   refs:[["tw_rigouste",1725,"Une des lectures qui ont marqué Mathieu Rigouste."],["tw_ajari2",1217,"Norman Ajari : « pas un livre qui te laisse indifférent »."],["tw_renault",459,"La lecture par laquelle Matthieu Renault a commencé."],["rx2",96,"Cité par François Bégaudeau."]]},
+  {id:"du-mepris", isbn:"9782487871038", titre:"Du mépris", auteur:"François Bégaudeau", editeur:"Cause perdue", annee:2026, pages:160, prix:"15 €",
+   themes:["Antiracisme et décolonial"], niveau:null,
+   resume:"Un essai qui prend le contre-pied d'une idée reçue : le mépris, quand il vise ceux d'en haut, serait une arme politique pour ceux d'en bas.", pourqui:null, apport:"Le livre de l'invité du Rayon X #2, dont Houria Bouteldja parle aussi.", limites:null,
+   refs:[["rx2",21,"Présenté au début de l'émission."],["rx4",2556,"Houria Bouteldja en parle."]]},
+  {id:"brecht-neveux", isbn:"9782358723169", cover:"https://lafabrique.fr/wp-content/uploads/2025/11/FAB_26_14x22_5_NEVEUX_Brecht-637x1024.jpg", titre:"Brecht et les mauvais temps nouveaux", auteur:"Olivier Neveux", editeur:"La Fabrique", annee:2026, pages:316, prix:null,
+   themes:["Antifascisme","Théorie marxiste"], niveau:null,
+   resume:"Un essai sur Bertolt Brecht. Résumé détaillé non vérifié.", pourqui:null,
+   apport:"Cité par Françoise Vergès. L'auteur est aussi l'invité d'un Talkie-Wiwi.", limites:null,
+   refs:[["tw_neveux",null,"Talkie-Wiwi avec l'auteur."],["rx3",168,"Cité par Françoise Vergès."]]},
+  {id:"hyperpolitique", titre:"Hyperpolitique", auteur:"Anton Jäger", editeur:"La Découverte", annee:2026, pages:null, prix:null,
+   themes:["Théorie marxiste"], niveau:"Intermédiaire",
+   resume:"Le chercheur décrit notre époque comme celle de l'« hyperpolitique » : beaucoup d'indignation et de mobilisation, mais peu d'organisations durables comme les partis ou les syndicats.",
+   pourqui:"Pour qui se demande pourquoi l'engagement en ligne change si peu de choses.", apport:"Un concept utile pour parler de la politique sur les réseaux sociaux.", limites:null,
+   refs:[["tw_jager",0,"Talkie-Wiwi avec l'auteur."]]},
+  {id:"decouvrir-althusser", titre:"Découvrir Althusser", auteur:"Panagiotis Sotiris", editeur:"Éditions sociales", annee:null, pages:null, prix:null,
+   themes:["Théorie marxiste"], niveau:null,
+   resume:"Une introduction à la pensée du philosophe marxiste Louis Althusser. Résumé détaillé non vérifié.", pourqui:null, apport:"Livre de l'invité·e d'un Talkie-Wiwi, cité dans la description de l'épisode.", limites:null,
+   refs:[["tw_sotiris",null,"Wissam le trouve « super pratique »."],["tw_sotiris",null,"Talkie-Wiwi avec l'auteur."]]},
+  {id:"contre-theatre-politique", titre:"Contre le théâtre politique", auteur:"Olivier Neveux", editeur:"La Fabrique", annee:null, pages:null, prix:null,
+   themes:["Culture pop","Théorie marxiste"], niveau:null,
+   resume:"Un essai critique sur ce que l'institution culturelle fait du « théâtre politique ». Résumé détaillé non vérifié.", pourqui:null, apport:"Livre de l'invité·e d'un Talkie-Wiwi, cité dans la description de l'épisode.", limites:null,
+   refs:[["tw_neveux",1954,"Le livre est discuté à ce moment de l'épisode."]]},
+  {id:"critique-defaite", titre:"La Critique défaite. Émergence et domestication de la théorie critique", auteur:"Stathis Kouvélakis", editeur:"Éditions Amsterdam", annee:null, pages:null, prix:null,
+   themes:["Théorie marxiste"], niveau:null,
+   resume:"Un livre sur l'École de Francfort et le devenir de la théorie critique. Résumé détaillé non vérifié.", pourqui:null, apport:"Livre de l'invité·e d'un Talkie-Wiwi, cité dans la description de l'épisode.", limites:null,
+   refs:[["tw_kouvelakis",2040,"Partie de l'épisode sur l'École de Francfort."]]},
+  {id:"philosophie-revolution", titre:"Philosophie et révolution. De Kant à Marx", auteur:"Stathis Kouvélakis", editeur:"La Fabrique", annee:null, pages:null, prix:null,
+   themes:["Théorie marxiste","Histoire"], niveau:null,
+   resume:"Le parcours de la philosophie allemande jusqu'à Marx, lu à la lumière des révolutions. Résumé détaillé non vérifié.", pourqui:null, apport:"Livre de l'invité·e d'un Talkie-Wiwi, cité dans la description de l'épisode.", limites:null,
+   refs:[["tw_kouvelakis",840,"Partie de l'épisode sur sa thèse consacrée à Marx."]]},
+  {id:"tant-quil-y-aura-des-prisons", titre:"Tant qu'il y aura des prisons", auteur:"Gwenola Ricordeau", editeur:"Le Passager clandestin", annee:null, pages:null, prix:null,
+   themes:["Prisons et police","Féminismes"], niveau:null,
+   resume:"Un livre qui répond aux objections faites à l'abolition des prisons. Résumé détaillé non vérifié.", pourqui:null, apport:"Livre de l'invité·e d'un Talkie-Wiwi, cité dans la description de l'épisode.", limites:null,
+   refs:[["tw_ricordeau",0,"Lien donné dans la description de l'épisode."]]},
+  {id:"1312-raisons", titre:"1312 raisons d'abolir la police", auteur:"Gwenola Ricordeau", editeur:"Lux", annee:null, pages:null, prix:null,
+   themes:["Prisons et police"], niveau:null,
+   resume:"Un ouvrage collectif en faveur de l'abolition de la police. Résumé détaillé non vérifié.", pourqui:null, apport:"Livre de l'invité·e d'un Talkie-Wiwi, cité dans la description de l'épisode.", limites:null,
+   refs:[["tw_ricordeau",0,"Lien donné dans la description de l'épisode."]]},
+  {id:"pour-elles-toutes", titre:"Pour elles toutes", auteur:"Gwenola Ricordeau", editeur:"Lux", annee:null, pages:null, prix:null,
+   themes:["Prisons et police","Féminismes"], niveau:null,
+   resume:"Un plaidoyer féministe contre le système pénal. Résumé détaillé non vérifié.", pourqui:null, apport:"Livre de l'invité·e d'un Talkie-Wiwi, cité dans la description de l'épisode.", limites:null,
+   refs:[["tw_ricordeau",6060,"Partie de l'épisode sur le féminisme et la solution pénale."]]},
+  {id:"se-dire-lesbienne", isbn:"9782228928762", cover:"https://covers.openlibrary.org/b/isbn/9782228928762-L.jpg", titre:"Se dire lesbienne", auteur:"Natacha Chetcuti-Osorovitz", editeur:"Payot", annee:null, pages:null, prix:null,
+   themes:["Féminismes"], niveau:null,
+   resume:"Une enquête sociologique sur le fait de se dire lesbienne. Résumé détaillé non vérifié.", pourqui:null, apport:"Livre de l'invité·e d'un Talkie-Wiwi, cité dans la description de l'épisode.", limites:null,
+   refs:[["tw_chetcuti",488,"Chapitre « Se dire lesbienne » de l'épisode."]]},
+  {id:"pensee-wittig", isbn:"9782228936569", cover:"https://covers.openlibrary.org/b/isbn/9782228936569-L.jpg", titre:"La Pensée Wittig", auteur:"Natacha Chetcuti-Osorovitz", editeur:"Payot", annee:null, pages:null, prix:null,
+   themes:["Féminismes"], niveau:null,
+   resume:"Un livre sur l'œuvre théorique et littéraire de Monique Wittig. Résumé détaillé non vérifié.", pourqui:null, apport:"Livre de l'invité·e d'un Talkie-Wiwi, cité dans la description de l'épisode.", limites:null,
+   refs:[["tw_chetcuti",0,"Lien donné dans la description de l'épisode."]]},
+  {id:"femmes-en-prison", titre:"Femmes en prison et violences de genre. Résistances à perpétuité", auteur:"Natacha Chetcuti-Osorovitz", editeur:"La Dispute", annee:null, pages:null, prix:null,
+   themes:["Prisons et police","Féminismes"], niveau:null,
+   resume:"Sur les femmes en prison et les violences de genre. Résumé détaillé non vérifié.", pourqui:null, apport:"Livre de l'invité·e d'un Talkie-Wiwi, cité dans la description de l'épisode.", limites:null,
+   refs:[["tw_chetcuti",0,"Lien donné dans la description de l'épisode."]]},
+  {id:"etats-durgence", titre:"États d'urgence. Une histoire spatiale du continuum colonial français", auteur:"Léopold Lambert", editeur:"PMN Éditions", annee:null, pages:null, prix:null,
+   themes:["Antiracisme et décolonial","Histoire"], niveau:null,
+   resume:"L'état d'urgence, de la guerre d'Algérie à la Kanaky et aux quartiers populaires, vu par un architecte. Résumé détaillé non vérifié.", pourqui:null, apport:"Livre de l'invité·e d'un Talkie-Wiwi, cité dans la description de l'épisode.", limites:null,
+   refs:[["tw_lambert",2298,"Partie de l'épisode sur l'état d'urgence et son continuum colonial."]]},
+  {id:"harem-et-sultans", titre:"Harem et sultans", auteur:"Jocelyne Dakhlia", editeur:"Anacharsis", annee:null, pages:null, prix:null,
+   themes:["Histoire","Antiracisme et décolonial"], niveau:null,
+   resume:"Un livre d'histoire sur le pouvoir et le genre dans le monde musulman, loin des fantasmes orientalistes. Résumé détaillé non vérifié.", pourqui:null, apport:"Livre de l'invité·e d'un Talkie-Wiwi, cité dans la description de l'épisode.", limites:null,
+   refs:[["tw_dakhlia",2760,"Partie de l'épisode « Qu'est-ce qu'un harem ? »."]]},
+  {id:"walter-rodney", isbn:"9782708709102", cover:"https://covers.openlibrary.org/b/isbn/9782708709102-L.jpg", titre:"Walter Rodney, un historien engagé", auteur:"Amzat Boukari-Yabara", editeur:"Présence africaine", annee:null, pages:null, prix:null,
+   themes:["Histoire","Antiracisme et décolonial"], niveau:null,
+   resume:"Un livre consacré à l'historien et militant Walter Rodney. Résumé détaillé non vérifié.", pourqui:null, apport:"Livre de l'invité·e d'un Talkie-Wiwi, cité dans la description de l'épisode.", limites:null,
+   refs:[["tw_boukari",876,"Partie de l'épisode sur Walter Rodney."]]},
+  {id:"africa-unite", isbn:"9782707176875", cover:"https://covers.openlibrary.org/b/isbn/9782707176875-L.jpg", titre:"Africa Unite ! Une histoire du panafricanisme", auteur:"Amzat Boukari-Yabara", editeur:"La Découverte", annee:null, pages:null, prix:null,
+   themes:["Histoire","Antiracisme et décolonial"], niveau:null,
+   resume:"Une histoire du panafricanisme, de ses origines à aujourd'hui. Résumé détaillé non vérifié.", pourqui:null, apport:"Livre de l'invité·e d'un Talkie-Wiwi, cité dans la description de l'épisode.", limites:null,
+   refs:[["tw_boukari",1476,"Partie de l'épisode « Le panafricanisme, c'est quoi ? »."]]},
+  {id:"empire-qui-ne-veut-pas-mourir", isbn:"9782021464160", cover:"https://covers.openlibrary.org/b/isbn/9782021464160-L.jpg", titre:"L'Empire qui ne veut pas mourir. Une histoire de la Françafrique", auteur:"Ouvrage collectif (avec Amzat Boukari-Yabara)", editeur:"Seuil", annee:null, pages:null, prix:null,
+   themes:["Histoire","Antiracisme et décolonial"], niveau:null,
+   resume:"Un ouvrage collectif sur l'histoire de la Françafrique. Résumé détaillé non vérifié.", pourqui:null, apport:"Livre de l'invité·e d'un Talkie-Wiwi, cité dans la description de l'épisode.", limites:null,
+   refs:[["tw_rigouste",6378,"Recommandé dans l'épisode avec Mathieu Rigouste."],["tw_boukari",0,"Lien donné dans la description de l'épisode."]]},
+  {id:"hommes-heteros", isbn:"9782709671378", cover:"https://covers.openlibrary.org/b/isbn/9782709671378-L.jpg", titre:"Les hommes hétéros le sont-ils vraiment ?", auteur:"Léane Alestra", editeur:"JC Lattès", annee:null, pages:null, prix:null,
+   themes:["Féminismes"], niveau:null,
+   resume:"Un essai qui interroge l'hétérosexualité masculine. Résumé détaillé non vérifié.", pourqui:null, apport:"Livre de l'invité·e d'un Talkie-Wiwi, cité dans la description de l'épisode.", limites:null,
+   refs:[["tw_alestra",0,"Lien donné dans la description de l'épisode."]]},
+  {id:"les-vigilantes", isbn:"9782709672528", cover:"https://covers.openlibrary.org/b/isbn/9782709672528-L.jpg", titre:"Les Vigilantes. Surveillées et surveillantes, ces femmes au cœur de l'extrême droite", auteur:"Léane Alestra", editeur:"JC Lattès", annee:null, pages:null, prix:null,
+   themes:["Féminismes","Antifascisme"], niveau:null,
+   resume:"Une enquête sur les femmes dans l'extrême droite. Résumé détaillé non vérifié.", pourqui:null, apport:"Livre de l'invité·e d'un Talkie-Wiwi, cité dans la description de l'épisode.", limites:null,
+   refs:[["tw_alestra",0,"Lien donné dans la description de l'épisode."]]},
+  {id:"chine-etats-unis", isbn:"9782348078347", cover:"https://covers.openlibrary.org/b/isbn/9782348078347-L.jpg", titre:"Chine/États-Unis, le capitalisme contre la mondialisation", auteur:"Benjamin Bürbaumer", editeur:"La Découverte", annee:null, pages:null, prix:null,
+   themes:["Théorie marxiste"], niveau:null,
+   resume:"La rivalité entre la Chine et les États-Unis analysée comme une lutte entre capitalismes. Résumé détaillé non vérifié.", pourqui:null, apport:"Livre de l'invité·e d'un Talkie-Wiwi, cité dans la description de l'épisode.", limites:null,
+   refs:[["tw_burbaumer",0,"Lien donné dans la description de l'épisode."]]},
+  {id:"souverain-et-marche", titre:"Le Souverain et le marché. Théories contemporaines de l'impérialisme", auteur:"Benjamin Bürbaumer", editeur:"Éditions Amsterdam", annee:null, pages:null, prix:null,
+   themes:["Théorie marxiste"], niveau:null,
+   resume:"Un panorama des débats marxistes récents sur l'impérialisme. Résumé détaillé non vérifié.", pourqui:null, apport:"Livre de l'invité·e d'un Talkie-Wiwi, cité dans la description de l'épisode.", limites:null,
+   refs:[["tw_burbaumer",0,"Lien donné dans la description de l'épisode."]]},
+  {id:"europe-alternatives", titre:"Europe, alternatives démocratiques. Analyses et propositions de gauche", auteur:"Benjamin Bürbaumer, Alexis Cukier et Marlène Rosato", editeur:"Éditions sociales", annee:null, pages:null, prix:null,
+   themes:["Théorie marxiste"], niveau:null,
+   resume:"Des analyses et propositions de gauche sur l'Union européenne. Résumé détaillé non vérifié.", pourqui:null, apport:"Livre de l'invité·e d'un Talkie-Wiwi, cité dans la description de l'épisode.", limites:null,
+   refs:[["tw_burbaumer",0,"Lien donné dans la description de l'épisode."]]},
+  {id:"nuit-avant-le-feu", titre:"La nuit juste avant le feu", auteur:"Olivier Marboeuf", editeur:null, annee:2025, pages:null, prix:null,
+   themes:["Antiracisme et décolonial","Culture pop"], niveau:null,
+   resume:"Un livre sur l'art, les affects et la solidarité. Résumé détaillé non vérifié.", pourqui:null, apport:"Livre de l'invité·e d'un Talkie-Wiwi, cité dans la description de l'épisode.", limites:null,
+   refs:[["tw_marboeuf",3316,"Partie de l'épisode sur la genèse du livre."]]},
+  {id:"suites-decoloniales", titre:"Suites décoloniales", auteur:"Olivier Marboeuf", editeur:"Éditions du commun", annee:null, pages:null, prix:null,
+   themes:["Antiracisme et décolonial"], niveau:null,
+   resume:"Des textes sur les pensées et pratiques décoloniales. Résumé détaillé non vérifié.", pourqui:null, apport:"Livre de l'invité·e d'un Talkie-Wiwi, cité dans la description de l'épisode.", limites:null,
+   refs:[["tw_marboeuf",0,"Lien donné dans la description de l'épisode."]]},
+  {id:"matieres-de-la-nuit", titre:"Les matières de la nuit", auteur:"Olivier Marboeuf", editeur:"Éditions du commun", annee:null, pages:null, prix:null,
+   themes:["Antiracisme et décolonial","Culture pop"], niveau:null,
+   resume:"Résumé non vérifié.", pourqui:null, apport:"Livre de l'invité·e d'un Talkie-Wiwi, cité dans la description de l'épisode.", limites:null,
+   refs:[["tw_marboeuf",0,"Lien donné dans la description de l'épisode."]]},
+  {id:"ennemi-interieur", isbn:"9782707169150", cover:"https://covers.openlibrary.org/b/isbn/9782707169150-L.jpg", titre:"L'Ennemi intérieur. La généalogie coloniale et militaire de l'ordre sécuritaire dans la France contemporaine", auteur:"Mathieu Rigouste", editeur:"La Découverte", annee:null, pages:null, prix:null,
+   themes:["Prisons et police","Antiracisme et décolonial"], niveau:null,
+   resume:"Comment des méthodes de la guerre coloniale ont nourri le maintien de l'ordre en France. Résumé détaillé non vérifié.", pourqui:null, apport:"Livre de l'invité·e d'un Talkie-Wiwi, cité dans la description de l'épisode.", limites:null,
+   refs:[["tw_rigouste",3780,"Partie de l'épisode sur « l'ennemi de l'intérieur »."]]},
+  {id:"marchands-de-peur", titre:"Les Marchands de peur. La bande à Bauer et l'idéologie sécuritaire", auteur:"Mathieu Rigouste", editeur:"Libertalia", annee:null, pages:null, prix:null,
+   themes:["Prisons et police"], niveau:null,
+   resume:"Une enquête sur les « experts » de la sécurité. Résumé détaillé non vérifié.", pourqui:null, apport:"Livre de l'invité·e d'un Talkie-Wiwi, cité dans la description de l'épisode.", limites:null,
+   refs:[["tw_rigouste",0,"Lien donné dans la description de l'épisode."]]},
+  {id:"domination-policiere", titre:"La Domination policière", auteur:"Mathieu Rigouste", editeur:"La Fabrique", annee:null, pages:null, prix:null,
+   themes:["Prisons et police","Antiracisme et décolonial"], niveau:null,
+   resume:"Une analyse du pouvoir policier. Résumé détaillé non vérifié.", pourqui:null, apport:"Livre de l'invité·e d'un Talkie-Wiwi, cité dans la description de l'épisode.", limites:null,
+   refs:[["tw_rigouste",0,"Lien donné dans la description de l'épisode."]]},
+  {id:"police-du-futur", isbn:"9782264079848", cover:"https://covers.openlibrary.org/b/isbn/9782264079848-L.jpg", titre:"La Police du futur. Le marché de la violence et ce qui lui résiste", auteur:"Mathieu Rigouste", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Prisons et police"], niveau:null,
+   resume:"Le marché de la sécurité et les résistances qu'il rencontre. Résumé détaillé non vérifié.", pourqui:null, apport:"Livre de l'invité·e d'un Talkie-Wiwi, cité dans la description de l'épisode.", limites:null,
+   refs:[["tw_rigouste",5050,"Partie de l'épisode sur le « capitalisme sécuritaire »."]]},
+  {id:"un-seul-heros", titre:"Un seul héros, le peuple", auteur:"Mathieu Rigouste", editeur:"PMN Éditions", annee:null, pages:null, prix:null,
+   themes:["Histoire","Antiracisme et décolonial"], niveau:null,
+   resume:"Un livre lié au documentaire du même nom sur les révoltes populaires en Algérie. Résumé détaillé non vérifié.", pourqui:null, apport:"Livre de l'invité·e d'un Talkie-Wiwi, cité dans la description de l'épisode.", limites:null,
+   refs:[["tw_lambert",4011,"Cité par Léopold Lambert."],["tw_rigouste",2180,"Partie de l'épisode sur les révoltes populaires en Algérie."]]},
+  {id:"guerre-globale", titre:"La Guerre globale contre les peuples. Mécanique impériale de l'ordre sécuritaire", auteur:"Mathieu Rigouste", editeur:"La Fabrique", annee:null, pages:null, prix:null,
+   themes:["Prisons et police","Antiracisme et décolonial"], niveau:null,
+   resume:"Comment les savoirs de la contre-insurrection circulent entre États. Résumé détaillé non vérifié.", pourqui:null, apport:"Livre de l'invité·e d'un Talkie-Wiwi, cité dans la description de l'épisode.", limites:null,
+   refs:[["tw_ajari2",8327,"Wissam : « allez lire, il est excellent »."],["tw_rigouste",3275,"Partie de l'épisode sur l'échange des savoirs contre-révolutionnaires."]]},
+  {id:"manifeste-afro-decolonial", titre:"Le Manifeste afro-décolonial", auteur:"Norman Ajari", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Antiracisme et décolonial"], niveau:null,
+   resume:"Résumé non vérifié.", pourqui:null, apport:"Livre de l'invité·e d'un Talkie-Wiwi, cité dans la description de l'épisode.", limites:null,
+   refs:[["tw_ajari2",9908,"Wissam : « allez lire »."],["tw_ajari1",0,"Livre cité dans la description de l'épisode."]]},
+  {id:"noirceur", titre:"Noirceur", auteur:"Norman Ajari", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Antiracisme et décolonial"], niveau:null,
+   resume:"Résumé non vérifié.", pourqui:null, apport:"Livre de l'invité·e d'un Talkie-Wiwi, cité dans la description de l'épisode.", limites:null,
+   refs:[["tw_ajari2",133,"Livre de l'invité présenté par Wissam."],["tw_marboeuf",5990,"Cité par Olivier Marboeuf."],["tw_ajari1",0,"Livre cité dans la description de l'épisode."]]},
+  {id:"dignite-ou-la-mort", titre:"La Dignité ou la mort", auteur:"Norman Ajari", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Antiracisme et décolonial"], niveau:null,
+   resume:"Résumé non vérifié.", pourqui:null, apport:"Livre de l'invité·e d'un Talkie-Wiwi, cité dans la description de l'épisode.", limites:null,
+   refs:[["tw_ajari2",124,"Livre de l'invité présenté par Wissam."],["tw_ajari1",3960,"Partie de l'épisode sur la négrophobie et l'afro-pessimisme."]]},
+  {id:"aphro-ism", titre:"Aphro-ism", auteur:"Aph Ko et Syl Ko", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Féminismes","Antiracisme et décolonial"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_bahaffou",1014,"Myriam Bahaffou, qui le traduit, le dit « très très important »."]]},
+  {id:"ecotransfeminismes", titre:"Écotransféminismes", auteur:"Bigé et Maillet", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Féminismes"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_bahaffou",2248,"Cité par Myriam Bahaffou."]]},
+  {id:"trop-betes", titre:"Sommes-nous trop bêtes pour comprendre l'intelligence des animaux ?", auteur:"Frans de Waal", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Philosophie"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_bahaffou",6234,"Cité par Myriam Bahaffou."]]},
+  {id:"politique-spectateur", titre:"Politique du spectateur", auteur:"Olivier Neveux", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Culture pop"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_neveux",null,"Wissam présente ce livre de l'invité."]]},
+  {id:"poser-probleme", titre:"Poser problème", auteur:"Adeline Rosenstein", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Culture pop"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_neveux",1084,"Cité par Olivier Neveux."]]},
+  {id:"nuit-proletaires", titre:"La Nuit des prolétaires", auteur:"Jacques Rancière", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Philosophie","Histoire"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_neveux",1327,"Olivier Neveux : « un livre magnifique »."]]},
+  {id:"spectateur-emancipe", titre:"Le Spectateur émancipé", auteur:"Jacques Rancière", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Philosophie","Culture pop"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_neveux",1327,"Cité par Olivier Neveux."]]},
+  {id:"poemes-exil", titre:"Poèmes d'exil", auteur:"Bertolt Brecht", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Culture pop"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_neveux",5289,"Conseillé par Olivier Neveux pour commencer Brecht."]]},
+  {id:"mere-courage", titre:"Mère Courage et ses enfants", auteur:"Bertolt Brecht", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Culture pop","Antifascisme"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_neveux",5289,"Cité par Olivier Neveux."]]},
+  {id:"pieces-didactiques", titre:"La Décision ; L'Exception et la règle ; Celui qui dit oui, celui qui dit non", auteur:"Bertolt Brecht", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Culture pop"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_neveux",null,"Pièces de Brecht citées par Olivier Neveux."]]},
+  {id:"esthetique-resistance", titre:"L'Esthétique de la résistance", auteur:"Peter Weiss", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Culture pop","Antifascisme"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_neveux",null,"Cité par Olivier Neveux."]]},
+  {id:"quand-gauche-essayait", titre:"Quand la gauche essayait", auteur:"Serge Halimi", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Histoire","Théorie marxiste"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_jager",null,"Cité par Anton Jäger."]]},
+  {id:"france-en-revolte", titre:"La France en révolte", auteur:"Stathis Kouvélakis", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Théorie marxiste","Histoire"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_kouvelakis",null,"Livre de l'invité, cité dans l'épisode."]]},
+  {id:"grece-syriza", titre:"La Grèce, Syriza et l'Europe néolibérale", auteur:"Stathis Kouvélakis", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Théorie marxiste"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_kouvelakis",null,"Livre de l'invité, cité dans l'épisode."]]},
+  {id:"lenin-reloaded", titre:"Lenin Reloaded", auteur:"Ouvrage collectif (avec Stathis Kouvélakis)", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Théorie marxiste"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_kouvelakis",null,"Cité dans l'épisode."]]},
+  {id:"etat-revolution-citoyenne", titre:"L'État et la révolution citoyenne", auteur:"Ouvrage collectif", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Théorie marxiste"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_kouvelakis",null,"Recommandé dans l'épisode."]]},
+  {id:"principes-politzer", titre:"Principes élémentaires de philosophie", auteur:"Georges Politzer", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Théorie marxiste","Philosophie"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_kouvelakis",null,"Cité et critiqué par Stathis Kouvélakis."]]},
+  {id:"la-decennie", titre:"La Décennie", auteur:"François Cusset", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Histoire"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_kouvelakis",null,"Cité par Stathis Kouvélakis."]]},
+  {id:"condition-ouvriere", titre:"Retour sur la condition ouvrière", auteur:"Stéphane Beaud et Michel Pialoux", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Histoire","Théorie marxiste"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_kouvelakis",null,"Cité par Stathis Kouvélakis."]]},
+  {id:"beaufs-et-barbares", titre:"Beaufs et barbares", auteur:"Houria Bouteldja", editeur:"La Fabrique", annee:null, pages:null, prix:null,
+   themes:["Antiracisme et décolonial"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_bouteldja",64,"Le dernier livre de l'invitée, présenté par Wissam."],["tw_kouvelakis",null,"Cité dans l'épisode."],["tw_joan",null,"Cité dans l'épisode."]]},
+  {id:"lire-le-capital", titre:"Lire le Capital", auteur:"Louis Althusser et d'autres auteurs", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Théorie marxiste","Philosophie"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_renault",6263,"Matthieu Renault : « incontournable » du point de vue théorique."],["tw_sotiris",null,"Panagiotis Sotiris : très important, mais pas accessible."],["tw_kouvelakis",null,"Cité dans l'épisode."],["tw_martinez",704,"Cité par Wissam."]]},
+  {id:"dictature-proletariat", titre:"Sur la dictature du prolétariat", auteur:"Étienne Balibar", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Théorie marxiste"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_kouvelakis",null,"Cité par Stathis Kouvélakis."]]},
+  {id:"race-nation-classe", titre:"Race, nation, classe", auteur:"Étienne Balibar et Immanuel Wallerstein", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Antiracisme et décolonial","Théorie marxiste"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_kouvelakis",null,"Stathis Kouvélakis : « un incontournable »."]]},
+  {id:"marx-intempestif", titre:"Marx l'intempestif", auteur:"Daniel Bensaïd", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Théorie marxiste"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_renault",6605,"Matthieu Renault : « un très beau livre »."],["tw_kouvelakis",null,"Cité par Stathis Kouvélakis."]]},
+  {id:"contes-guerre-ethique", titre:"Contes et légendes de la guerre éthique", auteur:"Daniel Bensaïd", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Théorie marxiste"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_kouvelakis",null,"Cité par Stathis Kouvélakis."]]},
+  {id:"etre-evenement", titre:"L'Être et l'événement", auteur:"Alain Badiou", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Philosophie"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_kouvelakis",null,"Cité par Stathis Kouvélakis."]]},
+  {id:"le-siecle-badiou", titre:"Le Siècle", auteur:"Alain Badiou", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Philosophie","Histoire"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_kouvelakis",null,"Cité par Stathis Kouvélakis."]]},
+  {id:"premieres-secousses", titre:"Premières secousses", auteur:"Les Soulèvements de la Terre", editeur:"La Fabrique", annee:null, pages:null, prix:null,
+   themes:["Antifascisme"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_joan",null,"Recommandé par Wissam."]]},
+  {id:"lettre-thorez", titre:"Lettre à Maurice Thorez", auteur:"Aimé Césaire", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Antiracisme et décolonial","Théorie marxiste"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_joan",null,"Cité dans l'épisode."]]},
+  {id:"education-sentimentale", titre:"L'Éducation sentimentale", auteur:"Gustave Flaubert", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Culture pop"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_yousfi",null,"Cité par Louisa Yousfi."]]},
+  {id:"pere-goriot", titre:"Le Père Goriot", auteur:"Honoré de Balzac", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Culture pop"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_yousfi",null,"Cité par Louisa Yousfi."]]},
+  {id:"illusions-perdues", titre:"Illusions perdues", auteur:"Honoré de Balzac", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Culture pop"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_yousfi",null,"Louisa Yousfi : « mon roman préféré »."]]},
+  {id:"les-ritals", titre:"Les Ritals", auteur:"Cavanna", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Culture pop"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_schneidermann",1979,"Wissam : « j'arrête pas de dire aux gens de lire » ce livre."]]},
+  {id:"prisons-modeles", titre:"Petite histoire des prisons modèles", auteur:"Grégory Salle", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Prisons et police"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_ricordeau",4731,"Gwenola Ricordeau : « il est magnifique ce livre »."]]},
+  {id:"prison-obsolete", titre:"La prison est-elle obsolète ?", auteur:"Angela Davis", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Prisons et police","Antiracisme et décolonial"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_ricordeau",4945,"Cité par Gwenola Ricordeau."]]},
+  {id:"pour-marx", titre:"Pour Marx", auteur:"Louis Althusser", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Théorie marxiste","Philosophie"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_sotiris",null,"Cité par Panagiotis Sotiris."],["tw_gallo",8306,"Cité dans l'épisode."]]},
+  {id:"lenine-philosophie", titre:"Lénine et la philosophie", auteur:"Louis Althusser", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Théorie marxiste","Philosophie"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_sotiris",null,"Panagiotis Sotiris : « un livre formidable »."]]},
+  {id:"reponse-john-lewis", titre:"Réponse à John Lewis", auteur:"Louis Althusser", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Théorie marxiste","Philosophie"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_sotiris",null,"Cité par Panagiotis Sotiris."]]},
+  {id:"avenir-dure", titre:"L'avenir dure longtemps", auteur:"Louis Althusser", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Philosophie"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_sotiris",null,"Cité par Panagiotis Sotiris."]]},
+  {id:"machiavel-et-nous", titre:"Machiavel et nous", auteur:"Louis Althusser", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Philosophie","Théorie marxiste"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_sotiris",null,"Cité par Panagiotis Sotiris."]]},
+  {id:"pouvoir-politique-classes", titre:"Pouvoir politique et classes sociales", auteur:"Nicos Poulantzas", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Théorie marxiste"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_sotiris",null,"Panagiotis Sotiris : « formidable »."]]},
+  {id:"materialisme-empiriocriticisme", titre:"Matérialisme et empiriocriticisme", auteur:"Lénine", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Théorie marxiste","Philosophie"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_sotiris",null,"Cité par Panagiotis Sotiris."]]},
+  {id:"critique-raison-dialectique", titre:"Critique de la raison dialectique", auteur:"Jean-Paul Sartre", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Philosophie","Théorie marxiste"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_sotiris",3857,"Panagiotis Sotiris : « un livre formidable, extrêmement complexe »."]]},
+  {id:"decouvrir-gramsci", titre:"Découvrir Gramsci", auteur:"non vérifié", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Théorie marxiste"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_sotiris",null,"Cité dans l'épisode."]]},
+  {id:"gramsci-etat", titre:"Gramsci et l'État", auteur:"Christine Buci-Glucksmann", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Théorie marxiste"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_sotiris",null,"Cité par Panagiotis Sotiris."]]},
+  {id:"guerilleres", titre:"Les Guérillères", auteur:"Monique Wittig", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Féminismes","Culture pop"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_chetcuti",4485,"Conseillé par l'invitée pour commencer Wittig."]]},
+  {id:"corps-lesbien", titre:"Le Corps lesbien", auteur:"Monique Wittig", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Féminismes","Culture pop"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_chetcuti",4474,"L'invitée dit « adorer » ce livre."]]},
+  {id:"paris-la-politique", titre:"Paris-la-politique", auteur:"Monique Wittig", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Féminismes","Culture pop"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_chetcuti",4474,"Cité par l'invitée."]]},
+  {id:"virgile-non", titre:"Virgile, non", auteur:"Monique Wittig", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Féminismes","Culture pop"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_chetcuti",4474,"Cité par l'invitée."]]},
+  {id:"politique-bulldozer", titre:"La Politique du bulldozer", auteur:"non vérifié", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Palestine","Antiracisme et décolonial"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_lambert",153,"Cité au début de l'épisode."]]},
+  {id:"occupation-civile", titre:"Une occupation civile", auteur:"Eyal Weizman", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Palestine"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_lambert",888,"Cité par Léopold Lambert."]]},
+  {id:"hollow-land", titre:"Hollow Land", auteur:"Eyal Weizman", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Palestine"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_lambert",888,"Cité par Léopold Lambert."]]},
+  {id:"architecture-forensique", titre:"L'Architecture forensique", auteur:"Eyal Weizman", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Palestine"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_lambert",888,"Cité par Léopold Lambert."]]},
+  {id:"feu-fievre-foret", titre:"Feu, fièvre, forêt", auteur:"non vérifié", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Antiracisme et décolonial"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_lambert",1035,"Léopold Lambert : « très beau livre »."]]},
+  {id:"guerre-civile-france", titre:"La Guerre civile en France", auteur:"Grey Anderson", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Histoire","Antiracisme et décolonial"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_lambert",3508,"Léopold Lambert : « incroyable livre »."]]},
+  {id:"premiere-guerre-algerie", titre:"La Première Guerre d'Algérie", auteur:"Alain Ruscio", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Histoire","Antiracisme et décolonial"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_lambert",3724,"Léopold Lambert le conseille."]]},
+  {id:"operation-banlieue", titre:"Opération banlieue", auteur:"Hacène Belmessous", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Prisons et police","Antiracisme et décolonial"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_lambert",5987,"Cité par Léopold Lambert."]]},
+  {id:"etat-urgence-permanent", titre:"L'État d'urgence permanent", auteur:"non vérifié", editeur:"Melting Book", annee:null, pages:null, prix:null,
+   themes:["Prisons et police"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_lambert",6736,"Cité dans l'épisode."]]},
+  {id:"blancs-juifs-nous", titre:"Les Blancs, les Juifs et nous", auteur:"Houria Bouteldja", editeur:"La Fabrique", annee:null, pages:null, prix:null,
+   themes:["Antiracisme et décolonial","Palestine"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_nadav",1022,"Nadav : « un livre hyper important »."],["tw_assoun",1567,"Le premier livre décolonial lu par Simon Assoun ; Wissam dit qu'il l'a touché."],["tw_bouteldja",4107,"Cité dans l'épisode."]]},
+  {id:"antisemitisme-partout", titre:"L'Antisémitisme partout", auteur:"Eric Hazan et Alain Badiou", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Palestine"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_assoun",5933,"Cité dans l'épisode."]]},
+  {id:"oubli-cite", titre:"L'Oubli de la cité", auteur:"Jocelyne Dakhlia", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Histoire"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_dakhlia",58,"Wissam présente ce livre de l'invitée."]]},
+  {id:"musulmans-europe", titre:"Les Musulmans dans l'histoire de l'Europe", auteur:"Jocelyne Dakhlia et d'autres auteurs", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Histoire","Antiracisme et décolonial"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_dakhlia",67,"Wissam présente ce livre de l'invitée."]]},
+  {id:"tunisie-sans-bruit", titre:"Tunisie, le pays sans bruit", auteur:"Jocelyne Dakhlia", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Histoire"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_dakhlia",76,"Wissam présente ce livre de l'invitée."]]},
+  {id:"islamicites", titre:"Islamicités", auteur:"Jocelyne Dakhlia", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Histoire"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_dakhlia",76,"Wissam présente ce livre de l'invitée."]]},
+  {id:"divan-des-rois", titre:"Le Divan des rois", auteur:"Jocelyne Dakhlia", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Histoire"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_dakhlia",2189,"Cité par l'invitée."]]},
+  {id:"empire-des-passions", titre:"L'Empire des passions", auteur:"Jocelyne Dakhlia", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Histoire"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_dakhlia",2207,"Cité par l'invitée."]]},
+  {id:"harem-politique", titre:"Le Harem politique", auteur:"Fatima Mernissi", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Féminismes","Histoire"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_dakhlia",6254,"Wissam dit l'avoir lu."]]},
+  {id:"decouvrir-revolution", titre:"Découvrir la Révolution française", auteur:"Jean-Marc Schiappa", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Histoire"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_schiappa",155,"Wissam : « foncez là-dessus »."]]},
+  {id:"gracchus-babeuf", titre:"Gracchus Babeuf", auteur:"Jean-Marc Schiappa", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Histoire"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_schiappa",183,"Livre de l'invité présenté par Wissam."]]},
+  {id:"libre-pensee", titre:"Histoire de la libre pensée", auteur:"Jean-Marc Schiappa", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Histoire"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_schiappa",183,"Livre de l'invité présenté par Wissam."]]},
+  {id:"defense-revolution", titre:"Pour la défense de la Révolution française", auteur:"Jean-Marc Schiappa", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Histoire"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_schiappa",183,"Livre de l'invité présenté par Wissam."]]},
+  {id:"relire-revolution", titre:"Relire la Révolution française", auteur:"Jean-Marc Schiappa", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Histoire"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_schiappa",183,"Livre de l'invité présenté par Wissam."]]},
+  {id:"racines-chretiennes", titre:"La France n'a pas de racines chrétiennes", auteur:"Jean-Marc Schiappa", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Histoire"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_schiappa",183,"Livre de l'invité présenté par Wissam."]]},
+  {id:"apologie-histoire", titre:"Apologie pour l'histoire", auteur:"Marc Bloch", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Histoire"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_schiappa",488,"Jean-Marc Schiappa : « rien de mieux n'a été écrit »."]]},
+  {id:"groundings", titre:"The Groundings with my Brothers", auteur:"Walter Rodney", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Antiracisme et décolonial"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_boukari",940,"Cité par Amzat Boukari-Yabara."]]},
+  {id:"how-europe", titre:"How Europe Underdeveloped Africa", auteur:"Walter Rodney", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Antiracisme et décolonial","Histoire"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_boukari",994,"Amzat Boukari-Yabara : « son livre le plus important »."]]},
+  {id:"nations-negres", titre:"Nations nègres et culture", auteur:"Cheikh Anta Diop", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Antiracisme et décolonial","Histoire"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_boukari",5041,"Cité par Amzat Boukari-Yabara."]]},
+  {id:"fondements-etat-federal", titre:"Les Fondements économiques et culturels d'un État fédéral d'Afrique noire", auteur:"Cheikh Anta Diop", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Antiracisme et décolonial"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_boukari",5185,"Cité par Amzat Boukari-Yabara."]]},
+  {id:"good-muslim", titre:"Good Muslim, Bad Muslim", auteur:"Mahmood Mamdani", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Antiracisme et décolonial"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_boukari",6699,"Cité par Amzat Boukari-Yabara."]]},
+  {id:"jacobins-noirs", titre:"Les Jacobins noirs", auteur:"C. L. R. James", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Antiracisme et décolonial","Histoire"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_renault",3014,"Matthieu Renault : « un grand livre »."],["tw_boukari",7037,"Cité par Amzat Boukari-Yabara."]]},
+  {id:"segou", titre:"Ségou", auteur:"Maryse Condé", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Culture pop","Histoire"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_boukari",7944,"Cité par Amzat Boukari-Yabara."]]},
+  {id:"nos-amours-radicales", titre:"Nos amours radicales", auteur:"Ouvrage collectif", editeur:"Les Insolentes", annee:null, pages:null, prix:null,
+   themes:["Féminismes"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_alestra",43,"Cité au début de l'épisode."]]},
+  {id:"mort-voyageur", titre:"Mort d'un voyageur", auteur:"Didier Fassin", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Prisons et police"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_braun",5714,"Recommandé par Wissam."]]},
+  {id:"nuit-avant-forets", titre:"La Nuit juste avant les forêts", auteur:"Bernard-Marie Koltès", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Culture pop"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_marboeuf",3542,"Cité par Olivier Marboeuf."]]},
+  {id:"terre-donne", titre:"La terre donne, la terre veut", auteur:"Antônio Bispo dos Santos", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Antiracisme et décolonial"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_marboeuf",4399,"Cité par Olivier Marboeuf."]]},
+  {id:"discours-antillais", titre:"Le Discours antillais", auteur:"Édouard Glissant", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Antiracisme et décolonial"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_marboeuf",4489,"Cité par Olivier Marboeuf."]]},
+  {id:"ferocite-blanche", titre:"La Férocité blanche", auteur:"Rosa Amelia Plumelle-Uribe", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Antiracisme et décolonial","Histoire"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_rigouste",1725,"Une des lectures qui ont marqué Mathieu Rigouste."]]},
+  {id:"scenario-freud", titre:"Le Scénario Freud", auteur:"Jean-Paul Sartre", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Philosophie"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_boni",6984,"Recommandé par Livio Boni."]]},
+  {id:"trotsky-psychanalyse", titre:"Trotsky et la psychanalyse", auteur:"Jacquy Chemouni", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Théorie marxiste","Philosophie"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_boni",7099,"Recommandé par Livio Boni."]]},
+  {id:"ils-ne-savent-pas", titre:"Ils ne savent pas ce qu'ils font", auteur:"Slavoj Žižek", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Philosophie","Théorie marxiste"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_boni",6601,"Recommandé par Livio Boni."]]},
+  {id:"marx-repetition", titre:"Marx et la répétition historique", auteur:"Paul-Laurent Assoun", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Théorie marxiste","Philosophie"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_boni",6601,"Recommandé par Livio Boni."]]},
+  {id:"psychanalyse-sciences-humaines", titre:"Psychanalyse et sciences humaines", auteur:"Louis Althusser", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Philosophie"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_boni",6601,"Recommandé par Livio Boni."]]},
+  {id:"vie-psychique-racisme", titre:"La Vie psychique du racisme", auteur:"Livio Boni et Sophie Mendelsohn", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Antiracisme et décolonial","Philosophie"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_boni",null,"Livre de l'invité, cité dans l'épisode."]]},
+  {id:"psychanalyse-reste-monde", titre:"Psychanalyse du reste du monde", auteur:"Livio Boni et Sophie Mendelsohn", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Antiracisme et décolonial","Philosophie"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_boni",null,"Cité dans l'épisode."]]},
+  {id:"psychologie-colonisation", titre:"Psychologie de la colonisation", auteur:"Octave Mannoni", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Antiracisme et décolonial","Philosophie"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_boni",null,"Cité par Livio Boni."]]},
+  {id:"histoire-populaire-psychanalyse", titre:"Histoire populaire de la psychanalyse", auteur:"Florent Gabarron-Garcia", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Philosophie","Théorie marxiste"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_merteuil",1361,"Morgane Merteuil : « il faut absolument lire »."],["tw_boni",null,"Cité par Livio Boni."]]},
+  {id:"pulsion", titre:"Pulsion", auteur:"Frédéric Lordon et Sandra Lucbert", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Philosophie","Théorie marxiste"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_boni",6239,"Partie de l'épisode sur la tentative de Lordon et Lucbert."]]},
+  {id:"triangle-hexagone", titre:"Le Triangle et l'Hexagone", auteur:"Maboula Soumahoro", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Antiracisme et décolonial"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_soumahoro",null,"Livre de l'invitée, cité dans l'épisode."]]},
+  {id:"a-perte-de-mere", titre:"À perte de mère", auteur:"Saidiya Hartman", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Antiracisme et décolonial","Histoire"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_soumahoro",null,"Livre traduit par l'invitée."],["tw_ajari1",7159,"Recommandé par Norman Ajari."]]},
+  {id:"irlandais-blancs", titre:"Comment les Irlandais sont devenus blancs", auteur:"Noel Ignatiev", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Antiracisme et décolonial","Histoire"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_soumahoro",null,"Cité par Maboula Soumahoro."]]},
+  {id:"femmes-race-classe", titre:"Femmes, race et classe", auteur:"Angela Davis", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Féminismes","Antiracisme et décolonial"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_gallo",5346,"Un des invités : « c'est son meilleur livre »."],["tw_merteuil",6409,"Recommandé par Wissam."],["tw_soumahoro",null,"Cité par Maboula Soumahoro."]]},
+  {id:"rue-cases-negres", titre:"La Rue Cases-Nègres", auteur:"Joseph Zobel", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Culture pop","Antiracisme et décolonial"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_soumahoro",null,"Cité par Maboula Soumahoro."]]},
+  {id:"charge-raciale", titre:"La Charge raciale", auteur:"Douce Dibondo", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Antiracisme et décolonial"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_soumahoro",null,"Recommandé par Maboula Soumahoro."]]},
+  {id:"paris-noir", titre:"Paris noir", auteur:"Kevi Donat", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Antiracisme et décolonial","Histoire"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_soumahoro",null,"Cité par Maboula Soumahoro."]]},
+  {id:"fanon-renault", titre:"Frantz Fanon. De l'anticolonialisme à la critique postcoloniale", auteur:"Matthieu Renault", editeur:"Éditions Amsterdam", annee:null, pages:null, prix:null,
+   themes:["Antiracisme et décolonial"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_renault",56,"Livre de l'invité présenté par Wissam."]]},
+  {id:"amerique-locke", titre:"L'Amérique de John Locke. L'expansion coloniale de la philosophie européenne", auteur:"Matthieu Renault", editeur:"Éditions Amsterdam", annee:null, pages:null, prix:null,
+   themes:["Antiracisme et décolonial","Philosophie"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_renault",56,"Livre de l'invité présenté par Wissam."]]},
+  {id:"clr-james-renault", titre:"C. L. R. James. La vie révolutionnaire d'un « Platon noir »", auteur:"Matthieu Renault", editeur:"La Découverte", annee:null, pages:null, prix:null,
+   themes:["Antiracisme et décolonial","Histoire"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_renault",56,"Livre de l'invité présenté par Wissam."]]},
+  {id:"empire-revolution", titre:"L'Empire de la révolution. Lénine et les musulmans de Russie", auteur:"Matthieu Renault", editeur:"Syllepse", annee:null, pages:null, prix:null,
+   themes:["Théorie marxiste","Histoire"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_renault",56,"Wissam : « un livre que moi j'ai adoré »."]]},
+  {id:"du-bois-renault", titre:"W. E. B. Du Bois. Double conscience et condition raciale", auteur:"Magali Bessone et Matthieu Renault", editeur:"Éditions Amsterdam", annee:null, pages:null, prix:null,
+   themes:["Antiracisme et décolonial"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_renault",56,"Livre de l'invité présenté par Wissam."]]},
+  {id:"kollontai", titre:"Kollontaï. Défaire la famille, refaire l'amour", auteur:"Olga Bronnikova et Matthieu Renault", editeur:"La Fabrique", annee:null, pages:null, prix:null,
+   themes:["Féminismes","Théorie marxiste"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_renault",4298,"Wissam : si les textes vous paraissent trop compliqués, allez sur ce livre."],["tw_merteuil",6369,"Recommandé par Wissam."],["tw_calderaro",6994,"Recommandé par Charlène Calderaro."]]},
+  {id:"maitre-esclave", titre:"Maître et esclave", auteur:"Matthieu Renault", editeur:"Les Presses du réel", annee:null, pages:null, prix:null,
+   themes:["Philosophie"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_renault",56,"Livre de l'invité ; il dit que ce n'est « pas le plus simple »."]]},
+  {id:"orientalisme", titre:"L'Orientalisme", auteur:"Edward Said", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Antiracisme et décolonial"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_renault",718,"Cité par Matthieu Renault."]]},
+  {id:"origine-famille", titre:"L'Origine de la famille, de la propriété privée et de l'État", auteur:"Friedrich Engels", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Théorie marxiste","Féminismes"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_renault",2192,"Matthieu Renault : « c'est un grand livre »."]]},
+  {id:"ames-peuple-noir", titre:"Les Âmes du peuple noir", auteur:"W. E. B. Du Bois", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Antiracisme et décolonial"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_renault",3847,"Cité par Matthieu Renault."]]},
+  {id:"black-reconstruction", titre:"Black Reconstruction", auteur:"W. E. B. Du Bois", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Antiracisme et décolonial","Histoire"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_renault",3883,"Matthieu Renault : peut-être son plus grand texte."]]},
+  {id:"sept-essais", titre:"Sept essais d'interprétation de la réalité péruvienne", auteur:"José Carlos Mariátegui", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Théorie marxiste","Antiracisme et décolonial"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_renault",6142,"Matthieu Renault : « quelqu'un qu'il faut lire »."]]},
+  {id:"lecon-althusser", titre:"La Leçon d'Althusser", auteur:"Jacques Rancière", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Philosophie","Théorie marxiste"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_renault",6188,"Matthieu Renault : « un livre que j'adore »."]]},
+  {id:"philosophe-pauvres", titre:"Le Philosophe et ses pauvres", auteur:"Jacques Rancière", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Philosophie"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_renault",6232,"Recommandé par Matthieu Renault."]]},
+  {id:"dialectique-raison", titre:"La Dialectique de la raison", auteur:"Theodor W. Adorno et Max Horkheimer", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Philosophie"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_renault",6309,"Matthieu Renault : « formidable aussi »."]]},
+  {id:"histoire-conscience-classe", titre:"Histoire et conscience de classe", auteur:"György Lukács", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Théorie marxiste"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_renault",6417,"Matthieu Renault : un « grand texte de théorie marxiste »."]]},
+  {id:"eros-civilisation", titre:"Éros et civilisation", auteur:"Herbert Marcuse", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Philosophie","Théorie marxiste"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_renault",6670,"Recommandé par Matthieu Renault."]]},
+  {id:"homme-unidimensionnel", titre:"L'Homme unidimensionnel", auteur:"Herbert Marcuse", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Philosophie","Théorie marxiste"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_renault",6670,"Recommandé par Matthieu Renault."]]},
+  {id:"accumulation-capital", titre:"L'Accumulation du capital", auteur:"Rosa Luxemburg", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Théorie marxiste"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_renault",6879,"Matthieu Renault : un grand livre sur l'impérialisme."]]},
+  {id:"black-marxism", titre:"Marxisme noir (Black Marxism)", auteur:"Cedric Robinson", editeur:"Entremonde", annee:null, pages:null, prix:null,
+   themes:["Antiracisme et décolonial","Théorie marxiste"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_renault",6982,"Recommandé par Matthieu Renault ; Wissam précise la traduction chez Entremonde."]]},
+  {id:"capitalisme-esclavage", titre:"Capitalisme et esclavage", auteur:"Eric Williams", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Antiracisme et décolonial","Histoire"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_ajari2",2377,"Cité dans l'épisode."]]},
+  {id:"normal-pathologique", titre:"Le Normal et le pathologique", auteur:"Georges Canguilhem", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Philosophie"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_ajari2",3419,"Cité dans l'épisode."]]},
+  {id:"homo-sacer", titre:"Homo sacer", auteur:"Giorgio Agamben", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Philosophie"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_ajari2",4654,"Cité dans l'épisode."]]},
+  {id:"zero-to-one", titre:"Zero to One", auteur:"Peter Thiel", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Antifascisme"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_ajari2",7500,"Cité de façon critique, dans la partie sur le technofascisme."]]},
+  {id:"women-klan", titre:"Women of the Klan", auteur:"Kathleen Blee", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Antifascisme","Féminismes"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_calderaro",2670,"Charlène Calderaro : « je vous conseille »."]]},
+  {id:"revolution-point-zero", titre:"Revolution at Point Zero", auteur:"Silvia Federici", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Féminismes","Théorie marxiste"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_calderaro",6470,"Charlène Calderaro le préfère à Caliban et la sorcière."]]},
+  {id:"caliban", titre:"Caliban et la sorcière", auteur:"Silvia Federici", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Féminismes","Théorie marxiste","Histoire"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_gallo",4621,"Un des invités : « un ouvrage majeur »."],["tw_calderaro",6462,"Critiqué par Charlène Calderaro."]]},
+  {id:"resistible-ascension", titre:"Extrême droite : la résistible ascension", auteur:"Ouvrage collectif (dir. Ugo Palheta)", editeur:"Institut La Boétie", annee:null, pages:null, prix:null,
+   themes:["Antifascisme"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_calderaro",172,"L'invitée y a écrit un chapitre."]]},
+  {id:"feminisme-totalite", titre:"Féminisme de la totalité", auteur:"Ouvrage collectif", editeur:"Éditions Amsterdam", annee:null, pages:null, prix:null,
+   themes:["Féminismes","Théorie marxiste"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_rebucini",180,"Wissam dit l'avoir souvent recommandé ; l'invité y a participé."],["tw_calderaro",1373,"Cité dans l'épisode."],["tw_merteuil",107,"Cité dans l'épisode."]]},
+  {id:"rino-della-negra", titre:"Rino Della Negra, footballeur et partisan", auteur:"Dimitri Manessis et d'autres auteurs (non vérifié)", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Histoire","Antifascisme"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_manessis",112,"Livre de l'invité présenté par Wissam."]]},
+  {id:"freres-etrangers", titre:"Avec tous tes frères étrangers", auteur:"Dimitri Manessis et d'autres auteurs (non vérifié)", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Histoire","Antifascisme"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_manessis",153,"Livre de l'invité présenté par Wissam."]]},
+  {id:"secretaires-pcf", titre:"Les Secrétaires régionaux du PCF (1934-1939)", auteur:"Dimitri Manessis et d'autres auteurs (non vérifié)", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Histoire"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_manessis",191,"Livre de l'invité présenté par Wissam."]]},
+  {id:"empreintes-rouges", titre:"Empreintes rouges", auteur:"Ouvrage collectif (codirigé par l'invité)", editeur:"Presses universitaires de Rennes", annee:null, pages:null, prix:null,
+   themes:["Histoire"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_manessis",223,"Livre de l'invité présenté par Wissam."]]},
+  {id:"macha-ravine", titre:"Macha Ravine. Tout voir et ne rien oublier", auteur:"Macha Ravine", editeur:"Éditions du Rocher", annee:null, pages:null, prix:null,
+   themes:["Histoire","Antifascisme"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_manessis",320,"Recommandé par Dimitri Manessis, qui l'a édité."]]},
+  {id:"espoir-pas", titre:"L'Espoir guidait leurs pas", auteur:"Rémi Skoutelsky", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Histoire","Antifascisme"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_manessis",718,"Le livre qui a donné envie à l'invité de faire de l'histoire."]]},
+  {id:"communistes-algerie", titre:"Les Communistes et l'Algérie", auteur:"Alain Ruscio", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Histoire","Antiracisme et décolonial"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_manessis",3429,"Dimitri Manessis : « je vous recommande vraiment »."]]},
+  {id:"gb84", titre:"GB84", auteur:"David Peace", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Culture pop","Histoire"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_manessis",7708,"Dimitri Manessis : « j'ai juste un livre à vous recommander »."]]},
+  {id:"fascisme-grand-capital", titre:"Fascisme et grand capital", auteur:"Daniel Guérin", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Antifascisme","Théorie marxiste"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_manessis",3349,"Cité dans l'épisode."]]},
+  {id:"psychologie-masse-fascisme", titre:"La Psychologie de masse du fascisme", auteur:"Wilhelm Reich", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Antifascisme","Philosophie"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_rosato",6458,"Wissam : « il faut lire »."]]},
+  {id:"etat-et-revolution", titre:"L'État et la révolution", auteur:"Lénine", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Théorie marxiste"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_rosato",6745,"Cité par Wissam."]]},
+  {id:"que-faire", titre:"Que faire ?", auteur:"Lénine", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Théorie marxiste"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_rosato",6751,"Cité par Marlène Rosato."]]},
+  {id:"le-charlisme", titre:"Le Charlisme", auteur:"Daniel Schneidermann", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Antiracisme et décolonial"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_schneidermann",103,"Livre de l'invité présenté au début."]]},
+  {id:"cinq-tetes", titre:"Cinq têtes coupées", auteur:"non vérifié", editeur:"Seuil", annee:null, pages:null, prix:null,
+   themes:["Antiracisme et décolonial"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_schneidermann",259,"Livre cité dans la description et à l'oral."]]},
+  {id:"surveiller-jouir", titre:"Surveiller et jouir", auteur:"Gayle Rubin", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Féminismes"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_merteuil",797,"Recommandé par Morgane Merteuil."]]},
+  {id:"problem-with-work", titre:"The Problem with Work", auteur:"Kathi Weeks", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Féminismes","Théorie marxiste"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_merteuil",3114,"Recommandé par Morgane Merteuil."]]},
+  {id:"salaire-travail-menager", titre:"Le Salaire au travail ménager", auteur:"Louise Toupin", editeur:"Remue-ménage", annee:null, pages:null, prix:null,
+   themes:["Féminismes","Théorie marxiste"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_merteuil",3218,"Conseil de lecture de Morgane Merteuil."]]},
+  {id:"arcane-reproduction", titre:"L'Arcane de la reproduction", auteur:"Leopoldina Fortunati", editeur:"Entremonde", annee:null, pages:null, prix:null,
+   themes:["Féminismes","Théorie marxiste"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_merteuil",3613,"Recommandé par Morgane Merteuil."]]},
+  {id:"feministes-blanches", titre:"Les Féministes blanches et l'Empire", auteur:"Félix Boggio Éwanjé-Épée et Stella Magliani-Belkacem", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Féminismes","Antiracisme et décolonial"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_merteuil",6587,"Recommandé par Wissam."]]},
+  {id:"ouvriers-capital", titre:"Ouvriers et capital", auteur:"Mario Tronti", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Théorie marxiste","Histoire"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_gallo",794,"Présenté comme le livre fondateur de l'opéraïsme."]]},
+  {id:"nous-operaistes", titre:"Nous les opéraïstes", auteur:"Mario Tronti", editeur:"L'Éclat", annee:null, pages:null, prix:null,
+   themes:["Théorie marxiste","Histoire"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_gallo",8363,"Recommandé dans l'épisode."]]},
+  {id:"horde-or", titre:"La Horde d'or. Italie 1968-1977", auteur:"non vérifié (auteurs non nommés dans l'épisode)", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Théorie marxiste","Histoire"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_gallo",4621,"Recommandé : l'édition française serait « bien meilleure »."]]},
+  {id:"empire-negri", titre:"Empire", auteur:"Toni Negri et Michael Hardt", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Théorie marxiste"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_gallo",6885,"Présenté comme le livre le plus important de Toni Negri."]]},
+  {id:"marx-au-dela", titre:"Marx au-delà de Marx", auteur:"Toni Negri", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Théorie marxiste"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_gallo",6892,"Cité dans l'épisode."]]},
+  {id:"domination-sabotage", titre:"Domination et sabotage", auteur:"Toni Negri", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Théorie marxiste"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_gallo",5820,"Les invités l'ont traduit."]]},
+  {id:"anomalie-sauvage", titre:"L'Anomalie sauvage", auteur:"Toni Negri", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Théorie marxiste","Philosophie"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_gallo",6916,"« Un livre magnifique » où Negri lit Spinoza en révolutionnaire."]]},
+  {id:"contre-histoire-liberalisme", titre:"Contre-histoire du libéralisme", auteur:"Domenico Losurdo", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Théorie marxiste","Histoire"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_gallo",7224,"Un des invités dit avoir beaucoup aimé ses livres."]]},
+  {id:"cahiers-prison", titre:"Cahiers de prison", auteur:"Antonio Gramsci", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Théorie marxiste"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_gallo",6694,"Cité dans l'épisode."]]},
+  {id:"esclavage-mondes-musulmans", titre:"L'Esclavage dans les mondes musulmans", auteur:"M'hamed Oualdi", editeur:"Éditions Amsterdam", annee:null, pages:null, prix:null,
+   themes:["Histoire","Antiracisme et décolonial"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_oualdi",113,"Le livre dont parle l'épisode."]]},
+  {id:"esclaves-et-maitres", titre:"Esclaves et maîtres. Les Mamelouks des beys de Tunis", auteur:"M'hamed Oualdi", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Histoire"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_oualdi",87,"Premier livre de l'invité, cité par Wissam."]]},
+  {id:"esclave-deux-empires", titre:"Un esclave entre deux empires", auteur:"M'hamed Oualdi", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Histoire"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_oualdi",95,"Livre de l'invité cité par Wissam."]]},
+  {id:"genocide-voile", titre:"Le Génocide voilé", auteur:"Tidiane N'Diaye", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Histoire","Antiracisme et décolonial"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_oualdi",1342,"Critiqué : selon l'invité, il « n'avance aucun fait, aucune archive »."]]},
+  {id:"maroc-noir", titre:"Le Maroc noir", auteur:"Chouki El Hamel", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Histoire","Antiracisme et décolonial"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_oualdi",6179,"Recommandé dans l'épisode."]]},
+  {id:"au-risque-race", titre:"Au risque de la race", auteur:"Fabrice Olivet", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Antiracisme et décolonial"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_olivet",270,"Livre de l'invité."]]},
+  {id:"question-metisse", titre:"La Question métisse", auteur:"Fabrice Olivet", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Antiracisme et décolonial"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_olivet",278,"Livre de l'invité."]]},
+  {id:"catastrophe-invisible", titre:"La Catastrophe invisible", auteur:"Ouvrage collectif", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Prisons et police"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_olivet",340,"L'invité y a écrit un chapitre."]]},
+  {id:"dragon-domestique", titre:"Le Dragon domestique", auteur:"Anne Coppel", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Prisons et police"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_olivet",1334,"Recommandé par Fabrice Olivet."]]},
+  {id:"couleur-justice", titre:"La Couleur de la justice (The New Jim Crow)", auteur:"Michelle Alexander", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Prisons et police","Antiracisme et décolonial"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_olivet",3418,"Fabrice Olivet : « un ouvrage que je conseille à tout le monde »."]]},
+  {id:"contre-antisemitisme", titre:"Contre l'antisémitisme et ses instrumentalisations", auteur:"Ouvrage collectif", editeur:"La Fabrique", annee:null, pages:null, prix:null,
+   themes:["Palestine","Antiracisme et décolonial"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_bouteldja",26,"Le livre dont parle l'épisode."]]},
+  {id:"resistance-bijoux", titre:"La Résistance des bijoux", auteur:"Ariella Aïsha Azoulay", editeur:"Rot-Bo-Krik", annee:null, pages:null, prix:null,
+   themes:["Palestine","Antiracisme et décolonial"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_bouteldja",129,"Livre de l'invitée."]]},
+  {id:"bijoutiers-oumma", titre:"Les Bijoutiers de l'Oumma", auteur:"Ariella Aïsha Azoulay", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Palestine","Histoire"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_bouteldja",4335,"Cité par l'invitée ; traduction annoncée."]]},
+  {id:"ecologie-liberation", titre:"Écologie et libération", auteur:"Luis Martínez Andrade", editeur:"Van Dieren", annee:null, pages:null, prix:null,
+   themes:["Théorie marxiste","Antiracisme et décolonial"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_martinez",191,"Wissam : « le dernier livre que j'ai lu de toi »."]]},
+  {id:"dialectique-modernite", titre:"Dialectique de la modernité et socialisme indo-américain", auteur:"Luis Martínez Andrade", editeur:"L'Harmattan", annee:null, pages:null, prix:null,
+   themes:["Théorie marxiste","Antiracisme et décolonial"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_martinez",231,"Livre de l'invité."]]},
+  {id:"illusions-ballon", titre:"Illusions du ballon. Football et théorie critique", auteur:"Luis Martínez Andrade", editeur:"L'Harmattan", annee:null, pages:null, prix:null,
+   themes:["Culture pop","Théorie marxiste"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_martinez",254,"Livre de l'invité."]]},
+  {id:"religion-sans-redemption", titre:"Religion sans rédemption", auteur:"Luis Martínez Andrade", editeur:"Van Dieren", annee:null, pages:null, prix:null,
+   themes:["Théorie marxiste","Antiracisme et décolonial"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_martinez",273,"Le premier livre de l'invité, tiré de sa thèse."]]},
+  {id:"guerre-des-dieux", titre:"La Guerre des dieux", auteur:"Michael Löwy", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Théorie marxiste"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_martinez",977,"Cité par l'invité."]]},
+  {id:"theologie-liberation", titre:"Théologie de la libération. Perspectives", auteur:"non vérifié", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Théorie marxiste","Antiracisme et décolonial"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_martinez",1692,"Cité par l'invité."]]},
+  {id:"principe-esperance", titre:"Le Principe espérance", auteur:"Ernst Bloch", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Philosophie"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_martinez",5349,"Cité par l'invité."]]},
+  {id:"pedagogie-opprimes", titre:"La Pédagogie des opprimés", auteur:"Paulo Freire", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Philosophie","Antiracisme et décolonial"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_martinez",5778,"Cité par l'invité."]]},
+  {id:"le-capital", titre:"Le Capital", auteur:"Karl Marx", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Théorie marxiste"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_martinez",704,"Cité dans l'épisode."]]},
+  {id:"antisemitisme-islamophobie", titre:"Antisémitisme et islamophobie. Une histoire croisée", auteur:"Reza Zia-Ebrahimi", editeur:"Éditions Amsterdam", annee:null, pages:null, prix:null,
+   themes:["Palestine","Antiracisme et décolonial"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_nadav",2667,"Nadav : « un livre que vraiment je conseille »."]]},
+  {id:"nettoyage-ethnique", titre:"Le Nettoyage ethnique de la Palestine", auteur:"Ilan Pappé", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Palestine","Histoire"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_nadav",5576,"Cité par Nadav."]]},
+  {id:"etat-commun", titre:"Un État commun. Entre le Jourdain et la mer", auteur:"non vérifié", editeur:"La Fabrique", annee:null, pages:null, prix:null,
+   themes:["Palestine"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_nadav",8270,"Recommandé par Nadav : court, pour muscler ses arguments."]]},
+  {id:"encyclopedie-genre", titre:"Encyclopédie critique du genre", auteur:"Ouvrage collectif", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Féminismes"], niveau:null,
+   resume:"Livre cité dans un Talkie-Wiwi. Résumé non vérifié.", pourqui:null, apport:null, limites:null,
+   refs:[["tw_rebucini",165,"L'invité y a participé."]]},
+  {id:"mafalda", titre:"Mafalda", auteur:"Quino", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Culture pop"], niveau:"Accessible",
+   resume:"La bande dessinée argentine des années 1960-1970 : une petite fille qui pose aux adultes des questions sur la guerre, la pauvreté et le monde.",
+   pourqui:"Pour tous les âges.", apport:"Houria Bouteldja l'appelle « mon doudou ».", limites:null,
+   refs:[["rx4",3896,"Houria Bouteldja : « mon doudou Mafalda »."]]},
+  {id:"arabe-du-futur", titre:"L'Arabe du futur", auteur:"Riad Sattouf", editeur:"Allary", annee:2014, pages:null, prix:null,
+   themes:["Culture pop"], niveau:"Accessible",
+   resume:"Une bande dessinée autobiographique en plusieurs tomes : l'enfance de l'auteur entre la Libye, la Syrie et la France.",
+   pourqui:"Pour tout public.", apport:null, limites:"La représentation du monde arabe dans la série fait débat.",
+   refs:[["rx2",1889,"Évoqué avec François Bégaudeau."]]},
+  {id:"preacher", titre:"Preacher (tomes 2 et 3)", auteur:"Garth Ennis et Steve Dillon", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Culture pop"], niveau:"Accessible",
+   resume:"Un comics américain : un pasteur texan possédé par une force surnaturelle part à la recherche de Dieu, qui a abandonné le Paradis.",
+   pourqui:"Pour lecteurs adultes : violent et irrévérencieux.", apport:"La pause BD du bilan de Wissam.", limites:"Très violent.",
+   refs:[["bilan",2317,"Dans le bilan de Wissam."]]},
+  {id:"koko-capitalisme", titre:"Koko n'aime pas le capitalisme", auteur:"Tientiens", editeur:null, annee:null, pages:null, prix:null,
+   themes:["Culture pop","Théorie marxiste"], niveau:"Accessible",
+   resume:"Une « bande détournée » : des planches anciennes dont le texte est réécrit pour critiquer le capitalisme.",
+   pourqui:"Pour tout public.", apport:"C'est le premier livre de toute la série Rayon X. Bernard Friot y voit une bonne porte d'entrée vers les sciences sociales.", limites:null,
+   refs:[["rx1",81,"Premier livre de l'émission avec Bernard Friot."]]}
+];
+
+/* Parcours : les livres sont rangés du plus simple au plus exigeant (notre avis). */
+const PARCOURS = [
+  {theme:"Palestine", intro:"Des voix juives antisionistes à l'économie mondiale : quatre façons d'aborder la question palestinienne.",
+   etapes:[{niv:"Pour commencer", txt:"Court et direct.", ids:["lutter-en-rupture"]},
+           {niv:"Pour comprendre", txt:"Histoire et point de vue des Juifs orientaux.", ids:["sionisme-victimes-juives","histoire-profane-palestine"]},
+           {niv:"Pour aller plus loin", txt:"Économie et écologie.", ids:["palestine-capitalisme","pour-la-palestine-comme-pour-la-terre"]}]},
+  {theme:"Antifascisme", intro:"Comprendre comment le fascisme arrive au pouvoir, puis comment il se transforme aujourd'hui.",
+   etapes:[{niv:"Pour commencer", txt:"Des récits historiques.", ids:["les-irresponsables","etrange-defaite","discours-colonialisme"]},
+           {niv:"Pour comprendre", txt:"L'autodéfense et l'écologie récupérée.", ids:["se-defendre","ecofascismes"]},
+           {niv:"Pour aller plus loin", txt:"Les théories du fascisme d'aujourd'hui.", ids:["fascisme-tardif","technofascisme","brecht-neveux"]}]},
+  {theme:"Théorie marxiste", intro:"Par où commencer Marx, et ce que ses héritiers en ont fait.",
+   etapes:[{niv:"Pour commencer", txt:"Les portes d'entrée conseillées par Bernard Friot.", ids:["koko-capitalisme","luttes-de-classes-france","marxisme-ecologique"]},
+           {niv:"Pour comprendre", txt:"Salaire, travail domestique, politique d'aujourd'hui.", ids:["communisme-qui-vient","communisme-salaire-friot","capitalisme-patriarcal","hyperpolitique"]},
+           {niv:"Pour aller plus loin", txt:"Un classique exigeant.", ids:["etat-pouvoir-socialisme"]}]},
+  {theme:"Féminismes", intro:"Le féminisme décolonial, l'écoféminisme et les pensées lesbiennes.",
+   etapes:[{niv:"Pour commencer", txt:"Un cas précis et un livre à la première personne.", ids:["ventre-des-femmes","paillettes-compost"]},
+           {niv:"Pour comprendre", txt:"La violence et le travail des femmes.", ids:["theorie-feministe-violence","se-defendre","capitalisme-patriarcal"]},
+           {niv:"Pour aller plus loin", txt:"Théorie.", ids:["pensee-straight","eropolitique"]}]},
+  {theme:"Antiracisme et décolonial", intro:"Les livres qui reviennent le plus dans les émissions.",
+   etapes:[{niv:"Pour commencer", txt:"Des textes courts.", ids:["discours-colonialisme","rester-barbare"]},
+           {niv:"Pour comprendre", txt:"Les classiques de Fanon et leurs héritiers.", ids:["peau-noire","damnes-de-la-terre","grande-methode","contrat-racial"]},
+           {niv:"Pour aller plus loin", txt:"Les racines du monde moderne.", ids:["1492-occultation","fascisme-tardif"]}]},
+  {theme:"Histoire", intro:"Changer de point de vue sur des épisodes qu'on croit connaître.",
+   etapes:[{niv:"Pour commencer", txt:"Se lisent comme des récits.", ids:["croisades-arabes","etrange-defaite","les-irresponsables"]},
+           {niv:"Pour comprendre", txt:"Démocratie, colonisation, saint François.", ids:["jamais-eu-occident","ventre-des-femmes","francois-et-ses-freres"]},
+           {niv:"Pour aller plus loin", txt:"Philosophie de l'histoire.", ids:["1492-occultation","contrat-racial"]}]},
+  {theme:"Culture pop", intro:"La bande dessinée a aussi sa place dans les émissions.",
+   etapes:[{niv:"Pour commencer", txt:"Pour tous les âges.", ids:["mafalda","koko-capitalisme"]},
+           {niv:"Pour comprendre", txt:"Une autobiographie en BD.", ids:["arabe-du-futur"]},
+           {niv:"Pour aller plus loin", txt:"Réservé aux adultes.", ids:["preacher"]}]}
+];
+
+/* ===================== Outils ===================== */
+const $ = (s, r=document) => r.querySelector(s);
+const app = $("#app");
+const NV = '<span class="nv">non vérifié</span>';
+const byId = Object.fromEntries(BOOKS.map(b => [b.id, b]));
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const val = v => (v === null || v === undefined || v === "") ? NV : esc(v);
+
+function longueur(p){ if(!p) return null; if(p < 150) return "Court"; if(p <= 300) return "Moyen"; return "Long"; }
+function typeRef(r){
+  const s = SOURCES[r[0]], n = r[2] || "";
+  if(s.emission !== "Talkie-Wiwi") return s.type === "wiwi" ? ["wiwi","Choix de Wissam"] : ["inv","Choix de l'invité·e"];
+  if(/ritiqu/.test(n)) return ["inv","Cité de façon critique"];
+  if(/Wissam/.test(n) && /(ecommand|lire|lisez|adoré|foncez|pratique|dernier livre que j'ai lu|touché|allez sur)/.test(n)) return ["wiwi","Choix de Wissam"];
+  if(/(invité|l'auteur|l'autrice|dont parle l'épisode)/.test(n)) return ["inv","Livre de l'invité·e"];
+  return ["inv","Cité dans l'émission"];
+}
+function choisiParWiwi(b){ return b.refs.some(r => typeRef(r)[0] === "wiwi"); }
+function hms(s){ const h=Math.floor(s/3600), m=Math.floor(s%3600/60), x=String(s%60).padStart(2,"0"); return h ? `${h}:${String(m).padStart(2,"0")}:${x}` : `${m}:${x}`; }
+function lienRef(r){
+  const src = SOURCES[r[0]]; const t = r[1];
+  if(t === null || !src.url.includes("youtube")) return src.url;
+  return `${src.url}&t=${t}s`;
+}
+function nbSources(b){ return new Set(b.refs.map(r => r[0])).size; }
+
+function carte(b, enBouton){
+  const n = nbSources(b);
+  const p = [];
+  p.push(choisiParWiwi(b) ? '<span class="puce wiwi">Choisi par Wissam</span>' : '<span class="puce inv">Cité par un·e invité·e</span>');
+  b.themes.slice(0,2).forEach(t => p.push(`<span class="puce">${esc(t)}</span>`));
+  const inner = `${couv(b, 16)}<div class="lt">${esc(b.titre)}</div><div class="la">${esc(b.auteur)}</div><div class="cnt">${choisiParWiwi(b) ? '<span style="color:var(--jaune)">★ Wissam</span> · ' : ""}Cité ${n}×</div>`;
+  return enBouton
+    ? `<button type="button" class="carte" data-apercu="${b.id}" aria-controls="apercu" aria-current="${b.id===etat.sel}">${inner}</button>`
+    : `<a class="carte" href="#/livre/${b.id}">${inner}</a>`;
+}
+
+function titreRiche(t){ // met le dernier mot en jaune, comme sur les miniatures
+  const m = t.split(" "); if(m.length < 2) return esc(t);
+  const last = m.pop(); return `${esc(m.join(" "))} <span class="j">${esc(last)}</span>`;
+}
+
+
+/* Départements (code, nom) — pour le lien « Trouver en librairie » */
+const DEPTS = [["01","Ain"],["02","Aisne"],["03","Allier"],["04","Alpes-de-Haute-Provence"],["05","Hautes-Alpes"],["06","Alpes-Maritimes"],["07","Ardèche"],["08","Ardennes"],["09","Ariège"],["10","Aube"],["11","Aude"],["12","Aveyron"],["13","Bouches-du-Rhône"],["14","Calvados"],["15","Cantal"],["16","Charente"],["17","Charente-Maritime"],["18","Cher"],["19","Corrèze"],["2A","Corse-du-Sud"],["2B","Haute-Corse"],["21","Côte-d'Or"],["22","Côtes-d'Armor"],["23","Creuse"],["24","Dordogne"],["25","Doubs"],["26","Drôme"],["27","Eure"],["28","Eure-et-Loir"],["29","Finistère"],["30","Gard"],["31","Haute-Garonne"],["32","Gers"],["33","Gironde"],["34","Hérault"],["35","Ille-et-Vilaine"],["36","Indre"],["37","Indre-et-Loire"],["38","Isère"],["39","Jura"],["40","Landes"],["41","Loir-et-Cher"],["42","Loire"],["43","Haute-Loire"],["44","Loire-Atlantique"],["45","Loiret"],["46","Lot"],["47","Lot-et-Garonne"],["48","Lozère"],["49","Maine-et-Loire"],["50","Manche"],["51","Marne"],["52","Haute-Marne"],["53","Mayenne"],["54","Meurthe-et-Moselle"],["55","Meuse"],["56","Morbihan"],["57","Moselle"],["58","Nièvre"],["59","Nord"],["60","Oise"],["61","Orne"],["62","Pas-de-Calais"],["63","Puy-de-Dôme"],["64","Pyrénées-Atlantiques"],["65","Hautes-Pyrénées"],["66","Pyrénées-Orientales"],["67","Bas-Rhin"],["68","Haut-Rhin"],["69","Rhône"],["70","Haute-Saône"],["71","Saône-et-Loire"],["72","Sarthe"],["73","Savoie"],["74","Haute-Savoie"],["75","Paris"],["76","Seine-Maritime"],["77","Seine-et-Marne"],["78","Yvelines"],["79","Deux-Sèvres"],["80","Somme"],["81","Tarn"],["82","Tarn-et-Garonne"],["83","Var"],["84","Vaucluse"],["85","Vendée"],["86","Vienne"],["87","Haute-Vienne"],["88","Vosges"],["89","Yonne"],["90","Territoire de Belfort"],["91","Essonne"],["92","Hauts-de-Seine"],["93","Seine-Saint-Denis"],["94","Val-de-Marne"],["95","Val-d'Oise"],["971","Guadeloupe"],["972","Martinique"],["973","Guyane"],["974","La Réunion"],["976","Mayotte"]];
+const PDL = "https://www.placedeslibraires.fr/listeliv.php?base=allbooks&mots_recherche=";
+let monDept = "";
+try { monDept = localStorage.getItem("wiwi-dept") || ""; } catch(e) {}
+function setDept(v){ monDept = v; try { localStorage.setItem("wiwi-dept", v); } catch(e) {} }
+function nomDept(c){ const d = DEPTS.find(x => x[0] === c); return d ? `${d[1]} (${d[0]})` : ""; }
+function optionsDept(){ return `<option value="">Choisir…</option>` + DEPTS.map(([c,n]) => `<option value="${c}" ${c===monDept?"selected":""}>${c} — ${esc(n)}</option>`).join(""); }
+function lienExtrait(b){ if(b.extrait) return b.extrait; return b.isbn ? `https://books.google.com/books?vid=ISBN${b.isbn}` : "https://www.google.com/search?tbm=bks&q=" + encodeURIComponent(`${b.titre} ${b.auteur.replace(/\s*\(.*?\)/g,"")}`); }
+function lienLibrairie(b){ if(b.isbn) return `https://www.placedeslibraires.fr/livre/${b.isbn}-${slug(b.titre.split(".")[0])}-${slug(b.auteur.split(",")[0])}/`; return lienLibrairieRecherche(b); }
+function lienLibrairieRecherche(b){ return PDL + encodeURIComponent(`${b.titre} ${b.auteur.replace(/\s*\(.*?\)/g,"")}`); }
+
+const TC = {"Palestine":"#2f6b4f","Antifascisme":"#a8322d","Théorie marxiste":"#7a1f3d","Féminismes":"#6b3fa0","Antiracisme et décolonial":"#b8602a","Histoire":"#34548a","Culture pop":"#c48f12","Prisons et police":"#4a5566","Philosophie":"#2d6b78"};
+function couv(b, taille){
+  const t = taille || 17;
+  const img = b.cover ? `<img src="${b.cover}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : "";
+  return `<div class="couv${b.cover?" reelle":""}" style="--tc:${TC[b.themes[0]]||"#34548a"};--cs:${t}px" aria-hidden="true"><span class="ct">${esc(b.titre)}</span><span class="cf"></span><span class="ca">${esc(b.auteur.replace(/\s*\(.*?\)/g,""))}</span>${img}</div>`;
+}
+function chipsEmissions(b, max){
+  return b.refs.slice(0, max||4).map(r => `<span class="ce">${esc(SOURCES[r[0]].nom.replace(/^Bilan.*$/,"Bilan de Wissam"))}${r[1]!==null?` · <b>${hms(r[1])}</b>`:""}</span>`).join("");
+}
+/* ===================== Pages ===================== */
+function pageAccueil(){
+  const tri = [...BOOKS].sort((a,b) => nbSources(b) - nbSources(a) || b.refs.length - a.refs.length);
+  const med = [["🥇","var(--or)","p1"],["🥈","var(--argent)","p2"],["🥉","var(--bronze)","p3"]];
+  const podium = tri.slice(0,3).map((b,i) => `
+    <a class="pc ${med[i][2]}" href="#/livre/${b.id}" style="--m:${med[i][1]}">
+      ${couv(b, i===0?18:14)}
+      <div><span class="rang">${med[i][0]}</span>
+        <div class="puces" style="margin-top:8px">${choisiParWiwi(b) ? '<span class="puce wiwi">Choisi par Wissam</span>' : '<span class="puce inv">Cité par un·e invité·e</span>'}<span class="puce">${esc(b.themes[0])}</span></div>
+        <h3>${esc(b.titre)}</h3><div class="au">${esc(b.auteur)}</div>
+        ${i===0 && b.apport ? `<p>${esc(b.apport)}</p>` : ""}
+        <div class="chipsE">${chipsEmissions(b, i===0?6:3)}</div>
+      </div>
+      <div class="score">${nbSources(b)}×<small>émissions</small></div>
+    </a>`).join("");
+  const lignes = tri.slice(3,15).map((b,i) => `
+    <tr><td class="r">${i+4}</td><td class="mc">${couv(b,7)}</td>
+      <td><a class="tt" href="#/livre/${b.id}">${esc(b.titre)}</a><div class="muted" style="font-size:13.5px">${esc(b.auteur)}${choisiParWiwi(b) ? ' · <span style="color:var(--jaune)">★ Wissam</span>' : ""}</div></td>
+      <td class="ch"><div class="chipsE" style="margin:0">${chipsEmissions(b,2)}</div></td>
+      <td class="s">${nbSources(b)}×</td></tr>`).join("");
+  const wiwi = BOOKS.filter(choisiParWiwi);
+  return `
+  <div class="wrap">
+    <section class="hero">
+      <h1 class="big">Wiwikipédia</h1>
+      <p>Les ${BOOKS.length} livres recommandés par Wissam Xelka ou cités par ses invités dans Rayon X et Talkie-Wiwi, avec le moment exact de la vidéo où on en parle.</p>
+      <div class="btns"><a class="btn plein" href="#/livres">Parcourir les livres</a><a class="btn" href="#/parcours">Par où commencer</a></div>
+    </section>
+    <nav class="onglets" aria-label="Sections de l'accueil"><a href="#/" data-ancre="top">🏆 Les plus cités</a><a href="#/" data-ancre="wiwi">★ Choisis par Wissam</a><a href="#/" data-ancre="parc">🧭 Les parcours</a></nav>
+    <section id="top">
+      <h2 class="big sec">🏆 Les livres les plus cités</h2>
+      <div class="podium">${podium}</div>
+      <table class="classement"><thead><tr><th>#</th><th></th><th>Livre</th><th class="ch">Où on en parle</th><th style="text-align:right">Émissions</th></tr></thead><tbody>${lignes}</tbody></table>
+    </section>
+    <section id="wiwi">
+      <h2 class="big sec">★ Choisis par Wissam</h2>
+      <p class="muted" style="margin-top:-6px">Ceux qu'il recommande lui-même, dans son bilan de lecture ou en recevant l'auteur.</p>
+      <div class="etagere">${wiwi.map(b => `<a href="#/livre/${b.id}">${couv(b,14)}<div class="lt">${esc(b.titre)}</div><div class="la">${esc(b.auteur)}</div></a>`).join("")}</div>
+    </section>
+    <section id="parc">
+      <h2 class="big sec">🧭 Par où commencer</h2>
+      <div class="chips">${PARCOURS.map(p => `<a class="chip" href="#/parcours/${slug(p.theme)}">${esc(p.theme)}</a>`).join("")}</div>
+    </section>
+  </div>`;
+}
+
+const etat = {theme:null, niveau:"", longueur:"", qui:"", q:"", sel:null};
+function pageLivres(){
+  return `
+  <div class="wrap">
+    <section>
+      <h1 class="big sec">Tous les <span class="j">livres</span></h1>
+      <div class="filtres" role="search">
+        <div>
+          <label class="titre" id="lt">Thème</label>
+          <div class="chips" role="group" aria-labelledby="lt">
+            <button class="chip" data-theme="" aria-pressed="${etat.theme===null}">Tous</button>
+            ${THEMES.map(t => `<button class="chip" data-theme="${esc(t)}" aria-pressed="${etat.theme===t}">${esc(t)}</button>`).join("")}
+          </div>
+        </div>
+        <div class="ligne-f">
+          <div><label class="titre" for="fq">Recherche</label><input id="fq" type="search" placeholder="Titre ou auteur…" value="${esc(etat.q)}"></div>
+          <div><label class="titre" for="fn">Difficulté</label>
+            <select id="fn"><option value="">Toutes</option><option>Accessible</option><option>Intermédiaire</option><option>Exigeant</option><option value="na">Non évaluée</option></select></div>
+          <div><label class="titre" for="fl">Longueur</label>
+            <select id="fl"><option value="">Toutes</option><option>Court</option><option>Moyen</option><option>Long</option><option value="na">Inconnue</option></select></div>
+          <div><label class="titre" for="fd">Mon département</label>
+            <select id="fd">${optionsDept()}</select></div>
+          <div><label class="titre" for="fw">Recommandé par</label>
+            <select id="fw"><option value="">Tous</option><option value="wiwi">Wissam</option><option value="inv">Un·e invité·e</option></select></div>
+        </div>
+      </div>
+      <p class="resultat" id="nb" aria-live="polite"></p>
+      <div class="vue">
+        <div class="grille" id="liste"></div>
+        <aside class="apercu" id="apercu" aria-label="Aperçu du livre" aria-live="polite"></aside>
+      </div>
+      <div class="voile" id="voile"></div>
+    </section>
+  </div>`;
+}
+function filtrer(){
+  const q = etat.q.trim().toLowerCase();
+  const res = BOOKS.filter(b => {
+    if(etat.theme && !b.themes.includes(etat.theme)) return false;
+    if(etat.niveau){ if(etat.niveau === "na" ? b.niveau : b.niveau !== etat.niveau) return false; }
+    if(etat.longueur){ const l = longueur(b.pages); if(etat.longueur === "na" ? l : l !== etat.longueur) return false; }
+    if(etat.qui === "wiwi" && !choisiParWiwi(b)) return false;
+    if(etat.qui === "inv" && choisiParWiwi(b)) return false;
+    if(q && !(b.titre + " " + b.auteur).toLowerCase().includes(q)) return false;
+    return true;
+  });
+  $("#nb").textContent = `${res.length} livre${res.length > 1 ? "s" : ""}` + (monDept ? ` · chaque fiche propose de chercher le livre dans les librairies de ${nomDept(monDept)}` : "");
+  $("#liste").innerHTML = res.length ? res.map(b => carte(b, true)).join("") : `<div class="vide">Aucun livre ne correspond. Essayez d'enlever un filtre.</div>`;
+  if(!res.find(b => b.id === etat.sel)) etat.sel = res.length ? res[0].id : null;
+  majApercu(false);
+  app.querySelectorAll("[data-apercu]").forEach(c => c.addEventListener("click", () => { etat.sel = c.dataset.apercu; majApercu(true); }));
+}
+function majApercu(ouvrir){
+  const a = $("#apercu"); if(!a) return;
+  app.querySelectorAll("[data-apercu]").forEach(c => c.setAttribute("aria-current", String(c.dataset.apercu === etat.sel)));
+  const b = byId[etat.sel];
+  if(!b){ a.innerHTML = `<div class="corps"><p class="muted">Aucun livre sélectionné.</p></div>`; return; }
+  const refs = b.refs.slice(0,3).map(r => `<li><a href="${lienRef(r)}" target="_blank" rel="noopener">${esc(SOURCES[r[0]].nom)}${r[1]!==null?` à ${hms(r[1])}`:""}</a></li>`).join("");
+  a.innerHTML = `
+    <button class="fermer" type="button" id="fermer">Fermer</button>
+    <div class="haut">${couv(b,12)}<div><span class="compte">Cité ${nbSources(b)}×</span><div class="big">${esc(b.titre)}</div><div class="par">${esc(b.auteur)}</div></div></div>
+    <div class="corps">
+      <div class="puces">${choisiParWiwi(b) ? '<span class="puce wiwi">Choisi par Wissam</span>' : '<span class="puce inv">Cité par un·e invité·e</span>'}${b.themes.map(t => `<span class="puce">${esc(t)}</span>`).join("")}</div>
+      <div><h4>De quoi ça parle</h4><p>${val(b.resume)}</p></div>
+      <dl class="mini">
+        <dt>Éditeur</dt><dd>${val(b.editeur)}</dd>
+        <dt>Année</dt><dd>${val(b.annee)}</dd>
+        <dt>Pages</dt><dd>${b.pages ? b.pages + " p." : NV}</dd>
+        <dt>Difficulté</dt><dd>${b.niveau ? esc(b.niveau) : '<span class="nv">non évaluée</span>'}</dd>
+      </dl>
+      <div><h4>Où on en parle</h4><ul style="margin:0;padding-left:18px">${refs}</ul></div>
+      <div class="actions">
+        <a class="btn plein" href="#/livre/${b.id}">Voir la fiche complète</a>
+        <a class="btn" href="${lienExtrait(b)}" target="_blank" rel="noopener">Feuilleter un extrait</a>
+        <a class="btn" href="${lienLibrairie(b)}" target="_blank" rel="noopener">Trouver en librairie</a>
+      </div>
+    </div>`;
+  const ferme = () => { a.classList.remove("ouvert"); $("#voile").classList.remove("ouvert"); };
+  $("#fermer").addEventListener("click", ferme);
+  $("#voile").onclick = ferme;
+  if(ouvrir && window.matchMedia("(max-width:960px)").matches){ a.classList.add("ouvert"); $("#voile").classList.add("ouvert"); }
+}
+function brancherFiltres(){
+  $("#fn").value = etat.niveau; $("#fl").value = etat.longueur; $("#fw").value = etat.qui;
+  app.querySelectorAll("[data-theme]").forEach(btn => btn.addEventListener("click", () => {
+    etat.theme = btn.dataset.theme || null;
+    app.querySelectorAll("[data-theme]").forEach(x => x.setAttribute("aria-pressed", String((x.dataset.theme || null) === etat.theme)));
+    filtrer();
+  }));
+  $("#fq").addEventListener("input", e => { etat.q = e.target.value; filtrer(); });
+  $("#fn").addEventListener("change", e => { etat.niveau = e.target.value; filtrer(); });
+  $("#fl").addEventListener("change", e => { etat.longueur = e.target.value; filtrer(); });
+  $("#fw").addEventListener("change", e => { etat.qui = e.target.value; filtrer(); });
+  $("#fd").addEventListener("change", e => { setDept(e.target.value); filtrer(); });
+  filtrer();
+}
+
+function pageLivre(id){
+  const b = byId[id];
+  if(!b) return `<div class="wrap"><section><h1 class="big sec">Livre introuvable</h1><p><a href="#/livres">Revenir à la liste</a></p></section></div>`;
+  const i = BOOKS.indexOf(b), prev = BOOKS[i-1], next = BOOKS[i+1];
+  const l = longueur(b.pages);
+  const refs = b.refs.map(r => {
+    const s = SOURCES[r[0]];
+    const quand = r[1] !== null ? ` à ${hms(r[1])}` : "";
+    const tr = typeRef(r);
+    return `<li><span class="qui ${tr[0]}">${tr[1]}</span><br>
+      <a class="lien" href="${lienRef(r)}" target="_blank" rel="noopener">${esc(s.nom)}${quand}</a> <span class="muted">· ${esc(s.date)}</span>
+      ${r[2] ? `<span class="note">${esc(r[2])}</span>` : ""}</li>`;
+  }).join("");
+  document.title = `${b.titre}, ${b.auteur} — Wiwikipédia`;
+  return `
+  <div class="wrap">
+    <p class="fil"><a href="#/livres">Les livres</a> / ${esc(b.titre)}</p>
+    <section class="fiche-tete">
+      ${couv(b, 22)}
+      <div>
+      <div class="puces" style="margin-bottom:14px">${choisiParWiwi(b) ? '<span class="puce wiwi">Choisi par Wissam</span>' : '<span class="puce inv">Cité par un·e invité·e</span>'}${b.themes.map(t => `<span class="puce">${esc(t)}</span>`).join("")}</div>
+      <h1 class="big">${esc(b.titre)}</h1>
+      <p class="par">${esc(b.auteur)}</p>
+      </div>
+    </section>
+    <div class="fiche">
+      <div>
+        <div class="bloc"><h3>De quoi ça parle</h3><p>${val(b.resume)}</p></div>
+        <div class="bloc avis-perso">
+          <div class="lab">Notre avis (pas celui de Wissam)</div>
+          <p><b>Pour qui :</b> ${val(b.pourqui)}</p>
+          <p><b>Ce qu'il apporte :</b> ${val(b.apport)}</p>
+          <p><b>Ses limites :</b> ${val(b.limites)}</p>
+        </div>
+        <div class="bloc"><h3>Où on en parle</h3><ul class="cites">${refs}</ul></div>
+        <div class="bloc extrait"><h3>Feuilleter un extrait</h3>
+          ${b.extrait
+            ? `<p>L'éditeur propose un extrait à lire en ligne.</p><a class="btn plein" href="${b.extrait}" target="_blank" rel="noopener">Lire l'extrait (PDF)</a>`
+            : b.isbn
+            ? `<iframe title="Extrait de ${esc(b.titre)}" loading="lazy" src="https://books.google.com/books?vid=ISBN${b.isbn}&printsec=frontcover&output=embed"></iframe><p class="petit" style="margin-top:8px">Extrait fourni par Google Livres, quand l'éditeur l'autorise.</p>`
+            : `<p>L'extrait s'affichera ici dès que l'ISBN du livre sera renseigné.</p><a class="btn" href="${lienExtrait(b)}" target="_blank" rel="noopener">Chercher un extrait sur Google Livres</a>`}
+        </div>
+      </div>
+      <aside>
+        <div class="bloc"><h3>Fiche</h3>
+          <dl class="faits">
+            <dt>Auteur·e</dt><dd>${esc(b.auteur)}</dd>
+            <dt>Éditeur</dt><dd>${val(b.editeur)}</dd>
+            <dt>Année</dt><dd>${val(b.annee)}</dd>
+            <dt>Pages</dt><dd>${b.pages ? b.pages + " p." : NV}</dd>
+            <dt>Prix</dt><dd>${val(b.prix)}</dd>
+            <dt>Longueur</dt><dd>${l ? l : NV}</dd>
+            <dt>Difficulté</dt><dd>${b.niveau ? esc(b.niveau) : '<span class="nv">non évaluée</span>'}</dd>
+          </dl>
+        </div>
+        <div class="bloc libr"><h3>Trouver en librairie</h3>
+          <label for="dept-fiche">Votre département</label>
+          <select id="dept-fiche">${optionsDept()}</select>
+          <a class="btn plein" id="pdl" href="${lienLibrairie(b)}" target="_blank" rel="noopener">Chercher sur Place des Libraires</a>
+          <p class="petit" id="pdl-txt" style="margin-top:10px">${monDept ? `Sur Place des Libraires, indiquez ${esc(nomDept(monDept))} pour voir les librairies indépendantes qui l'ont en stock ou peuvent le commander.` : "Place des Libraires indique quelles librairies indépendantes ont le livre en stock près de chez vous."}</p>
+        </div>
+        <div class="bloc"><h3>Notes des lecteurs</h3>
+          <p>Babelio : ${NV}<br>SensCritique : ${NV}<br>Goodreads : ${NV}</p>
+          <p class="muted" style="font-size:14px">Pas encore relevées.</p>
+        </div>
+        <div class="bloc"><h3>Partager</h3>
+          <div class="partage"><button class="btn" id="copier" type="button">Copier le lien</button></div>
+        </div>
+      </aside>
+    </div>
+    <div class="suite">
+      ${prev ? `<a class="btn" href="#/livre/${prev.id}">← ${esc(prev.titre)}</a>` : "<span></span>"}
+      ${next ? `<a class="btn" href="#/livre/${next.id}">${esc(next.titre)} →</a>` : ""}
+    </div>
+  </div>`;
+}
+
+function slug(s){ return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/(^-|-$)/g,""); }
+function pageParcours(){
+  return `
+  <div class="wrap">
+    <section>
+      <h1 class="big sec">Les <span class="j">parcours</span></h1>
+      <p class="lead">Un thème, trois étapes : par quoi commencer, quoi lire ensuite, et le livre plus exigeant pour la fin. L'ordre est notre suggestion.</p>
+    </section>
+    ${PARCOURS.map(p => `
+    <article class="parcours" id="${slug(p.theme)}">
+      <div class="entete"><h2 class="big">${esc(p.theme)}</h2><p>${esc(p.intro)}</p></div>
+      <div class="etapes">
+        ${p.etapes.map(e => `<div class="etape"><span class="niv">${esc(e.niv)}</span><p>${esc(e.txt)}</p>
+          <ol>${e.ids.filter(id => byId[id]).map(id => `<li><a href="#/livre/${id}">${esc(byId[id].titre)}</a> <span class="muted">— ${esc(byId[id].auteur)}</span></li>`).join("")}</ol></div>`).join("")}
+      </div>
+    </article>`).join("")}
+  </div>`;
+}
+
+function pageEmissions(){
+  const liste = Object.entries(SOURCES).map(([k,s]) => {
+    const n = BOOKS.filter(b => b.refs.some(r => r[0] === k)).length;
+    return `<div class="emi"><span class="tag">${esc(s.emission)}</span>
+      <div><h3><a href="${s.url}" target="_blank" rel="noopener">${esc(s.nom)}</a></h3><span class="muted">${esc(s.date)} · ${esc(s.desc)}</span></div>
+      <span class="puce ${s.type === "wiwi" ? "wiwi" : "inv"}">${n} livre${n > 1 ? "s" : ""}</span></div>`;
+  }).join("");
+  return `
+  <div class="wrap"><section>
+    <h1 class="big sec">Les <span class="c">émissions</span></h1>
+    <p class="lead">Les vidéos d'où viennent les livres du site. Les émissions Rayon X sont tournées à la librairie Le Genre Urbain, à Belleville.</p>
+    <div class="emis">${liste}</div>
+  </section></div>`;
+}
+
+function pageMentions(){
+  return `
+  <div class="wrap"><section>
+    <h1 class="big sec">Mentions légales</h1>
+    <div class="bloc"><h3>Éditeur</h3>
+      <p>Ce site est édité à titre non professionnel par un particulier. Conformément à l'article 6 de la loi n° 2004-575 du 21 juin 2004 pour la confiance dans l'économie numérique, ses coordonnées ont été communiquées à l'hébergeur et ne sont pas rendues publiques.</p></div>
+    <div class="bloc"><h3>Hébergeur</h3>
+      <p>GitHub, Inc. (service GitHub Pages)<br>88 Colin P. Kelly Jr. Street<br>San Francisco, CA 94107<br>États-Unis<br>Téléphone : +1 877 448 4820<br>Site : <a href="https://github.com" target="_blank" rel="noopener">github.com</a></p></div>
+    <div class="bloc"><h3>Contenus</h3>
+      <p>Wiwikipédia est un site de lecteurs, sans lien avec Wissam Xelka ni avec ses émissions. Les titres, auteurs et éditeurs cités appartiennent à leurs ayants droit. Les images de couverture sont affichées depuis les sites des éditeurs ou d'Open Library, pour illustrer les livres présentés.</p></div>
+    <div class="bloc"><h3>Données personnelles et cookies</h3>
+      <p>Le site n'utilise ni cookie, ni outil de mesure d'audience, ni formulaire. Seul le département choisi dans « Mon département » est gardé dans votre navigateur, sur votre appareil, et n'est envoyé nulle part.</p></div>
+  </section></div>`;
+}
+function pageMethode(){
+  return `
+  <div class="wrap"><section>
+    <h1 class="big sec">Comment on <span class="j">travaille</span></h1>
+    <div class="bloc"><h3>D'où viennent les livres</h3>
+      <p>Des listes publiées sous les vidéos (description ou commentaire épinglé). Pour le bilan de lecture et les Rayon X, chaque livre a ensuite été vérifié dans la transcription de la vidéo. Pour les Talkie-Wiwi, on a lu la description de chaque épisode puis cherché dans sa transcription automatique les passages où un livre est cité. Un livre n'est ajouté que si son titre est clairement prononcé ou écrit sous la vidéo : les titres trop déformés par la transcription, les livres évoqués sans titre et les listes laissées par des spectateurs sont mis de côté. Chaque fiche donne le moment où le livre est cité quand il est connu. Quand ce moment vient d'un spectateur et n'a pas été vérifié, c'est indiqué.</p></div>
+    <div class="bloc"><h3>Ce que veulent dire les mentions</h3>
+      <ul class="legende">
+        <li><span class="puce wiwi">Choisi par Wissam</span><span>Il le recommande lui-même, dans son bilan de lecture ou pendant une émission.</span></li>
+        <li><span class="puce inv">Cité par un·e invité·e</span><span>C'est la personne reçue (Rayon X ou Talkie-Wiwi) qui en parle, qui le recommande ou le critique, ou c'est un de ses livres. La fiche précise lequel.</span></li>
+        <li><span class="nv">non vérifié</span><span>Information introuvable ou pas encore confirmée. On ne la devine pas.</span></li>
+      </ul></div>
+    <div class="bloc"><h3>Disponibilité en librairie</h3>
+      <p>Le site ne connaît pas les stocks des librairies. Le bouton « Chercher sur Place des Libraires » ouvre la recherche du livre sur ce site, qui montre les librairies indépendantes qui l'ont près de chez vous. Le département choisi est retenu sur votre appareil, et nulle part ailleurs.</p></div>
+    <div class="bloc"><h3>Faits et avis</h3>
+      <p>Titre, éditeur, année, pages et prix sont des faits : sans source, on écrit « non vérifié ». Le public, la difficulté, les apports et les limites sont notre avis, pas celui de Wissam ni de ses invités.</p></div>
+    <div class="bloc"><h3>Ajouter un livre</h3>
+      <p>Tout est dans le tableau <code>BOOKS</code> en haut du code. On copie un bloc et on le remplit. Un champ inconnu reste à <code>null</code> : il s'affiche alors « non vérifié ».</p>
+<pre>{id:"mon-livre", titre:"Titre exact", auteur:"Nom", isbn:null, editeur:null, annee:null,
+ pages:null, prix:null, themes:["Histoire"], niveau:null,
+ resume:"…", pourqui:null, apport:null, limites:null,
+ refs:[["rx5", 1903, "Qui en parle et comment"]]}</pre>
+      <p>Avec l'ISBN (13 chiffres, sans tirets), la fiche affiche directement l'extrait Google Livres quand l'éditeur en propose un.</p>
+      <p>Une nouvelle émission s'ajoute dans <code>SOURCES</code>. La seconde de la vidéo (par exemple 1903 pour 31:43) crée le lien vers le bon moment.</p></div>
+  </section></div>`;
+}
+
+/* ===================== Routeur ===================== */
+function route(){
+  const h = location.hash.replace(/^#\/?/, "");
+  const [r, arg] = h.split("/");
+  let html, cle = r || "accueil";
+  document.title = "Wiwikipédia — les livres qui passent chez Wissam (site non officiel)";
+  if(!r) html = pageAccueil();
+  else if(r === "livres") html = pageLivres();
+  else if(r === "livre") { html = pageLivre(arg); cle = "livres"; }
+  else if(r === "parcours") html = pageParcours();
+  else if(r === "emissions") html = pageEmissions();
+  else if(r === "methode") html = pageMethode();
+  else if(r === "mentions") html = pageMentions();
+  else html = pageAccueil();
+  app.innerHTML = html;
+  document.querySelectorAll("nav.menu a").forEach(a => a.classList.toggle("on", a.dataset.r === cle));
+  $("nav.menu").classList.remove("open"); $(".burger").setAttribute("aria-expanded","false");
+  if(r === "livres") brancherFiltres();
+  if(r === "parcours" && arg){ const el = document.getElementById(arg); if(el) setTimeout(() => el.scrollIntoView(), 0); else window.scrollTo(0,0); }
+  else window.scrollTo(0,0);
+  app.querySelectorAll("[data-ancre]").forEach(a => a.addEventListener("click", e => { e.preventDefault(); document.getElementById(a.dataset.ancre).scrollIntoView(); }));
+  const df = $("#dept-fiche");
+  if(df) df.addEventListener("change", e => {
+    setDept(e.target.value);
+    $("#pdl-txt").textContent = monDept ? `Sur Place des Libraires, indiquez ${nomDept(monDept)} pour voir les librairies indépendantes qui l'ont en stock ou peuvent le commander.` : "Place des Libraires indique quelles librairies indépendantes ont le livre en stock près de chez vous.";
+  });
+  const c = $("#copier");
+  if(c) c.addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(location.href); toast("Lien copié"); }
+    catch(e){ toast("Copiez l'adresse dans la barre du navigateur"); }
+  });
+}
+function toast(t){ const el = $("#toast"); el.textContent = t; el.classList.add("on"); setTimeout(() => el.classList.remove("on"), 1800); }
+$(".burger").addEventListener("click", e => {
+  const m = $("nav.menu"); const o = m.classList.toggle("open"); e.currentTarget.setAttribute("aria-expanded", String(o));
+});
+window.addEventListener("hashchange", route);
+route();
+</script>
+</body>
+</html>
