@@ -12,9 +12,9 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/barlow@5/800.css">
 <style>
 :root{
-  --fond:#0b0b0b; --carte:#161616; --carte2:#1f1f1f; --ligne:#2a2a2a;
-  --texte:#f2f2f2; --gris:#a3a3a3; --encre:#ffffff;
-  --cyan:#ffd400; --cyan-fonce:#ffd400; --jaune:#ffd400; --violet:#8b5cf6;
+  --fond:#151112; --carte:#1f191a; --carte2:#282022; --ligne:#342a2c;
+  --texte:#efe9e4; --gris:#a89c96; --encre:#ffffff;
+  --cyan:#72c7ee; --cyan-fonce:#72c7ee; --jaune:#72c7ee; --violet:#9e2b2f; --or:#e8b44a;
   --or:#f2c14e; --argent:#c9d1dc; --bronze:#d08a55;
   --rayon:0px;
   --titre:"Anton", Impact, "Arial Narrow", sans-serif;
@@ -412,6 +412,71 @@ footer,.pied{border-top:3px solid var(--violet)}
   .emi-h a{font-size:20px}
   nav.menu a{font-size:20px}
   nav.menu{background:#0b0b0b;border-bottom:3px solid var(--jaune)}
+}
+
+/* ===== DA « librairie Rayon X » (Letterboxd + miniatures) ===== */
+.avis{background:#0f0c0d;color:var(--gris);font-weight:500;border-bottom:1px solid var(--ligne)}
+.avis b{color:var(--texte)}
+header.top{background:rgba(21,17,18,.97);border-bottom:1px solid var(--ligne)}
+.logo .big{font-size:24px;color:#fff}
+
+nav.menu a{font:400 15px var(--titre);letter-spacing:.06em;color:var(--gris)}
+nav.menu a:hover{color:#fff}
+nav.menu a.on{background:none;color:#fff;box-shadow:inset 0 -2px 0 var(--cyan)}
+.burger{background:transparent;color:#fff;border:1px solid var(--ligne)}
+.mega{font-size:clamp(44px,8vw,76px);color:#fff}
+.mega span{color:var(--cyan)}
+.accroche p{color:var(--gris);font-weight:500;font-size:16px}
+.accroche p b{background:none;color:#fff;padding:0}
+.accroche input{background:var(--carte);border:1px solid var(--ligne)}
+.btn{font-size:15px;border:1px solid var(--ligne);color:#fff}
+.btn:hover{background:var(--carte2);color:#fff;border-color:var(--gris)}
+.btn.plein{background:var(--cyan);border-color:var(--cyan);color:#10181c}
+.btn.plein:hover{background:#9bd8f3;border-color:#9bd8f3;color:#10181c}
+.sections{gap:4px;border-bottom:1px solid var(--ligne);padding:0}
+.sections a{font:400 15px var(--titre);letter-spacing:.06em;color:var(--gris);background:none;padding:12px 10px 10px;border-bottom:2px solid transparent}
+.sections a:hover,.sections a.on{background:none;color:#fff;border-color:var(--cyan)}
+.shead{border-bottom:1px solid var(--ligne);padding-bottom:8px}
+.shead h2{font-size:clamp(22px,3.2vw,28px);color:#fff;letter-spacing:.03em}
+.shead a{font:600 13px var(--corps);text-transform:none;letter-spacing:0;background:none;color:var(--gris);padding:0}
+.shead a:hover{background:none;color:var(--cyan)}
+.sdesc{color:var(--gris);font-weight:500}
+.po{border-radius:3px}.po::after{border-radius:3px}
+.po:hover{transform:none}
+.po:hover::after,.po[aria-current="true"]::after{box-shadow:inset 0 0 0 3px var(--cyan)}
+.po .ov{font:700 12.5px/1.2 var(--corps);text-transform:none}
+.po .rk{font-size:22px;background:rgba(21,17,18,.88);color:#fff;padding:4px 8px 3px}
+.po .nb{background:rgba(21,17,18,.88);color:var(--cyan);font-size:13px}
+.po .nb.w{background:rgba(21,17,18,.88);color:var(--or)}
+.th{background:var(--carte);border-left:3px solid var(--tc);font-size:18px;min-height:0;padding:13px 14px;align-items:center}
+.th small{font-size:18px;color:var(--gris)}
+.th:hover{background:var(--carte2);outline:0}
+.emi-h a{font-size:20px}
+.emi-k{background:none!important;color:var(--cyan)!important;padding:0;font-size:14px;letter-spacing:.08em}
+.emi-k.tw{color:var(--or)!important}
+.emi-k.bl,.emi-k.bl *{color:#fff!important}
+.bloc{background:var(--carte);border-left:0;border-top:1px solid var(--ligne)}
+.bloc h3,.bloc .lab{font-size:17px;color:#fff;letter-spacing:.05em}
+.puce{background:var(--carte2);color:var(--texte);font-size:13px}
+.puce.wiwi{background:none;color:var(--or);box-shadow:inset 0 0 0 1px var(--or)}
+.puce.inv{background:none;color:var(--cyan);box-shadow:inset 0 0 0 1px var(--cyan)}
+.chip{background:var(--carte);color:var(--gris);font-size:14px}
+.chip[aria-pressed="true"]{background:none;color:#fff;box-shadow:inset 0 0 0 1px var(--cyan)}
+.filtres{background:var(--carte)}
+.filtres label.titre,label.titre{color:var(--gris)}
+.filtres input,.filtres select,.libr select{background:var(--fond)!important;border:1px solid var(--ligne)!important}
+h1.sec{font-size:clamp(32px,5vw,48px);color:#fff}
+.jouer{border:1px solid var(--ligne)}
+.jouer:hover,.jouer.actif{background:none;border-color:var(--cyan);color:var(--cyan)}
+.apercu{border-top:3px solid var(--cyan);background:var(--carte)}
+footer,.pied{border-top:1px solid var(--ligne)}
+@media (max-width:760px){
+  .mega{font-size:48px}
+  .shead h2{font-size:22px}
+  .po .rk{font-size:17px;padding:3px 6px 2px}
+  .th{font-size:16px}
+  .emi-h a{font-size:18px}
+  nav.menu{background:var(--fond);border-bottom:1px solid var(--ligne)}
 }
 </style>
 </head>
