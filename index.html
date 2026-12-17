@@ -1549,7 +1549,7 @@ function pageAccueil(){
     </section>
     <section id="wiwi">
       <h2 class="big sec">★ Choisis par Wissam</h2>
-      <p class="muted" style="margin-top:-6px">Ceux qu'il recommande lui-même, dans son bilan de lecture ou en recevant l'auteur.</p>
+      <p class="muted" style="margin-top:-6px">Ceux qu'il recommande lui-même, dans son bilan de lecture ou pendant une émission.</p>
       <div class="etagere">${wiwi.map(b => `<a href="#/livre/${b.id}">${couv(b,14)}<div class="lt">${esc(b.titre)}</div><div class="la">${esc(b.auteur)}</div></a>`).join("")}</div>
     </section>
     <section id="parc">
