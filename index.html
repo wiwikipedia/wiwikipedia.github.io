@@ -1478,7 +1478,7 @@ function nbSources(b){ return new Set(b.refs.map(r => r[0])).size; }
 function carte(b, enBouton){
   const n = nbSources(b);
   const p = [];
-  p.push(choisiParWiwi(b) ? '<span class="puce wiwi">Choisi par Wissam</span>' : '<span class="puce inv">Cité par un·e invité·e</span>');
+  p.push(choisiParWiwi(b) ? '<span class="puce wiwi">Choisi par Wiwi</span>' : '<span class="puce inv">Cité par un·e invité·e</span>');
   b.themes.slice(0,2).forEach(t => p.push(`<span class="puce">${esc(t)}</span>`));
   const inner = `${couv(b, 16)}<div class="lt">${esc(b.titre)}</div><div class="la">${esc(b.auteur)}</div><div class="cnt">${choisiParWiwi(b) ? '<span style="color:var(--jaune)">★ Wissam</span> · ' : ""}Cité ${n}×</div>`;
   return enBouton
@@ -1521,7 +1521,7 @@ function pageAccueil(){
     <a class="pc ${med[i][2]}" href="#/livre/${b.id}" style="--m:${med[i][1]}">
       ${couv(b, i===0?18:14)}
       <div><span class="rang">${med[i][0]}</span>
-        <div class="puces" style="margin-top:8px">${choisiParWiwi(b) ? '<span class="puce wiwi">Choisi par Wissam</span>' : '<span class="puce inv">Cité par un·e invité·e</span>'}<span class="puce">${esc(b.themes[0])}</span></div>
+        <div class="puces" style="margin-top:8px">${choisiParWiwi(b) ? '<span class="puce wiwi">Choisi par Wiwi</span>' : '<span class="puce inv">Cité par un·e invité·e</span>'}<span class="puce">${esc(b.themes[0])}</span></div>
         <h3>${esc(b.titre)}</h3><div class="au">${esc(b.auteur)}</div>
         ${i===0 && b.apport ? `<p>${esc(b.apport)}</p>` : ""}
         <div class="chipsE">${chipsEmissions(b, i===0?6:3)}</div>
@@ -1541,14 +1541,14 @@ function pageAccueil(){
       <p>Les ${BOOKS.length} livres recommandés par Wissam Xelka ou cités par ses invités dans Rayon X et Talkie-Wiwi, avec le moment exact de la vidéo où on en parle.</p>
       <div class="btns"><a class="btn plein" href="#/livres">Parcourir les livres</a><a class="btn" href="#/parcours">Par où commencer</a></div>
     </section>
-    <nav class="onglets" aria-label="Sections de l'accueil"><a href="#/" data-ancre="top">🏆 Les plus cités</a><a href="#/" data-ancre="wiwi">★ Choisis par Wissam</a><a href="#/" data-ancre="parc">🧭 Les parcours</a></nav>
+    <nav class="onglets" aria-label="Sections de l'accueil"><a href="#/" data-ancre="top">🏆 Les plus cités</a><a href="#/" data-ancre="wiwi">★ Choisis par Wiwi</a><a href="#/" data-ancre="parc">🧭 Les parcours</a></nav>
     <section id="top">
       <h2 class="big sec">🏆 Les livres les plus cités</h2>
       <div class="podium">${podium}</div>
       <table class="classement"><thead><tr><th>#</th><th></th><th>Livre</th><th class="ch">Où on en parle</th><th style="text-align:right">Émissions</th></tr></thead><tbody>${lignes}</tbody></table>
     </section>
     <section id="wiwi">
-      <h2 class="big sec">★ Choisis par Wissam</h2>
+      <h2 class="big sec">★ Choisis par Wiwi</h2>
       <p class="muted" style="margin-top:-6px">Ceux qu'il recommande lui-même, dans son bilan de lecture ou pendant une émission.</p>
       <div class="etagere">${wiwi.map(b => `<a href="#/livre/${b.id}">${couv(b,14)}<div class="lt">${esc(b.titre)}</div><div class="la">${esc(b.auteur)}</div></a>`).join("")}</div>
     </section>
@@ -1621,7 +1621,7 @@ function majApercu(ouvrir){
     <button class="fermer" type="button" id="fermer">Fermer</button>
     <div class="haut">${couv(b,12)}<div><span class="compte">Cité ${nbSources(b)}×</span><div class="big">${esc(b.titre)}</div><div class="par">${esc(b.auteur)}</div></div></div>
     <div class="corps">
-      <div class="puces">${choisiParWiwi(b) ? '<span class="puce wiwi">Choisi par Wissam</span>' : '<span class="puce inv">Cité par un·e invité·e</span>'}${b.themes.map(t => `<span class="puce">${esc(t)}</span>`).join("")}</div>
+      <div class="puces">${choisiParWiwi(b) ? '<span class="puce wiwi">Choisi par Wiwi</span>' : '<span class="puce inv">Cité par un·e invité·e</span>'}${b.themes.map(t => `<span class="puce">${esc(t)}</span>`).join("")}</div>
       <div><h4>De quoi ça parle</h4><p>${val(b.resume)}</p></div>
       <dl class="mini">
         <dt>Éditeur</dt><dd>${val(b.editeur)}</dd>
@@ -1676,7 +1676,7 @@ function pageLivre(id){
     <section class="fiche-tete">
       ${couv(b, 22)}
       <div>
-      <div class="puces" style="margin-bottom:14px">${choisiParWiwi(b) ? '<span class="puce wiwi">Choisi par Wissam</span>' : '<span class="puce inv">Cité par un·e invité·e</span>'}${b.themes.map(t => `<span class="puce">${esc(t)}</span>`).join("")}</div>
+      <div class="puces" style="margin-bottom:14px">${choisiParWiwi(b) ? '<span class="puce wiwi">Choisi par Wiwi</span>' : '<span class="puce inv">Cité par un·e invité·e</span>'}${b.themes.map(t => `<span class="puce">${esc(t)}</span>`).join("")}</div>
       <h1 class="big">${esc(b.titre)}</h1>
       <p class="par">${esc(b.auteur)}</p>
       </div>
@@ -1789,7 +1789,7 @@ function pageMethode(){
       <p>Des listes publiées sous les vidéos (description ou commentaire épinglé). Pour le bilan de lecture et les Rayon X, chaque livre a ensuite été vérifié dans la transcription de la vidéo. Pour les Talkie-Wiwi, on a lu la description de chaque épisode puis cherché dans sa transcription automatique les passages où un livre est cité. Un livre n'est ajouté que si son titre est clairement prononcé ou écrit sous la vidéo : les titres trop déformés par la transcription, les livres évoqués sans titre et les listes laissées par des spectateurs sont mis de côté. Chaque fiche donne le moment où le livre est cité quand il est connu. Quand ce moment vient d'un spectateur et n'a pas été vérifié, c'est indiqué.</p></div>
     <div class="bloc"><h3>Ce que veulent dire les mentions</h3>
       <ul class="legende">
-        <li><span class="puce wiwi">Choisi par Wissam</span><span>Il le recommande lui-même, dans son bilan de lecture ou pendant une émission.</span></li>
+        <li><span class="puce wiwi">Choisi par Wiwi</span><span>Il le recommande lui-même, dans son bilan de lecture ou pendant une émission.</span></li>
         <li><span class="puce inv">Cité par un·e invité·e</span><span>C'est la personne reçue (Rayon X ou Talkie-Wiwi) qui en parle, qui le recommande ou le critique, ou c'est un de ses livres. La fiche précise lequel.</span></li>
         <li><span class="nv">non vérifié</span><span>Information introuvable ou pas encore confirmée. On ne la devine pas.</span></li>
       </ul></div>
