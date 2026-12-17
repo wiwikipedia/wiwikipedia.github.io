@@ -276,7 +276,7 @@ pre{background:#0f1522;border:1px solid var(--ligne);border-radius:10px;padding:
 <footer>
   <div class="wrap">
     <p><b style="color:var(--encre)">Wiwi kipédia</b> est un site de lecteurs, sans lien avec Wissam Xelka ni avec ses émissions. Les titres, éditeurs et minutages viennent des vidéos et de leurs descriptions. Ce qui n'a pas pu être vérifié est marqué « non vérifié ».</p>
-    <p>Les avis (difficulté, public, apports) sont les nôtres, pas ceux de Wissam ni de ses invités.</p>
+    <p>La difficulté indiquée est notre estimation, pas celle de Wissam ni de ses invités.</p>
     <p><a href="#/mentions">Mentions légales</a></p>
   </div>
 </footer>
@@ -1701,11 +1701,6 @@ function pageLivre(id){
     <div class="fiche">
       <div>
         <div class="bloc"><h3>De quoi ça parle</h3><p>${(!b.resume || /non vérifié/i.test(b.resume)) ? NR : esc(b.resume)}</p></div>
-        <div class="bloc avis-perso">
-          <div class="lab">Notre avis (pas celui de Wissam)</div>
-          <p><b>Pour qui :</b> ${avis(b.pourqui)}</p>
-          <p><b>Ce qu'il apporte :</b> ${avis(b.apport)}</p>
-        </div>
         <div class="bloc"><h3>Où on en parle</h3>
           ${refVideo ? `<div class="video"><iframe id="lecteur" title="Extrait de l'émission" loading="lazy" src="${embedRef(refVideo)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
           <p class="petit muted" id="lecteur-titre">${esc(SOURCES[refVideo[0]].nom)}${refVideo[1]!==null?` à ${hms(refVideo[1])}`:""}</p>` : ""}
@@ -1811,7 +1806,7 @@ function pageMethode(){
     <div class="bloc"><h3>Disponibilité en librairie</h3>
       <p>Le site ne connaît pas les stocks des librairies. Le bouton « Chercher sur Place des Libraires » ouvre la recherche du livre sur ce site, qui montre les librairies indépendantes qui l'ont près de chez vous. Le département choisi est retenu sur votre appareil, et nulle part ailleurs.</p></div>
     <div class="bloc"><h3>Faits et avis</h3>
-      <p>Titre, éditeur, année, pages et prix sont des faits : sans source, on écrit « non vérifié ». Le public, la difficulté et les apports sont notre avis, pas celui de Wissam ni de ses invités.</p></div>
+      <p>Titre, éditeur, année, pages et prix sont des faits : sans source, on écrit « non vérifié ». La difficulté est notre estimation, pas celle de Wissam ni de ses invités.</p></div>
     <div class="bloc"><h3>Ajouter un livre</h3>
       <p>Tout est dans le tableau <code>BOOKS</code> en haut du code. On copie un bloc et on le remplit. Un champ inconnu reste à <code>null</code> : il s'affiche alors « non vérifié ».</p>
 <pre>{id:"mon-livre", titre:"Titre exact", auteur:"Nom", isbn:null, editeur:null, annee:null,
