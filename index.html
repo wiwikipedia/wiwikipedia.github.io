@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Wiwikipédia — les livres qui passent chez Wissam (site non officiel)</title>
-<meta name="claude:search" content="Wiwikipédia, site non officiel de fans qui recense les livres présentés dans les émissions de Wissam Xelka (Rayon X, Talkie-Wiwi, bilans de lecture). On y filtre les livres par thème, difficulté et longueur, on ouvre une fiche par livre avec résumé, avis et liens vers les émissions, et on suit des parcours de lecture. Thème sombre façon classement de fans, proche de Letterboxd.">
+<title>Wiwi kipédia — les livres qui passent chez Wissam (site non officiel)</title>
+<meta name="claude:search" content="Wiwi kipédia, site non officiel de fans qui recense les livres présentés dans les émissions de Wissam Xelka (Rayon X, Talkie-Wiwi, bilans de lecture). On y filtre les livres par thème, difficulté et longueur, on ouvre une fiche par livre avec résumé, avis et liens vers les émissions, et on suit des parcours de lecture. Thème sombre façon classement de fans, proche de Letterboxd.">
 <meta name="description" content="Les livres recommandés ou cités dans les émissions de Wissam Xelka (Rayon X, Talkie-Wiwi), avec fiches, parcours de lecture et minutages des vidéos. Site non officiel.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/400.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/600.css">
@@ -251,8 +251,8 @@ pre{background:#0f1522;border:1px solid var(--ligne);border-radius:10px;padding:
 
 <header class="top">
   <div class="wrap" style="position:relative">
-    <a class="logo" href="#/" aria-label="Wiwikipédia, accueil">
-      <span class="big">Wiwikipédia</span>
+    <a class="logo" href="#/" aria-label="Wiwi kipédia, accueil">
+      <span class="big">Wiwi kipédia</span>
       <span class="tag">les livres qui passent chez Wissam</span>
     </a>
     <button class="burger" aria-expanded="false" aria-controls="menu">Menu</button>
@@ -270,7 +270,7 @@ pre{background:#0f1522;border:1px solid var(--ligne);border-radius:10px;padding:
 
 <footer>
   <div class="wrap">
-    <p><b style="color:var(--encre)">Wiwikipédia</b> est un site de lecteurs, sans lien avec Wissam Xelka ni avec ses émissions. Les titres, éditeurs et minutages viennent des vidéos et de leurs descriptions. Ce qui n'a pas pu être vérifié est marqué « non vérifié ».</p>
+    <p><b style="color:var(--encre)">Wiwi kipédia</b> est un site de lecteurs, sans lien avec Wissam Xelka ni avec ses émissions. Les titres, éditeurs et minutages viennent des vidéos et de leurs descriptions. Ce qui n'a pas pu être vérifié est marqué « non vérifié ».</p>
     <p>Les avis (difficulté, public, apports, limites) sont les nôtres, pas ceux de Wissam ni de ses invités.</p>
     <p><a href="#/mentions">Mentions légales</a></p>
   </div>
@@ -1537,7 +1537,7 @@ function pageAccueil(){
   return `
   <div class="wrap">
     <section class="hero">
-      <h1 class="big">Wiwikipédia</h1>
+      <h1 class="big">Wiwi kipédia</h1>
       <p>Les ${BOOKS.length} livres recommandés par Wissam Xelka ou cités par ses invités dans Rayon X et Talkie-Wiwi, avec le moment exact de la vidéo où on en parle.</p>
       <div class="btns"><a class="btn plein" href="#/livres">Parcourir les livres</a><a class="btn" href="#/parcours">Par où commencer</a></div>
     </section>
@@ -1669,7 +1669,7 @@ function pageLivre(id){
       <a class="lien" href="${lienRef(r)}" target="_blank" rel="noopener">${esc(s.nom)}${quand}</a> <span class="muted">· ${esc(s.date)}</span>
       ${r[2] ? `<span class="note">${esc(r[2])}</span>` : ""}</li>`;
   }).join("");
-  document.title = `${b.titre}, ${b.auteur} — Wiwikipédia`;
+  document.title = `${b.titre}, ${b.auteur} — Wiwi kipédia`;
   return `
   <div class="wrap">
     <p class="fil"><a href="#/livres">Les livres</a> / ${esc(b.titre)}</p>
@@ -1776,7 +1776,7 @@ function pageMentions(){
     <div class="bloc"><h3>Hébergeur</h3>
       <p>GitHub, Inc. (service GitHub Pages)<br>88 Colin P. Kelly Jr. Street<br>San Francisco, CA 94107<br>États-Unis<br>Téléphone : +1 877 448 4820<br>Site : <a href="https://github.com" target="_blank" rel="noopener">github.com</a></p></div>
     <div class="bloc"><h3>Contenus</h3>
-      <p>Wiwikipédia est un site de lecteurs, sans lien avec Wissam Xelka ni avec ses émissions. Les titres, auteurs et éditeurs cités appartiennent à leurs ayants droit. Les images de couverture proviennent des sites des éditeurs, d'Open Library ou des fiches de leslibraires.fr, pour illustrer les livres présentés.</p></div>
+      <p>Wiwi kipédia est un site de lecteurs, sans lien avec Wissam Xelka ni avec ses émissions. Les titres, auteurs et éditeurs cités appartiennent à leurs ayants droit. Les images de couverture proviennent des sites des éditeurs, d'Open Library ou des fiches de leslibraires.fr, pour illustrer les livres présentés.</p></div>
     <div class="bloc"><h3>Données personnelles et cookies</h3>
       <p>Le site n'utilise ni cookie, ni outil de mesure d'audience, ni formulaire. Seul le département choisi dans « Mon département » est gardé dans votre navigateur, sur votre appareil, et n'est envoyé nulle part.</p></div>
   </section></div>`;
@@ -1813,7 +1813,7 @@ function route(){
   const h = location.hash.replace(/^#\/?/, "");
   const [r, arg] = h.split("/");
   let html, cle = r || "accueil";
-  document.title = "Wiwikipédia — les livres qui passent chez Wissam (site non officiel)";
+  document.title = "Wiwi kipédia — les livres qui passent chez Wissam (site non officiel)";
   if(!r) html = pageAccueil();
   else if(r === "livres") html = pageLivres();
   else if(r === "livre") { html = pageLivre(arg); cle = "livres"; }
