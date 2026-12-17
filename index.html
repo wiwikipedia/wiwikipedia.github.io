@@ -6,20 +6,19 @@
 <title>Wiwi kipédia — les livres qui passent chez Wissam (site non officiel)</title>
 <meta name="claude:search" content="Wiwi kipédia, site non officiel de fans qui recense les livres présentés dans les émissions de Wissam Xelka (Rayon X, Talkie-Wiwi, bilans de lecture). On y filtre les livres par thème, difficulté et longueur, on ouvre une fiche par livre avec résumé, avis et liens vers les émissions, et on suit des parcours de lecture. Thème sombre façon classement de fans, proche de Letterboxd.">
 <meta name="description" content="Les livres recommandés ou cités dans les émissions de Wissam Xelka (Rayon X, Talkie-Wiwi), avec fiches, parcours de lecture et minutages des vidéos. Site non officiel.">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/400.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/600.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/500.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/archivo@5/600.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/archivo@5/800.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/anton@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/barlow@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/barlow@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/barlow@5/800.css">
 <style>
 :root{
-  --fond:#14181c; --carte:#1b2128; --carte2:#222a32; --ligne:#2c3540;
-  --texte:#dbe2ea; --gris:#8b9aab; --encre:#ffffff;
-  --cyan:#43c8f2; --cyan-fonce:#43c8f2; --jaune:#ffd60a;
+  --fond:#0b0b0b; --carte:#161616; --carte2:#1f1f1f; --ligne:#2a2a2a;
+  --texte:#f2f2f2; --gris:#a3a3a3; --encre:#ffffff;
+  --cyan:#ffd400; --cyan-fonce:#ffd400; --jaune:#ffd400; --violet:#8b5cf6;
   --or:#f2c14e; --argent:#c9d1dc; --bronze:#d08a55;
-  --rayon:6px;
-  --titre:"Archivo", "Inter", system-ui, sans-serif;
-  --corps:"Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --rayon:0px;
+  --titre:"Anton", Impact, "Arial Narrow", sans-serif;
+  --corps:"Barlow", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -330,6 +329,89 @@ h1.sec{text-align:left;font-size:clamp(26px,4vw,34px);color:#fff}
   .sections{gap:18px;margin-top:6px}
   .vue{grid-template-columns:1fr}
   .bloc{padding:14px;margin-bottom:10px}
+}
+
+/* ===== DA « stream » ===== */
+body{font-family:var(--corps);font-size:16.5px;letter-spacing:0}
+a{color:var(--jaune)}
+.avis{background:var(--violet);color:#fff;border:0;font-weight:600}
+.avis b{color:#fff}
+header.top{background:rgba(11,11,11,.97);border-bottom:3px solid var(--jaune)}
+.logo .big{font-family:var(--titre);font-weight:400;font-size:26px;letter-spacing:.01em;text-transform:uppercase;color:var(--jaune)}
+.logo .tag{color:#fff;font-weight:600}
+nav.menu a{font:400 17px var(--titre);letter-spacing:.03em;color:#fff;text-transform:uppercase;padding:8px 12px}
+nav.menu a:hover{background:none;color:var(--jaune)}
+nav.menu a.on{color:#0b0b0b;background:var(--jaune);box-shadow:none}
+.burger{font:400 16px var(--titre);text-transform:uppercase;background:var(--jaune);color:#0b0b0b;border:0;border-radius:0}
+.big{font-family:var(--titre);font-weight:400;letter-spacing:.005em;text-transform:uppercase}
+h1.sec{font-size:clamp(40px,8vw,72px);line-height:.95;color:var(--jaune)}
+.mega{font:400 clamp(56px,13vw,128px)/.88 var(--titre);text-transform:uppercase;color:var(--jaune);margin:0;letter-spacing:-.005em}
+.mega span{color:#fff;-webkit-text-stroke:0}
+.accroche{padding:28px 0 8px}
+.accroche p{color:#fff;font-size:17px;font-weight:600}
+.accroche p b{background:var(--violet);color:#fff;padding:0 6px}
+.accroche input{background:#111;border:2px solid #fff;border-radius:0;font-weight:600}
+.btn{font:400 17px var(--titre);text-transform:uppercase;letter-spacing:.03em;border-radius:0;border:2px solid #fff;background:transparent;color:#fff;padding:9px 16px}
+.btn:hover{background:#fff;color:#0b0b0b;border-color:#fff}
+.btn.plein{background:var(--jaune);border-color:var(--jaune);color:#0b0b0b}
+.btn.plein:hover{background:#fff;border-color:#fff;color:#0b0b0b;filter:none}
+.sections{gap:8px;border:0;padding:10px 0;margin:12px 0 0;background:var(--fond)}
+.sections a{font:400 16px var(--titre);letter-spacing:.03em;color:#fff;background:#1c1c1c;padding:8px 12px;border:0}
+.sections a:hover,.sections a.on{background:var(--violet);color:#fff}
+.bloc-s{padding:30px 0 8px}
+.shead{border:0;padding:0;margin:0 0 14px;align-items:center}
+.shead h2{font:400 clamp(34px,6.5vw,58px)/.95 var(--titre);letter-spacing:.005em;color:#fff;text-transform:uppercase}
+.shead a{font:400 15px var(--titre);text-transform:uppercase;letter-spacing:.03em;background:var(--jaune);color:#0b0b0b;padding:7px 11px}
+.shead a:hover{background:#fff;color:#0b0b0b}
+.sdesc{color:#cfcfcf;font-weight:600}
+.po,.po::after{border-radius:0}
+.po::after{box-shadow:none}
+.po:hover::after,.po[aria-current="true"]::after{box-shadow:inset 0 0 0 4px var(--jaune)}
+.po:hover{transform:translateY(-3px) rotate(-1deg)}
+.po{transition:transform .12s}
+.po .ov{font:800 13px/1.15 var(--corps);text-transform:uppercase;background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.95) 55%)}
+.po .ov small{text-transform:none;font-weight:600;color:#d0d0d0}
+.po .rk{font:400 34px/1 var(--titre);background:var(--jaune);color:#0b0b0b;padding:4px 9px 3px;border-radius:0}
+.po .nb{background:#0b0b0b;color:#fff;font:400 14px/1 var(--titre);border-radius:0;padding:5px 6px 4px}
+.po .nb.w{background:var(--violet);color:#fff}
+.th{border-radius:0;border-left:0;background:var(--tc);font:400 21px/1 var(--titre);text-transform:uppercase;letter-spacing:.02em;padding:16px 14px;min-height:74px;align-items:flex-end}
+.th small{font:400 26px var(--titre);color:rgba(255,255,255,.85)}
+.th:hover{background:var(--tc);outline:4px solid var(--jaune);outline-offset:-4px}
+.emi-h a{font:400 24px/1.05 var(--titre);text-transform:uppercase;color:#fff;letter-spacing:.01em}
+.emi-h a:hover{color:var(--jaune)}
+.emi-h span{color:#cfcfcf;font-weight:600}
+.emi-k{display:table;font:400 14px/1 var(--titre);letter-spacing:.05em;padding:5px 8px 4px;margin-bottom:6px;color:#0b0b0b;background:#fff}
+.emi-k.tw{background:var(--jaune);color:#0b0b0b}
+.emi-k.bl{background:#fff;color:#0b0b0b}
+.emi-k.rx{background:var(--violet);color:#fff}
+.et-t{display:block;color:#cfcfcf;font-weight:600;margin-top:2px}
+.bloc{background:var(--carte);border:0;border-left:4px solid var(--violet);border-radius:0}
+.bloc h3,.bloc .lab{font:400 22px var(--titre);text-transform:uppercase;letter-spacing:.02em;color:var(--jaune)}
+.puce{border-radius:0;font:400 14px/1 var(--titre);letter-spacing:.04em;text-transform:uppercase;padding:5px 8px 4px;background:#1f1f1f;border:0;color:#fff}
+.puce.wiwi{background:var(--jaune);color:#0b0b0b}
+.puce.inv{background:var(--violet);color:#fff}
+.chip{border-radius:0;font:400 15px var(--titre);text-transform:uppercase;letter-spacing:.03em;background:#1c1c1c;border:0;color:#fff}
+.chip[aria-pressed="true"]{background:var(--jaune);color:#0b0b0b}
+.filtres{background:#121212;border:0;border-radius:0}
+.filtres label.titre,label.titre{font:400 15px var(--titre);letter-spacing:.04em;color:var(--jaune)}
+input,select{border-radius:0!important}
+.filtres input,.filtres select,.libr select{background:#0b0b0b!important;border:2px solid #333!important;color:#fff!important;font-family:var(--corps)}
+.emi-k.bl,.emi-k.bl *{color:#0b0b0b!important}
+.jouer{border-radius:0;font:400 15px var(--titre);text-transform:uppercase;border:2px solid #fff;color:#fff}
+.jouer:hover,.jouer.actif{background:var(--jaune);border-color:var(--jaune);color:#0b0b0b}
+.apercu{border-radius:0;border:0;border-top:4px solid var(--jaune);background:#141414}
+.apercu .haut .compte{color:var(--jaune)}
+.couv{border-radius:0}
+footer,.pied{border-top:3px solid var(--violet)}
+@media (max-width:760px){
+  .mega{font-size:64px}
+  .shead h2{font-size:36px}
+  .po .rk{font-size:24px;padding:3px 7px 2px}
+  .po .ov{font-size:11.5px}
+  .th{font-size:18px;min-height:62px}
+  .emi-h a{font-size:20px}
+  nav.menu a{font-size:20px}
+  nav.menu{background:#0b0b0b;border-bottom:3px solid var(--jaune)}
 }
 </style>
 </head>
@@ -1616,6 +1698,7 @@ function pageAccueil(){
   return `
   <div class="wrap">
     <section class="accroche">
+      <h1 class="mega">Wiwi <span>kipédia</span></h1>
       <p><b>${BOOKS.length} livres</b> recommandés par Wissam Xelka ou cités par ses invités dans Rayon X et Talkie-Wiwi, avec le moment exact de la vidéo où on en parle.</p>
       <form id="rech-acc" role="search"><input type="search" id="q-acc" placeholder="Chercher un titre ou un auteur…" aria-label="Chercher un livre"><button class="btn plein" type="submit">Chercher</button></form>
     </section>
@@ -1623,21 +1706,21 @@ function pageAccueil(){
       <a href="#/" data-ancre="s-top">Les plus cités</a><a href="#/" data-ancre="s-wiwi">Choisis par Wiwi</a><a href="#/" data-ancre="s-themes">Par thème</a><a href="#/" data-ancre="s-emis">Dernières émissions</a><a href="#/parcours">Par où commencer</a><a href="#/livres">Tous les livres</a>
     </nav>
     <section class="bloc-s" id="s-top">
-      <div class="shead"><h2>Les plus cités</h2><a href="#/livres">Tout voir →</a></div>
+      <div class="shead"><h2>Les plus cités</h2><a href="#/livres">Tout voir</a></div>
       <div class="pg">${tri.slice(0,12).map((b,i) => affiche(b,{rang:i+1})).join("")}</div>
     </section>
     <section class="bloc-s" id="s-wiwi">
-      <div class="shead"><h2>Choisis par Wiwi · ${wiwi.length}</h2><a href="#/livres/wiwi">Tout voir →</a></div>
+      <div class="shead"><h2>Choisis par Wiwi · ${wiwi.length}</h2><a href="#/livres/wiwi">Tout voir</a></div>
       <p class="sdesc">Ceux qu'il recommande lui-même, dans son bilan de lecture ou pendant une émission.</p>
       <div class="rangee">${wiwi.map(b => affiche(b,{badge:false})).join("")}</div>
     </section>
     <section class="bloc-s" id="s-themes">
-      <div class="shead"><h2>Par thème</h2><a href="#/parcours">Par où commencer →</a></div>
+      <div class="shead"><h2>Par thème</h2><a href="#/parcours">Par où commencer</a></div>
       <div class="themes-g">${themes}</div>
     </section>
     <section class="bloc-s" id="s-emis">
-      <div class="shead"><h2>Dernières émissions</h2><a href="#/emissions">Toutes →</a></div>
-      <div class="emi-l">${emis.map(([k,src]) => `<div><div class="emi-h"><div><span class="emi-k">${esc(src.emission)}</span><a href="${src.url}" target="_blank" rel="noopener">${esc(src.nom)}</a></div><span>${esc(src.date)}</span></div>
+      <div class="shead"><h2>Dernières émissions</h2><a href="#/emissions">Toutes les émissions</a></div>
+      <div class="emi-l">${emis.map(([k,src]) => `<div><div class="emi-h"><div><span class="emi-k ${src.emission==="Rayon X"?"rx":src.emission==="Talkie-Wiwi"?"tw":"bl"}">${esc(src.emission)}</span><a href="${src.url}" target="_blank" rel="noopener">${esc(src.nom)}</a></div><span>${esc(src.date)}</span></div>
         <div class="rangee">${livresDe(k).map(b => affiche(b,{badge:false})).join("")}</div></div>`).join("")}</div>
     </section>
   </div>`;
@@ -1834,9 +1917,9 @@ function pageParcours(){
     <nav class="sections" aria-label="Thèmes">${PARCOURS.map(p => `<a href="#/" data-ancre="${slug(p.theme)}">${esc(p.theme)}</a>`).join("")}</nav>
     ${PARCOURS.map(p => `
     <section class="bloc-s" id="${slug(p.theme)}">
-      <div class="shead"><h2>${esc(p.theme)}</h2><a href="#/livres/${slug(p.theme)}">Tous les livres du thème →</a></div>
+      <div class="shead"><h2>${esc(p.theme)}</h2><a href="#/livres/${slug(p.theme)}">Tout le thème</a></div>
       <p class="sdesc">${esc(p.intro)}</p>
-      ${p.etapes.map((e,i) => `<div class="etape2"><div class="emi-h"><div><span class="emi-k">${i+1}. ${esc(e.niv)}</span><span class="et-t">${esc(e.txt)}</span></div></div>
+      ${p.etapes.map((e,i) => `<div class="etape2"><div class="emi-h"><div><span class="emi-k bl">${i+1}. ${esc(e.niv)}</span><span class="et-t">${esc(e.txt)}</span></div></div>
         <div class="rangee">${e.ids.filter(id => byId[id]).map(id => affiche(byId[id],{badge:false})).join("")}</div></div>`).join("")}
     </section>`).join("")}
   </div>`;
@@ -1845,7 +1928,7 @@ function pageParcours(){
 function pageEmissions(){
   const liste = Object.entries(SOURCES).sort((x,y) => dateSrc(y[1]) - dateSrc(x[1])).map(([k,src]) => {
     const lv = livresDe(k);
-    return `<div><div class="emi-h"><div><span class="emi-k">${esc(src.emission)}</span><a href="${src.url}" target="_blank" rel="noopener">${esc(src.nom)}</a></div><span>${esc(src.date)} · ${lv.length} livre${lv.length>1?"s":""}</span></div>
+    return `<div><div class="emi-h"><div><span class="emi-k ${src.emission==="Rayon X"?"rx":src.emission==="Talkie-Wiwi"?"tw":"bl"}">${esc(src.emission)}</span><a href="${src.url}" target="_blank" rel="noopener">${esc(src.nom)}</a></div><span>${esc(src.date)} · ${lv.length} livre${lv.length>1?"s":""}</span></div>
       <div class="rangee">${lv.map(b => affiche(b,{badge:false})).join("")}</div></div>`;
   }).join("");
   return `
