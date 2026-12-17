@@ -7,7 +7,7 @@
 <meta name="claude:search" content="Wiwi kipédia, site non officiel de fans qui recense les livres présentés dans les émissions de Wissam Xelka (Rayon X, Talkie-Wiwi, bilans de lecture). On y filtre les livres par thème, difficulté et longueur, on ouvre une fiche par livre avec résumé, avis et liens vers les émissions, et on suit des parcours de lecture. Thème sombre façon classement de fans, proche de Letterboxd.">
 <meta name="description" content="Les livres recommandés ou cités dans les émissions de Wissam Xelka (Rayon X, Talkie-Wiwi), avec fiches, parcours de lecture et minutages des vidéos. Site non officiel.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/anton@5/400.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/permanent-marker@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/montserrat@5/800.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/barlow@5/400.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/barlow@5/600.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/barlow@5/800.css">
@@ -15,7 +15,7 @@
 :root{
   --fond:#0d1022; --carte:#161a33; --carte2:#1d2242; --ligne:#2a3058;
   --texte:#f4f1ee; --gris:#a7abc6; --encre:#ffffff;
-  --cyan:#ff3d8b; --cyan-fonce:#ff3d8b; --jaune:#ff3d8b; --violet:#1f2a6b; --or:#ffb3cf; --bleu:#7cc7ee; --rose:#ff3d8b; --marine:#2a3891;
+  --cyan:#ff4f93; --cyan-fonce:#ff4f93; --jaune:#ff4f93; --violet:#0f165a; --or:#ffb4d0; --bleu:#7cc7ee; --rose:#ff4f93; --marine:#16207a; --magenta:#c80554; --rosepale:#ffb4d0;
   --or:#f2c14e; --argent:#c9d1dc; --bronze:#d08a55;
   --rayon:0px;
   --titre:"Anton", Impact, "Arial Narrow", sans-serif;
@@ -528,6 +528,27 @@ a{color:var(--rose)}
   .shead h2{font-size:22px}
   .po .ov{font-size:12.5px}
   .logo .big{font-size:22px}
+}
+
+/* ===== Logo et bandeaux façon PDH ===== */
+.logo{gap:10px}
+.logo .big{font:800 17px/1 "Montserrat", var(--corps);letter-spacing:.02em;text-transform:uppercase;color:var(--rosepale);background:#0f165a;padding:7px 12px 6px;transform:rotate(-2deg);box-shadow:-6px -4px 0 var(--magenta);display:inline-block}
+.mega{font:800 clamp(34px,6.5vw,64px)/1.02 "Montserrat", var(--corps);text-transform:uppercase;letter-spacing:.01em;color:var(--rosepale);background:#0f165a;display:inline-block;padding:10px 22px 8px;transform:rotate(-2deg);transform-origin:left;text-shadow:none;box-shadow:-12px -9px 0 var(--magenta);margin:12px 0 6px 10px;justify-self:start}
+.mega span{color:var(--rosepale)}
+.shead h2,h1.sec{font:800 clamp(20px,3vw,28px)/1.1 "Montserrat", var(--corps);letter-spacing:.01em;background:#0f165a;color:var(--rosepale);box-shadow:-6px -5px 0 var(--magenta);padding:7px 14px 6px;transform:rotate(-1.5deg)}
+h1.sec{font-size:clamp(26px,4.5vw,40px);margin-left:8px}
+.accroche p b{background:var(--magenta)}
+.btn.plein{background:var(--magenta);border-color:var(--magenta)}
+.po .rk{background:var(--magenta)}
+.puce.wiwi{background:var(--magenta)}
+.chip[aria-pressed="true"]{background:var(--magenta)}
+.bloc{border-left-color:var(--magenta)}
+.bloc h3,.bloc .lab{font:800 16px "Montserrat", var(--corps);color:var(--rosepale)}
+header.top{box-shadow:0 3px 0 var(--magenta)}
+@media (max-width:760px){
+  .logo .big{font-size:15px;padding:6px 10px 5px}
+  .mega{font-size:32px;padding:8px 14px 6px}
+  .shead h2{font-size:18px}
 }
 </style>
 </head>
