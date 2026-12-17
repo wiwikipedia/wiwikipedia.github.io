@@ -263,7 +263,7 @@ pre{background:#0f1522;border:1px solid var(--ligne);border-radius:10px;padding:
     <nav class="menu" id="menu" aria-label="Navigation principale">
       <a href="#/" data-r="accueil">Accueil</a>
       <a href="#/livres" data-r="livres">Les livres</a>
-      <a href="#/parcours" data-r="parcours">Parcours</a>
+      <a href="#/parcours" data-r="parcours">Par où commencer</a>
       <a href="#/emissions" data-r="emissions">Émissions</a>
       <a href="#/methode" data-r="methode">Méthode</a>
     </nav>
@@ -1746,8 +1746,8 @@ function pageParcours(){
   return `
   <div class="wrap">
     <section>
-      <h1 class="big sec">Les <span class="j">parcours</span></h1>
-      <p class="lead">Un thème, trois étapes : par quoi commencer, quoi lire ensuite, et le livre plus exigeant pour la fin. L'ordre est notre suggestion.</p>
+      <h1 class="big sec">Par où <span class="j">commencer</span></h1>
+      <p class="lead">Choisissez un thème : trois étapes, avec par quoi commencer, quoi lire ensuite, et le livre plus exigeant pour la fin. L'ordre est notre suggestion.</p>
     </section>
     ${PARCOURS.map(p => `
     <article class="parcours" id="${slug(p.theme)}">
