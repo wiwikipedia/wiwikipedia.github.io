@@ -544,3 +544,18 @@ ul.cites .qui.wissam{color:#e8e2d6}
 .rangee::-webkit-scrollbar-thumb{background:#3a3a3a;border-radius:3px}
 .rangee::-webkit-scrollbar-track{background:transparent}
 .chip{min-height:36px;display:inline-flex;align-items:center}
+
+/* ===== Rééquilibrage du design (déc. 2026) ===== */
+.puce{font:600 12.5px/1.2 var(--corps);text-transform:none;letter-spacing:0;background:none;color:#cfcfcf;box-shadow:inset 0 0 0 1px #3a3a3a;padding:5px 9px;border-radius:999px}
+.puce.t{display:inline-flex;align-items:center;gap:6px}
+.puce.t::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--tc);flex:none}
+.puce.wiwi{color:var(--or);box-shadow:inset 0 0 0 1px var(--or);background:none}
+.puce.inv{color:var(--cyan);box-shadow:inset 0 0 0 1px var(--cyan);background:none}
+.th{background:linear-gradient(90deg,color-mix(in srgb,var(--tc) 30%,var(--carte)) 0%,var(--carte) 100%);border-left:4px solid var(--tc)}
+.faits-l{display:none;margin:10px 0 0;color:var(--gris);font-size:14.5px;font-weight:600}
+@media (max-width:860px){.faits-l{display:block}}
+@media (max-width:640px){
+  .accroche .mega{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .accroche{padding-top:14px;gap:12px}
+  .accroche p{font-size:15px}
+}

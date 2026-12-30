@@ -1307,7 +1307,7 @@ function pageAccueil(){
       <form id="rech-acc" role="search"><input type="search" id="q-acc" placeholder="Chercher un titre ou un auteur…" aria-label="Chercher un livre"><button class="btn plein" type="submit">Chercher</button></form>
     </section>
     <nav class="sections" aria-label="Sections de l'accueil">
-      <a href="#/" data-ancre="s-top">Les plus cités</a><a href="#/" data-ancre="s-wiwi">Choisis par Wiwi</a><a href="#/" data-ancre="s-themes">Par thème</a><a href="#/" data-ancre="s-emis">Dernières émissions</a><a href="#/parcours">Par où commencer</a><a href="#/livres">Tous les livres</a>
+      <a href="#/" data-ancre="s-top">Les plus cités</a><a href="#/" data-ancre="s-wiwi">Choisis par Wiwi</a><a href="#/" data-ancre="s-themes">Par thème</a><a href="#/" data-ancre="s-emis">Dernières émissions</a>
     </nav>
     <section class="bloc-s" id="s-top">
       <div class="shead"><h2>Les plus cités</h2><a href="#/livres">Tout voir</a></div>
@@ -1405,7 +1405,7 @@ function majApercu(ouvrir){
     <button class="fermer" type="button" id="fermer">Fermer</button>
     <div class="haut">${couv(b,12)}<div><span class="compte">Cité ${nbSources(b)}×</span><div class="big">${esc(b.titre)}</div><div class="par">${esc(b.auteur)}</div></div></div>
     <div class="corps">
-      <div class="puces">${puceLivre(b)}${b.themes.map(t => `<span class="puce">${esc(t)}</span>`).join("")}</div>
+      <div class="puces">${puceLivre(b)}${b.themes.map(t => `<span class="puce t" style="--tc:${TC[t]||"#34548a"}">${esc(t)}</span>`).join("")}</div>
       <div><h4>De quoi ça parle</h4><p>${(!b.resume || /non vérifié/i.test(b.resume)) ? NR : esc(b.resume)}</p></div>
       <dl class="mini">
         <dt>Éditeur</dt><dd>${val(b.editeur)}</dd>
@@ -1465,9 +1465,10 @@ function pageLivre(id){
     <section class="fiche-tete">
       ${couv(b, 22)}
       <div>
-      <div class="puces" style="margin-bottom:14px">${puceLivre(b)}${b.themes.map(t => `<span class="puce">${esc(t)}</span>`).join("")}</div>
+      <div class="puces" style="margin-bottom:14px">${puceLivre(b)}${b.themes.map(t => `<span class="puce t" style="--tc:${TC[t]||"#34548a"}">${esc(t)}</span>`).join("")}</div>
       <h1 class="big">${esc(b.titre)}</h1>
       <p class="par">${esc(b.auteur)}</p>
+      <p class="faits-l">${[b.editeur, b.annee, b.pages ? b.pages + " p." : null, b.prix || b.dispo, l].filter(x => x !== null && x !== undefined && x !== "").map(esc).join(" · ")}</p>
       </div>
     </section>
     <div class="fiche">
