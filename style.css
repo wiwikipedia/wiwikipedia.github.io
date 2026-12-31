@@ -559,3 +559,4 @@ ul.cites .qui.wissam{color:#e8e2d6}
   .accroche{padding-top:14px;gap:12px}
   .accroche p{font-size:15px}
 }
+.bloc p.pq{margin-top:12px;padding-top:10px;border-top:1px solid var(--ligne);color:var(--gris);font-style:italic}

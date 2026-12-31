@@ -1473,7 +1473,7 @@ function pageLivre(id){
     </section>
     <div class="fiche">
       <div>
-        <div class="bloc"><h3>De quoi ça parle</h3><p>${(!b.resume || /non vérifié/i.test(b.resume)) ? NR : esc(b.resume)}</p></div>
+        <div class="bloc"><h3>De quoi ça parle</h3><p>${(!b.resume || /non vérifié/i.test(b.resume)) ? NR : esc(b.resume)}</p>${b.pourqui ? `<p class="pq">${esc(b.pourqui)}</p>` : ""}</div>
         <div class="bloc"><h3>Où on en parle</h3>
           ${refVideo ? `<div class="video"><iframe id="lecteur" title="Extrait de l'émission" loading="lazy" src="${embedRef(refVideo)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
           <p class="petit muted" id="lecteur-titre">En lecture : ${esc(SOURCES[refVideo[0]].nom)}${refVideo[1]!==null?` à ${hms(refVideo[1])}`:""}</p>` : ""}
